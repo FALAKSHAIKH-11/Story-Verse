@@ -1,6 +1,12 @@
 {
   "placeholderImages": [
     {
+      "id": "home-hero",
+      "description": "A friendly, colorful monster reading a book.",
+      "imageUrl": "https://images.unsplash.com/photo-1693673488806-7f3fc85b5bed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmcmllbmRseSUyMG1vbnN0ZXJ8ZW58MHx8fHwxNzY2NjY3MzA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "friendly monster"
+    },
+    {
       "id": "dragon-cover",
       "description": "A friendly dragon on a mountain top.",
       "imageUrl": "https://images.unsplash.com/photo-1582880463021-ca57d542f276?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkcmFnb24lMjBtb3VudGFpbnxlbnwwfHx8fDE3NjY2NjY2NjV8MA&ixlib=rb-4.1.0&q=80&w=1080",

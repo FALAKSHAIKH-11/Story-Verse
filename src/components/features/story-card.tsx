@@ -6,7 +6,6 @@ import {
   Card,
   CardContent,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -20,10 +19,10 @@ export function StoryCard({ story }: StoryCardProps) {
   );
 
   return (
-    <Link href={`/story/${story.id}`} className="group block">
-      <Card className="h-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/50 hover:-translate-y-1">
+    <Link href={`/story/${story.id}`} className="group block h-full">
+      <Card className="h-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:ring-2 hover:ring-primary/80 hover:-translate-y-2 flex flex-col">
         <CardHeader className="p-0">
-          <div className="relative h-48 w-full">
+          <div className="relative aspect-[4/3] w-full">
             {coverImage && (
               <Image
                 src={coverImage.imageUrl}
@@ -33,15 +32,12 @@ export function StoryCard({ story }: StoryCardProps) {
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-            <CardTitle className="absolute bottom-0 p-4 text-card-foreground">
-                <h3 className="text-xl font-bold text-white font-headline">{story.title}</h3>
-            </CardTitle>
           </div>
         </CardHeader>
-        <CardContent className="p-4">
-          <p className="text-sm text-muted-foreground mb-4 h-10">{story.description}</p>
-          <Badge variant="secondary">Age: {story.ageRange}</Badge>
+        <CardContent className="p-4 flex flex-col flex-grow">
+          <h3 className="text-xl font-bold text-foreground font-headline mb-2">{story.title}</h3>
+          <p className="text-sm text-muted-foreground mb-4 flex-grow">{story.description}</p>
+          <Badge variant="secondary" className="self-start">Age: {story.ageRange}</Badge>
         </CardContent>
       </Card>
     </Link>

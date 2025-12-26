@@ -18,7 +18,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['"PT Sans"', 'sans-serif'],
-        headline: ['"PT Sans"', 'sans-serif'],
+        headline: ['"Luckiest Guy"', 'cursive'],
         code: ['monospace'],
       },
       colors: {
@@ -102,5 +102,5 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [require('tailwindcss-animate'), require("embla-carousel-react")],
 } satisfies Config;
