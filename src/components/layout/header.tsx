@@ -45,7 +45,7 @@ export function Header() {
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <BookHeart className="h-8 w-8 text-primary" />
           <span className="font-bold text-xl font-headline tracking-tighter">
-            StoryTime Adventures
+            STORY VERSE
           </span>
         </Link>
         <nav className="hidden md:flex flex-1 items-center space-x-4">
@@ -65,7 +65,7 @@ export function Header() {
                <Link href="/" className="mr-6 flex items-center space-x-2 mb-6" onClick={() => setSheetOpen(false)}>
                 <BookHeart className="h-8 w-8 text-primary" />
                 <span className="font-bold text-xl font-headline tracking-tighter">
-                  StoryTime Adventures
+                  STORY VERSE
                 </span>
               </Link>
               <div className="flex flex-col gap-2">

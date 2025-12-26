@@ -5,7 +5,7 @@ import { Header } from '@/components/layout/header';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'StoryTime Adventures',
+  title: 'STORY VERSE',
   description: 'A whimsical and engaging interactive storytelling app for children.',
 };
 

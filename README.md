@@ -1,4 +1,4 @@
-# StoryTime Adventures
+# STORY VERSE
 
 This is an interactive storytelling app for children, created with Next.js and Firebase Studio.
 
