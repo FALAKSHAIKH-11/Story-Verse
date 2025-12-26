@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "home-hero",
-      "description": "A friendly, colorful cartoon monster holding a storybook.",
-      "imageUrl": "https://images.unsplash.com/photo-1676423568803-c05948d2ce30?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmcmllbmRseSUyMG1vbnN0ZXJ8ZW58MHx8fHwxNzY2NjY3MzA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "friendly monster"
+      "description": "Two children dressed as explorers, one with binoculars and one with a magnifying glass, surrounded by nature.",
+      "imageUrl": "https://i.ibb.co/c1NDG2T/image.png",
+      "imageHint": "cartoon explorers"
     },
     {
       "id": "dragon-cover",

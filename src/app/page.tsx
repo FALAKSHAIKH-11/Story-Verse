@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <div className="w-full">
       {/* Animated Background */}
-      <div className="fixed inset-0 -z-10 overflow-hidden bg-gradient-to-br from-sky-100 via-purple-100 to-rose-100 dark:from-sky-900/50 dark:via-purple-900/50 dark:to-rose-900/50">
+      <div className="fixed inset-0 -z-10 overflow-hidden bg-gradient-to-br from-lime-100 via-sky-100 to-yellow-50 dark:from-lime-900/50 dark:via-sky-900/50 dark:to-yellow-900/50">
         <div className="stars"></div>
         <div className="twinkling"></div>
         <div className="clouds"></div>
@@ -58,7 +58,7 @@ export default function Home() {
                 alt={heroImage.description}
                 data-ai-hint={heroImage.imageHint}
                 width={600}
-                height={400}
+                height={450}
                 className="object-contain drop-shadow-2xl"
                 priority
               />
