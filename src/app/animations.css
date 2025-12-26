@@ -1,0 +1,90 @@
+/* src/app/animations.css */
+
+.stars {
+  background: transparent url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 2000"><path fill="white" d="M465 981l-51 12 39 39-13 51 40-38 40 38-13-51 39-39-51-12-38 40zM1888 143l-22 5 17 17-6 22 17-16 17 16-6-22 17-17-22-5-16 17zM1114 1391l-50 14 38 40-12 50 39-38 39 38-12-50 38-40-50-14-38 39zM1933 601l-22 5 17 17-5 22 17-17 17 17-5-22 17-17-22-5-17 17zM1406 1421l-22 4 17 17-6 22 18-17 18 17-6-22 17-17-23-4-16 17zM715 1750l-51 12 39 39-13 51 40-38 40 38-13-51 39-39-51-12-38 40zM1514 1042l-22 5 17 17-6 22 17-16 17 16-6-22 17-17-22-5-16 17zM897 124l-50 14 38 40-12 50 39-38 39 38-12-50 38-40-50-14-38 39zM1537 1761l-22 4 17 17-6 22 18-17 18 17-6-22 17-17-23-4-16 17zM368 469l-22 5 17 17-6 22 17-16 17 16-6-22 17-17-22-5-16 17z"/></svg>') repeat;
+  background-size: 1000px 1000px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.twinkling{
+  width:100%;
+  height:100%;
+  background:transparent url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 2000"><path fill="white" d="M465 981l-51 12 39 39-13 51 40-38 40 38-13-51 39-39-51-12-38 40zM1888 143l-22 5 17 17-6 22 17-16 17 16-6-22 17-17-22-5-16 17zM1114 1391l-50 14 38 40-12 50 39-38 39 38-12-50 38-40-50-14-38 39zM1933 601l-22 5 17 17-5 22 17-17 17 17-5-22 17-17-22-5-17 17zM1406 1421l-22 4 17 17-6 22 18-17 18 17-6-22 17-17-23-4-16 17zM715 1750l-51 12 39 39-13 51 40-38 40 38-13-51 39-39-51-12-38 40zM1514 1042l-22 5 17 17-6 22 17-16 17 16-6-22 17-17-22-5-16 17zM897 124l-50 14 38 40-12 50 39-38 39 38-12-50 38-40-50-14-38 39zM1537 1761l-22 4 17 17-6 22 18-17 18 17-6-22 17-17-23-4-16 17zM368 469l-22 5 17 17-6 22 17-16 17 16-6-22 17-17-22-5-16 17z"/></svg>') repeat;
+  background-size:1000px 1000px;
+  animation:move-background 70s linear infinite;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  opacity: 0.7;
+}
+
+@keyframes move-background {
+    from { background-position:0 0; }
+    to { background-position:-10000px 5000px; }
+}
+
+
+.clouds{
+  width:100%;
+  height:100%;
+  background:transparent url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300"><path fill-opacity="0.5" fill="white" d="M-200,300 C-200,100 100,100 100,300 S400,100 400,300 S700,100 700,300 S1000,100 1000,300 S1300,100 1300,300" /></svg>') repeat-x;
+  background-size:1000px 300px;
+  animation:move-clouds 80s linear infinite;
+  position: absolute;
+  left:0;
+  right:0;
+  top: 0;
+  height: 300px;
+  z-index: 3;
+  opacity: 0.5;
+}
+
+.bubbles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -100px;
+    width: 40px;
+    height: 40px;
+    background: hsla(260, 80%, 80%, 0.5);
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: rise 10s infinite ease-in;
+}
+
+.bubble:nth-child(1) { left: 10%; animation-duration: 8s; }
+.bubble:nth-child(2) { left: 20%; animation-duration: 5s; animation-delay: 1s; background: hsla(150, 70%, 80%, 0.5); }
+.bubble:nth-child(3) { left: 35%; animation-duration: 7s; animation-delay: 2s; }
+.bubble:nth-child(4) { left: 50%; animation-duration: 11s; background: hsla(20, 90%, 85%, 0.5); }
+.bubble:nth-child(5) { left: 65%; animation-duration: 6s; animation-delay: 1s; }
+
+
+@keyframes rise {
+    0% {
+        bottom: -100px;
+        transform: translateX(0);
+    }
+    50% {
+        transform: translate(100px);
+    }
+    100% {
+        bottom: 1080px;
+        transform: translateX(-200px);
+    }
+}
