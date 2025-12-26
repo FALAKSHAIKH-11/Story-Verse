@@ -57,8 +57,7 @@ export default function Home() {
                 src={heroImage.imageUrl}
                 alt={heroImage.description}
                 data-ai-hint={heroImage.imageHint}
-                width={600}
-                height={450}
+                fill
                 className="object-contain drop-shadow-2xl"
                 priority
               />
