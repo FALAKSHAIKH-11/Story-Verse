@@ -102,5 +102,5 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-animate'), require("embla-carousel-react")],
+  plugins: [require('tailwindcss-animate')],
 } satisfies Config;
