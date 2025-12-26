@@ -51,13 +51,14 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <div className="relative h-64 md:h-96 animate-float" style={{animationDelay: '0.5s'}}>
+          <div className="relative h-80 md:h-96 animate-float" style={{animationDelay: '0.5s'}}>
             {heroImage && (
               <Image
                 src={heroImage.imageUrl}
                 alt={heroImage.description}
                 data-ai-hint={heroImage.imageHint}
-                fill
+                width={600}
+                height={400}
                 className="object-contain drop-shadow-2xl"
                 priority
               />
