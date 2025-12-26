@@ -1,0 +1,129 @@
+import type { ImagePlaceholder } from './placeholder-images';
+import { PlaceHolderImages } from './placeholder-images';
+
+export type StoryChoice = {
+  text: string;
+  nextNodeId: number;
+};
+
+export type MiniGame = {
+  type: 'puzzle' | 'drawing';
+  prompt: string;
+  onCompleteNextNodeId: number;
+}
+
+export type StoryNode = {
+  id: number;
+  text: string;
+  imageId: ImagePlaceholder['id'];
+  narration?: string;
+  choices?: StoryChoice[];
+  minigame?: MiniGame;
+  isEnd?: boolean;
+};
+
+export type Story = {
+  id: string;
+  title: string;
+  description: string;
+  ageRange: string;
+  coverImageId: ImagePlaceholder['id'];
+  nodes: Record<number, StoryNode>;
+  startNodeId: number;
+};
+
+export const stories: Story[] = [
+  {
+    id: 'dragon-adventure',
+    title: 'The Friendly Dragon',
+    description: 'Befriend a dragon and help it protect its treasure!',
+    ageRange: '5-7',
+    coverImageId: 'dragon-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: "You are a brave adventurer exploring the Whispering Mountains. You stumble upon a large, shimmering cave. A soft, rumbling sound comes from within. It sounds like a giant purr.",
+        imageId: 'dragon-cave',
+        choices: [
+          { text: 'Enter the cave bravely', nextNodeId: 2 },
+          { text: 'Call out to see who is inside', nextNodeId: 3 },
+        ],
+      },
+      2: {
+        id: 2,
+        text: 'You step inside and find a huge, golden dragon sleeping on a pile of treasure! It slowly opens one eye. "Well, hello there, little one," it rumbles. "You are not scared?"',
+        imageId: 'dragon-treasure',
+        choices: [
+          { text: '"Not at all! You look very friendly."', nextNodeId: 4 },
+          { text: 'Stand silently, in awe', nextNodeId: 4 },
+        ],
+      },
+      3: {
+        id: 3,
+        text: 'You call out, "Hello? Is anyone in there?" The rumbling stops. A giant, golden head peeks out of the cave. "It has been a long time since I had a visitor," the dragon says with a smile.',
+        imageId: 'dragon-cave',
+        choices: [
+          { text: '"I am an adventurer! Can I come in?"', nextNodeId: 4 },
+        ],
+      },
+      4: {
+        id: 4,
+        text: 'The dragon, whose name is Ignis, is happy to have a friend. "A sneaky goblin has stolen a piece of my treasure map," he explains. "Without it, I cannot remember where I buried my favorite magical bouncy ball. Can you help me solve his puzzle to get it back?"',
+        imageId: 'dragon-treasure',
+        minigame: {
+          type: 'puzzle',
+          prompt: "The goblin left a riddle: I have cities, but no houses. I have mountains, but no trees. I have water, but no fish. What am I?",
+          onCompleteNextNodeId: 5,
+        }
+      },
+      5: {
+        id: 5,
+        text: 'You shout, "A map!" The goblin appears with a poof, hands over the map piece, and runs away. "Amazing!" roars Ignis. "Now we can find my bouncy ball! But the map is incomplete. Can you draw the path through the mountains to the big X?"',
+        imageId: 'dragon-puzzle-piece',
+        minigame: {
+          type: 'drawing',
+          prompt: "Draw a path from the cave to the X!",
+          onCompleteNextNodeId: 6,
+        }
+      },
+      6: {
+        id: 6,
+        text: 'Following the path you drew, you and Ignis find the magical bouncy ball! You spend the rest of the day playing together in the mountains. You made a new, very large friend.',
+        imageId: 'dragon-village',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'space-quest',
+    title: 'Space Quest',
+    description: 'Pilot a spaceship, explore alien planets, and make new friends.',
+    ageRange: '6-8',
+    coverImageId: 'space-cover',
+    startNodeId: 1,
+    nodes: {},
+  },
+  {
+    id: 'magic-forest',
+    title: 'The Magic Forest',
+    description: 'Uncover the secrets of an enchanted forest and its quirky inhabitants.',
+    ageRange: '4-6',
+    coverImageId: 'forest-cover',
+    startNodeId: 1,
+    nodes: {},
+  },
+  {
+    id: 'deep-sea-mystery',
+    title: 'Deep Sea Mystery',
+    description: 'Explore the ocean depths and solve a fishy mystery.',
+    ageRange: '7-9',
+    coverImageId: 'underwater-cover',
+    startNodeId: 1,
+    nodes: {},
+  },
+];
+
+export const getStoryById = (id: string): Story | undefined => {
+  return stories.find((story) => story.id === id);
+};

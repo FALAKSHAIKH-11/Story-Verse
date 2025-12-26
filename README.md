@@ -1,5 +1,5 @@
-# Firebase Studio
+# StoryTime Adventures
 
-This is a NextJS starter in Firebase Studio.
+This is an interactive storytelling app for children, created with Next.js and Firebase Studio.
 
-To get started, take a look at src/app/page.tsx.
+To get started, run `npm run dev` and open your browser to `http://localhost:9002`.

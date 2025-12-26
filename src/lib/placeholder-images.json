@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "dragon-cover",
+      "description": "A friendly dragon on a mountain top.",
+      "imageUrl": "https://images.unsplash.com/photo-1582880463021-ca57d542f276?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkcmFnb24lMjBtb3VudGFpbnxlbnwwfHx8fDE3NjY2NjY2NjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dragon mountain"
+    },
+    {
+      "id": "space-cover",
+      "description": "A colorful spaceship flying through a nebula.",
+      "imageUrl": "https://images.unsplash.com/photo-1528412294453-619cb8787670?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzcGFjZXNoaXAlMjBuZWJ1bGF8ZW58MHx8fHwxNzY2Njc3MTU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spaceship nebula"
+    },
+    {
+      "id": "forest-cover",
+      "description": "A magical, glowing forest at night.",
+      "imageUrl": "https://images.unsplash.com/photo-1593848814511-c15e9ae11265?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYWdpYyUyMGZvcmVzdHxlbnwwfHx8fDE3NjY2NjUyNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "magic forest"
+    },
+    {
+      "id": "underwater-cover",
+      "description": "A vibrant coral reef with fish.",
+      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "coral reef"
+    },
+    {
+      "id": "castle-cover",
+      "description": "A majestic castle on a hill.",
+      "imageUrl": "https://images.unsplash.com/photo-1549696504-8adee7fc3d11?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYWlyeSUyMGNhc3RsZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fairy castle"
+    },
+    {
+      "id": "dragon-cave",
+      "description": "The entrance to a dark cave.",
+      "imageUrl": "https://images.unsplash.com/photo-1613410881978-0ddd6ecbd6f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkYXJrJTIwY2F2ZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dark cave"
+    },
+    {
+      "id": "dragon-treasure",
+      "description": "A pile of gold and jewels.",
+      "imageUrl": "https://images.unsplash.com/photo-1632809199725-72a4245e846b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxnb2xkJTIwdHJlYXN1cmV8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gold treasure"
+    },
+    {
+      "id": "dragon-village",
+      "description": "A cozy village in a valley.",
+      "imageUrl": "https://images.unsplash.com/photo-1702817451436-34858201ca88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjb3p5JTIwdmlsbGFnZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cozy village"
+    },
+    {
+      "id": "dragon-puzzle-piece",
+      "description": "An ancient map piece.",
+      "imageUrl": "https://images.unsplash.com/photo-1536430291604-5e07b05f0592?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYXAlMjBwaWVjZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "map piece"
+    }
+  ]
 }
