@@ -253,7 +253,8 @@
   "auth": {
     "providers": [
       "password",
-      "anonymous"
+      "anonymous",
+      "google.com"
     ]
   },
   "firestore": {
@@ -398,3 +399,4 @@
     "reasoning": "The Firestore data structure is designed to support a secure and scalable interactive storytelling app called StoryTime Adventures. It emphasizes authorization independence and clear security rules, using denormalization to avoid hierarchical `get()` calls in security rules. The structure is segregated to ensure homogeneous security postures within collections.\n\nAuthorization Independence is achieved by using path-based ownership (`/users/{userId}/...`) for user-specific data.  Since collaborative features weren't explicitly requested, the membership map pattern isn't needed. However, if collaboration is desired, the relevant collections (e.g., related to story creation) would denormalize the `members` map into the documents to ensure authorization independence. For instance, if users could co-author stories, the `Story` entity would include a `members` map, duplicated into any subcollections like `/stories/{storyId}/paths/{pathId}`.\n\nThe data structure supports the QAPs (Rules are not Filters) principle by using structural segregation.  Each top-level collection represents a distinct data type with its own security requirements, enabling efficient and secure `list` operations.  For example, listing stories is secure because the `/stories` collection only contains story metadata. User-specific content like character customizations are stored under the `/users/{userId}` path, enabling secure listing of a user's own customizations without exposing data from other users.\n\nExplicit state modeling is used (e.g., `UserStoryProgress.completed`) to avoid inferring state from multiple fields. Path-based ownership is favored for private user data, as seen in the `/users/{userId}/characterCustomizations` collection."
   }
 }
+    
