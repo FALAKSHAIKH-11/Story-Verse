@@ -88,12 +88,12 @@ export default function HomePage() {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <StorySection title="Adventure & Discovery" stories={adventureAndDiscovery} />
-        <StorySection title="Magic & Wonder" stories={magicAndWonder} />
+        <StorySection title="Adventure &amp; Discovery" stories={adventureAndDiscovery} />
+        <StorySection title="Magic &amp; Wonder" stories={magicAndWonder} />
         <StorySection title="Making Friends" stories={makingFriends} />
         <StorySection title="Growing and Changing" stories={growingAndChanging} />
         <StorySection title="New Challenges" stories={newChallenges} />
-        <StorySection title="Right & Wrong" stories={rightAndWrong} />
+        <StorySection title="Right &amp; Wrong" stories={rightAndWrong} />
         <StorySection title="Friendly Competition" stories={friendlyCompetition} />
         <StorySection title="Facing Fears" stories={facingFears} />
       </div>

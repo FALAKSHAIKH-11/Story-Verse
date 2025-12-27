@@ -171,13 +171,13 @@
     {
       "id": "christmas-wish-cover",
       "description": "Two young girls with hopeful expressions looking at a single sparkling star in a Christmas night sky.",
-      "imageUrl": "https://images.unsplash.com/photo-1513299784343-c0356e10a2f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHxjaGlsZHJlbiUyMGNocmlzdG1hcyUyMHdpc2h8ZW58MHx8fHwxNzIwNzMyNjE3fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1513299784343-c0356e10a2f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHxjaGlsZHJlbiUyMGNocmlzdG1hcyUyMHdpc2h8ZW58MHx8fHwxNzIwNzMyNjE3fDA&ixlib-rb-4.0.3&q=80&w=1080",
       "imageHint": "christmas wish"
     },
     {
       "id": "cellist-christmas-cover",
       "description": "A person playing a cello in a cozy room decorated for Christmas, with a fireplace in the background.",
-      "imageUrl": "https://images.unsplash.com/photo-1545041970-43a7a40c9510?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHxjZWxsaXN0JTIwY2hyaXN0bWFzfGVufDB8fHx8MTcyMDczMjYxN3ww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1545041970-43a7a40c9510?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHxjZWxsaXN0JTIwY2hyaXN0bWFzfGVufDB8fHx8MTcyMDczMjYxN3ww&ixlib-rb-4.0.3&q=80&w=1080",
       "imageHint": "cellist christmas"
     }
   ]
