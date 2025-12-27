@@ -72,3 +72,13 @@
   0%, 100% { opacity: 0; }
   50% { opacity: 1; }
 }
+
+.embla-fade .embla__slide {
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.embla-fade .embla__slide.is-in-view {
+  opacity: 1;
+}
+

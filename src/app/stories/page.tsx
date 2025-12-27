@@ -39,17 +39,17 @@ export default function HomePage() {
             loop: true,
             align: "start",
           }}
-          className="w-full"
+          className="w-full embla-fade"
           onMouseEnter={plugin.current.stop}
           onMouseLeave={plugin.current.reset}
         >
-          <CarouselContent className="-ml-4">
+          <CarouselContent className="-ml-0">
             {featuredStories.map((story, index) => {
                const coverImage = PlaceHolderImages.find(
                   (img) => img.id === story.coverImageId
                 );
               return (
-                <CarouselItem key={index} className="pl-4">
+                <CarouselItem key={index} className="pl-0">
                   <Link href={`/story/${story.id}`}>
                     <div className="relative aspect-[16/9] w-full h-64 md:h-80 overflow-hidden rounded-lg">
                     {coverImage && <Image
