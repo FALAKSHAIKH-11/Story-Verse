@@ -15,6 +15,7 @@ import Autoplay from "embla-carousel-autoplay";
 import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Button } from '@/components/ui/button';
 
 export default function HomePage() {
   const featuredStories = stories.slice(0, 4);
@@ -34,31 +35,25 @@ export default function HomePage() {
 
   const StorySection = ({ title, stories }: { title: string, stories: (typeof adventureAndDiscovery) }) => (
     <section>
-        <h2 className="text-3xl font-bold font-subheadline mb-6">{title}</h2>
-        <Carousel
-          opts={{
-            align: "start",
-          }}
-          className="w-full"
-        >
-          <CarouselContent>
+        <div className="flex justify-between items-center mb-4">
+            <h2 className="text-2xl font-bold font-subheadline">{title}</h2>
+            <Button variant="link" asChild>
+                <Link href="#">See more</Link>
+            </Button>
+        </div>
+        <div className="flex overflow-x-auto gap-4 -mx-4 px-4 pb-4">
             {stories.map((story, index) => (
-              <CarouselItem key={index} className="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
-                <div className="p-1 h-full">
+                <div key={index} className="min-w-[150px] sm:min-w-[200px]">
                     <StoryCard story={story} />
                 </div>
-              </CarouselItem>
             ))}
-          </CarouselContent>
-          <CarouselPrevious className="hidden md:flex" />
-          <CarouselNext className="hidden md:flex" />
-        </Carousel>
+        </div>
     </section>
   );
 
   return (
     <div className="flex flex-col gap-8 md:gap-12 py-8">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="-mx-4">
         <Carousel
           plugins={[plugin.current]}
           opts={{
@@ -69,15 +64,15 @@ export default function HomePage() {
           onMouseEnter={plugin.current.stop}
           onMouseLeave={plugin.current.reset}
         >
-          <CarouselContent className="-ml-0">
+          <CarouselContent className="-ml-4">
             {featuredStories.map((story, index) => {
                const coverImage = PlaceHolderImages.find(
                   (img) => img.id === story.coverImageId
                 );
               return (
-                <CarouselItem key={index} className="pl-0">
+                <CarouselItem key={index} className="pl-4 basis-4/5 md:basis-1/2 lg:basis-1/3">
                   <Link href={`/story/${story.id}`}>
-                    <div className="relative aspect-[16/9] w-full h-64 md:h-80 overflow-hidden rounded-2xl">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
                     {coverImage && <Image
                         src={coverImage.imageUrl}
                         alt={story.title}
@@ -85,14 +80,11 @@ export default function HomePage() {
                         className="object-cover"
                         priority={index < 3}
                       />}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                      <div className="absolute bottom-0 left-0 p-6">
-                          <h2 className="text-2xl md:text-3xl font-bold font-headline text-white tracking-tight">
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                      <div className="absolute bottom-0 left-0 p-4">
+                          <h2 className="text-xl md:text-2xl font-bold font-headline text-white tracking-tight">
                               {story.title}
                           </h2>
-                          <p className="mt-1 max-w-xl text-md text-white/90 line-clamp-2">
-                              {story.description}
-                          </p>
                       </div>
                     </div>
                   </Link>
@@ -103,7 +95,7 @@ export default function HomePage() {
         </Carousel>
       </div>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <StorySection title="Adventure & Discovery" stories={adventureAndDiscovery} />
         <StorySection title="Magic & Wonder" stories={magicAndWonder} />
         <StorySection title="Making Friends" stories={makingFriends} />
