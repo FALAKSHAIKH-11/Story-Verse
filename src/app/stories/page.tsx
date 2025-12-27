@@ -8,6 +8,8 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
 } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
 import Image from 'next/image';
@@ -31,11 +33,25 @@ export default function HomePage() {
   )
 
   const StorySection = ({ stories }: { stories: (typeof adventureAndDiscovery) }) => (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {stories.map((story) => (
-            <StoryCard key={story.id} story={story} />
+    <Carousel
+      opts={{
+        align: "start",
+        loop: true,
+      }}
+      className="w-full"
+    >
+      <CarouselContent>
+        {stories.map((story, index) => (
+          <CarouselItem key={index} className="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+             <div className="p-1 h-full">
+                <StoryCard story={story} />
+            </div>
+          </CarouselItem>
         ))}
-    </div>
+      </CarouselContent>
+      <CarouselPrevious className="hidden md:flex" />
+      <CarouselNext className="hidden md:flex" />
+    </Carousel>
   );
 
   return (
