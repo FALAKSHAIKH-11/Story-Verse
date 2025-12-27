@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -16,8 +17,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { Badge } from '@/components/ui/badge';
+import { Textarea } from '@/components/ui/textarea';
 import { useRouter } from 'next/navigation';
 
 const plotOptions = [
@@ -52,6 +52,7 @@ const styleOptions = [
 ];
 
 const formSchema = z.object({
+  prompt: z.string().optional(),
   plot: z.array(z.string()).min(1, 'Please select at least one plot theme.'),
   moral: z.array(z.string()).min(1, 'Please select at least one moral.'),
   style: z.string().min(1, 'Please select a visual style.'),
@@ -90,6 +91,7 @@ export default function CreateStoryPage() {
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
 
+  const [prompt, setPrompt] = useState('');
   const [selectedPlot, setSelectedPlot] = useState<string[]>([]);
   const [selectedMoral, setSelectedMoral] = useState<string[]>([]);
   const [selectedStyle, setSelectedStyle] = useState<string | null>(null);
@@ -117,6 +119,7 @@ export default function CreateStoryPage() {
     setStory(null);
 
     const result = await generateStoryAction({
+        prompt,
         plot: selectedPlot,
         moral: selectedMoral,
         style: selectedStyle,
@@ -188,6 +191,15 @@ export default function CreateStoryPage() {
                     <TabsTrigger value="9:16">Vertical (9:16)</TabsTrigger>
                 </TabsList>
             </Tabs>
+        </Section>
+
+        <Section title="What's the story about?">
+            <Textarea 
+                placeholder="e.g., A friendly dragon who is afraid of heights."
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value)}
+                className="min-h-[100px]"
+            />
         </Section>
         
         <Section title="Set the plot">
