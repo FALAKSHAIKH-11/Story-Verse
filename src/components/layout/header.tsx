@@ -24,12 +24,12 @@ export function Header() {
         </Link>
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="icon">
-            <Bell className="h-6 w-6" />
+            <Bell className="h-7 w-7" />
             <span className="sr-only">Notifications</span>
           </Button>
           <Button variant="ghost" size="icon" asChild>
             <Link href={user ? "/profile" : "/signup"}>
-              <UserCircle className="h-6 w-6" />
+              <UserCircle className="h-7 w-7" />
               <span className="sr-only">User Profile</span>
             </Link>
           </Button>
