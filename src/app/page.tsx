@@ -6,38 +6,23 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import './animations.css';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'home-hero');
 
   return (
     <div className="w-full">
-      {/* Animated Background */}
-      <div className="fixed inset-0 -z-10 overflow-hidden bg-gradient-to-br from-lime-100 via-sky-100 to-yellow-50 dark:from-lime-900/50 dark:via-sky-900/50 dark:to-yellow-900/50">
-        <div className="stars"></div>
-        <div className="twinkling"></div>
-        <div className="clouds"></div>
-        <div className="bubbles">
-            <div className="bubble"></div>
-            <div className="bubble"></div>
-            <div className="bubble"></div>
-            <div className="bubble"></div>
-            <div className="bubble"></div>
-        </div>
-      </div>
-
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28">
         <div className="container relative grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <div className="text-center md:text-left">
             <h1 
-              className="text-6xl md:text-8xl font-bold font-headline text-white tracking-wider leading-tight animate-float"
+              className="text-6xl md:text-8xl font-bold font-headline text-primary tracking-wider leading-tight"
               style={{textShadow: '0 4px 8px hsla(var(--foreground), 0.2)'}}
             >
-              Story
+              STORY
               <br />
-              <span className="text-primary-foreground/90" style={{color: 'hsl(var(--primary))'}}>Verse</span>
+              <span className="text-primary-foreground/90" style={{color: 'hsl(var(--primary))'}}>VERSE</span>
             </h1>
             <p className="mt-6 max-w-lg mx-auto md:mx-0 text-lg text-foreground/80 font-medium" style={{textShadow: '0 1px 2px hsla(var(--background), 0.5)'}}>
               Dive into magical worlds where YOU are the hero. Every choice you make creates a new story. Ready to play?
@@ -51,7 +36,7 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <div className="relative h-80 md:h-96 animate-float" style={{animationDelay: '0.5s'}}>
+          <div className="relative h-80 md:h-96">
             {heroImage && (
               <Image
                 src={heroImage.imageUrl}
