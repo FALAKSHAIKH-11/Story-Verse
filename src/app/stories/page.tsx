@@ -31,11 +31,9 @@ export default function HomePage() {
   )
 
   const StorySection = ({ stories }: { stories: (typeof adventureAndDiscovery) }) => (
-    <div className="flex overflow-x-auto space-x-4 pb-4 -mx-4 px-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {stories.map((story) => (
-            <div key={story.id} className="min-w-[250px] sm:min-w-[300px]">
-                <StoryCard story={story} />
-            </div>
+            <StoryCard key={story.id} story={story} />
         ))}
     </div>
   );
