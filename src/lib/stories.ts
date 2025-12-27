@@ -83,7 +83,7 @@ export const stories: Story[] = [
         imageId: 'dragon-puzzle-piece',
         minigame: {
           type: 'drawing',
-          prompt: "Draw a path from the cave to the X!",
+          prompt: "Draw a path from the cave to the big X!",
           onCompleteNextNodeId: 6,
         }
       },
@@ -97,7 +97,7 @@ export const stories: Story[] = [
   },
   {
     id: 'space-quest',
-    title: 'Space Quest',
+    title: 'Galaxy Quest',
     description: 'Pilot a spaceship, explore alien planets, and make new friends.',
     ageRange: '6-8',
     coverImageId: 'space-cover',
@@ -106,7 +106,7 @@ export const stories: Story[] = [
   },
   {
     id: 'magic-forest',
-    title: 'The Magic Forest',
+    title: 'The Enchanted Forest',
     description: 'Uncover the secrets of an enchanted forest and its quirky inhabitants.',
     ageRange: '4-6',
     coverImageId: 'forest-cover',
@@ -152,6 +152,69 @@ export const stories: Story[] = [
             isEnd: true
         }
     }
+  },
+  {
+    id: 'talking-squirrel',
+    title: 'The Talking Squirrel',
+    description: 'A grumpy squirrel needs your help to find his lost acorns.',
+    ageRange: '4-6',
+    coverImageId: 'squirrel-cover',
+    startNodeId: 1,
+    nodes: {},
+  },
+  {
+    id: 'lost-star',
+    title: 'The Lost Star',
+    description: 'Help a little star find its way back to its constellation.',
+    ageRange: '5-7',
+    coverImageId: 'lost-star-cover',
+    startNodeId: 1,
+    nodes: {},
+  },
+  {
+    id: 'mermaid-pearl',
+    title: "The Mermaid's Pearl",
+    description: "A mermaid has lost her favorite pearl. Can you help her find it?",
+    ageRange: '6-8',
+    coverImageId: 'mermaid-cover',
+    startNodeId: 1,
+    nodes: {},
+  },
+  {
+    id: 'robot-race',
+    title: 'The Great Robot Race',
+    description: 'Build a robot and compete in the annual robot race.',
+    ageRange: '7-9',
+    coverImageId: 'robot-race-cover',
+    startNodeId: 1,
+    nodes: {},
+  },
+  {
+    id: 'ghost-friend',
+    title: 'The Friendly Ghost',
+    description: "You move into a new house and discover it's already occupied by a friendly ghost.",
+    ageRange: '6-9',
+    coverImageId: 'ghost-cover',
+    startNodeId: 1,
+    nodes: {},
+  },
+  {
+    id: 'pirate-treasure',
+    title: "The Pirate's Treasure",
+    description: "You find a treasure map and go on an adventure to find the pirate's loot.",
+    ageRange: '7-10',
+    coverImageId: 'pirate-cover',
+    startNodeId: 1,
+    nodes: {},
+  },
+  {
+    id: 'unicorn-quest',
+    title: "The Unicorn's Quest",
+    description: "A unicorn needs your help to find a magical flower to save its home.",
+    ageRange: '5-8',
+    coverImageId: 'unicorn-cover',
+    startNodeId: 1,
+    nodes: {},
   },
 ];
 

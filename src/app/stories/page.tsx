@@ -16,14 +16,14 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function HomePage() {
   const featuredStories = stories.slice(0, 4);
-  const newAdventures = stories.slice(3);
-  const magicAndWonder = stories.filter(s => s.id.includes('magic') || s.id.includes('dragon'));
-  const growingAndChanging = stories.filter(s => s.id.includes('space') || s.id.includes('sea'));
-  const makingFriends = stories.filter(s => s.id.includes('dragon') || s.id.includes('space') || s.id.includes('forest'));
-  const newChallenges = stories.filter(s => s.id.includes('quest') || s.id.includes('mystery'));
-  const rightAndWrong = stories.filter(s => s.id.includes('dragon') || s.id.includes('castle-mystery'));
-  const friendlyCompetition = stories.filter(s => s.id.includes('space-quest'));
-  const facingFears = stories.filter(s => s.id.includes('dragon-adventure') || s.id.includes('deep-sea-mystery'));
+  const adventureAndDiscovery = stories.filter(s => ['pirate-treasure', 'deep-sea-mystery', 'space-quest', 'dragon-adventure'].includes(s.id));
+  const magicAndWonder = stories.filter(s => ['unicorn-quest', 'magic-forest', 'lost-star', 'castle-mystery'].includes(s.id));
+  const growingAndChanging = stories.filter(s => ['talking-squirrel', 'ghost-friend', 'mermaid-pearl', 'dragon-adventure'].includes(s.id));
+  const makingFriends = stories.filter(s => ['dragon-adventure', 'ghost-friend', 'talking-squirrel', 'mermaid-pearl'].includes(s.id));
+  const newChallenges = stories.filter(s => ['robot-race', 'pirate-treasure', 'deep-sea-mystery', 'castle-mystery'].includes(s.id));
+  const rightAndWrong = stories.filter(s => ['pirate-treasure', 'castle-mystery', 'talking-squirrel', 'unicorn-quest'].includes(s.id));
+  const friendlyCompetition = stories.filter(s => ['robot-race', 'space-quest', 'pirate-treasure', 'talking-squirrel'].includes(s.id));
+  const facingFears = stories.filter(s => ['dragon-adventure', 'deep-sea-mystery', 'ghost-friend', 'lost-star'].includes(s.id));
 
 
   const plugin = React.useRef(
@@ -81,7 +81,7 @@ export default function HomePage() {
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">Adventure &amp; Discovery</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {newAdventures.map(story => (
+            {adventureAndDiscovery.map(story => (
               <StoryCard key={story.id} story={story} />
             ))}
           </div>
