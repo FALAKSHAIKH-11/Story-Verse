@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Palette, Sparkles } from "lucide-react";
+import { Home, PlusSquare, Library } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { href: "/stories", label: "Stories", icon: BookOpen },
-  { href: "/customize", label: "Customize", icon: Palette },
-  { href: "/recommendations", label: "For You", icon: Sparkles },
+  { href: "/stories", label: "Home", icon: Home },
+  { href: "/create-story", label: "Create Story", icon: PlusSquare },
+  { href: "/library", label: "Library", icon: Library },
 ];
 
 export function BottomNav() {
