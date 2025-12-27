@@ -39,13 +39,13 @@ export function Header() {
         </Link>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="icon">
-            <Mail className="h-6 w-6" />
+            <Mail className="h-7 w-7" />
             <span className="sr-only">Notifications</span>
           </Button>
            <DropdownMenu>
             <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon">
-                  <User className="h-6 w-6" />
+                  <User className="h-7 w-7" />
                   <span className="sr-only">User Profile</span>
                 </Button>
             </DropdownMenuTrigger>
