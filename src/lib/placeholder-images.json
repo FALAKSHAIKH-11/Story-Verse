@@ -21,7 +21,7 @@
     {
       "id": "forest-cover",
       "description": "A magical, glowing forest at night.",
-      "imageUrl": "https://images.unsplash.com/photo-1593848814511-c15e9ae11265?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYWdpYyUyMGZvcmVzdHxlbnwwfHx8fDE3NjY2NjUyNjF8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1593848814511-c15e9ae11265?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYWdpYyUyMGZvcmVzdHxlbnwwfHx8fDE3NjY2NjUyNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "magic forest"
     },
     {
@@ -81,7 +81,7 @@
     {
       "id": "squirrel-cover",
       "description": "A cute squirrel in a forest.",
-      "imageUrl": "https://images.unsplash.com/photo-1741780604313-bfdd7af45fbe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjdXRlJTIwc3F1aXJyZWx8ZW58MHx8fHwxNzY2ODI5MzYxfDA&ixlib.rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1741780604313-bfdd7af45fbe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjdXRlJTIwc3F1aXJyZWx8ZW58MHx8fHwxNzY2ODI5MzYxfDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "cute squirrel"
     },
     {
@@ -129,25 +129,25 @@
     {
       "id": "lost-light-island-cover",
       "description": "A mysterious island shrouded in mist at dusk.",
-      "imageUrl": "https://i.ibb.co/rK5FD4Fv/download.jpg",
+      "imageUrl": "https://i.ibb.co/rK5FD4F/download.jpg",
       "imageHint": "mysterious island"
     },
     {
       "id": "crystal-bond-cover",
       "description": "A glowing crystal in a mystical cave.",
-      "imageUrl": "https://i.ibb.co/ZpSkYQZW/download.jpg",
+      "imageUrl": "https://i.ibb.co/ZpSkYQZ/download.jpg",
       "imageHint": "glowing crystal"
     },
     {
       "id": "tea-garden-cover",
       "description": "A serene tea garden on a sunny day.",
-      "imageUrl": "https://i.ibb.co/JFF1JSYg/The-Tenacious-Little-Sprout-story-kids.jpg",
+      "imageUrl": "https://i.ibb.co/JFF1JSY/The-Tenacious-Little-Sprout-story-kids.jpg",
       "imageHint": "tea garden"
     },
     {
       "id": "fruit-adventure-cover",
       "description": "A colorful arrangement of different fruits.",
-      "imageUrl": "https://i.ibb.co/7tgKdXJx/download-1.jpg",
+      "imageUrl": "https://i.ibb.co/7tgKdXJ/download-1.jpg",
       "imageHint": "colorful fruits"
     },
     {
