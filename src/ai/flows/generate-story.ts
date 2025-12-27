@@ -1,0 +1,60 @@
+'use server';
+
+/**
+ * @fileOverview Generates a short story for children based on a user's prompt.
+ *
+ * - generateStory - A function that handles the story generation process.
+ * - GenerateStoryInput - The input type for the generateStory function.
+ * - GenerateStoryOutput - The return type for the generateStory function.
+ */
+
+import { ai } from '@/ai/genkit';
+import { z } from 'genkit';
+
+const GenerateStoryInputSchema = z.object({
+  prompt: z.string().describe('The user-provided prompt or idea for the story.'),
+});
+export type GenerateStoryInput = z.infer<typeof GenerateStoryInputSchema>;
+
+const GenerateStoryOutputSchema = z.object({
+  title: z.string().describe('A creative and engaging title for the story.'),
+  story: z.string().describe('The full text of the generated story. It should be appropriate for a young child (around 5-8 years old), with a positive and gentle tone. The story should be 3-5 paragraphs long.'),
+  imagePrompt: z.string().describe('A simple, descriptive prompt of 1-2 keywords for generating a cover image for the story. For example, "friendly dragon" or "magic castle".'),
+});
+export type GenerateStoryOutput = z.infer<typeof GenerateStoryOutputSchema>;
+
+export async function generateStory(
+  input: GenerateStoryInput
+): Promise<GenerateStoryOutput> {
+  return generateStoryFlow(input);
+}
+
+const prompt = ai.definePrompt({
+  name: 'generateStoryPrompt',
+  input: { schema: GenerateStoryInputSchema },
+  output: { schema: GenerateStoryOutputSchema },
+  prompt: `You are a magical storyteller for young children (ages 5-8).
+  A child has given you an idea for a story.
+  Your task is to write a short, enchanting, and positive story based on their prompt.
+
+  The story should be simple, easy to understand, and have a happy ending.
+  It should be between 3 and 5 paragraphs long.
+  Do not include any scary or sad themes.
+
+  Story Idea: {{{prompt}}}
+
+  Based on this idea, please generate a complete story.
+  Also, create a title for the story and a very short, 2-word prompt for an image that captures the essence of the story.`,
+});
+
+const generateStoryFlow = ai.defineFlow(
+  {
+    name: 'generateStoryFlow',
+    inputSchema: GenerateStoryInputSchema,
+    outputSchema: GenerateStoryOutputSchema,
+  },
+  async (input) => {
+    const { output } = await prompt(input);
+    return output!;
+  }
+);

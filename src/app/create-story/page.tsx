@@ -1,0 +1,166 @@
+'use client';
+
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+
+import { generateStoryAction } from '@/app/actions';
+import { type GenerateStoryOutput } from '@/ai/flows/generate-story';
+
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Textarea } from '@/components/ui/textarea';
+import { LoaderCircle, WandSparkles } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import Image from 'next/image';
+
+const formSchema = z.object({
+  prompt: z
+    .string()
+    .min(10, 'Please describe your story idea in at least 10 characters.'),
+});
+
+export default function CreateStoryPage() {
+  const [story, setStory] = useState<GenerateStoryOutput | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      prompt: 'A brave knight who is friends with a shy dragon.',
+    },
+  });
+
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsLoading(true);
+    setError(null);
+    setStory(null);
+
+    const result = await generateStoryAction(values);
+
+    if (result.success) {
+      setStory(result.data);
+    } else {
+      setError(result.error);
+    }
+
+    setIsLoading(false);
+  }
+
+  return (
+    <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
+      <div className="text-center mb-12">
+        <h1 className="text-4xl md:text-5xl font-bold font-headline text-foreground tracking-tight">
+          Create Your Own Story
+        </h1>
+        <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
+          Have an idea for an adventure? Let our magical AI bring it to life!
+        </p>
+      </div>
+
+      <div className="max-w-2xl mx-auto">
+        <Card>
+          <CardHeader>
+            <CardTitle>Story Idea</CardTitle>
+            <CardDescription>
+              Describe the story you want to create. What is it about? Who are
+              the characters?
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Form {...form}>
+              <form
+                onSubmit={form.handleSubmit(onSubmit)}
+                className="space-y-6"
+              >
+                <FormField
+                  control={form.control}
+                  name="prompt"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Your Idea</FormLabel>
+                      <FormControl>
+                        <Textarea
+                          placeholder="e.g., A story about a robot who learns to paint sunsets."
+                          className="min-h-[100px]"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button type="submit" disabled={isLoading} className="w-full">
+                  {isLoading ? (
+                    <LoaderCircle className="animate-spin" />
+                  ) : (
+                    <>
+                      <WandSparkles className="mr-2 h-4 w-4" />
+                      Write My Story
+                    </>
+                  )}
+                </Button>
+              </form>
+            </Form>
+          </CardContent>
+        </Card>
+
+        {isLoading && (
+          <div className="mt-8 flex flex-col items-center justify-center text-muted-foreground">
+            <LoaderCircle className="w-12 h-12 animate-spin mb-4" />
+            <p className="text-lg font-medium">
+              Our storytellers are hard at work...
+            </p>
+          </div>
+        )}
+
+        {error && (
+          <Alert variant="destructive" className="mt-8">
+            <AlertTitle>Oh no! Something went wrong.</AlertTitle>
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
+        )}
+
+        {story && (
+          <Card className="mt-8 animate-in fade-in duration-500">
+            <CardHeader>
+              <CardTitle className="font-headline tracking-wide text-3xl">
+                {story.title}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+                <Image
+                  src={`https://picsum.photos/seed/${story.title.replace(/\s/g, '-')}/800/450`}
+                  alt={story.title}
+                  data-ai-hint={story.imagePrompt}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <p className="text-lg leading-relaxed whitespace-pre-line">
+                {story.story}
+              </p>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+    </div>
+  );
+}
