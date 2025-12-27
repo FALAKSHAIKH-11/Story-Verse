@@ -37,9 +37,6 @@ export default function HomePage() {
     <section>
         <div className="flex justify-between items-center mb-4">
             <h2 className="text-2xl font-bold font-subheadline">{title}</h2>
-            <Button variant="link" asChild>
-                <Link href="#">See more</Link>
-            </Button>
         </div>
         <div className="flex overflow-x-auto gap-4 -mx-4 px-4 pb-4">
             {stories.map((story, index) => (
@@ -72,7 +69,7 @@ export default function HomePage() {
               return (
                 <CarouselItem key={index} className="pl-4 basis-4/5 md:basis-1/2 lg:basis-1/3">
                   <Link href={`/story/${story.id}`}>
-                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl">
                     {coverImage && <Image
                         src={coverImage.imageUrl}
                         alt={story.title}
@@ -80,12 +77,6 @@ export default function HomePage() {
                         className="object-cover"
                         priority={index < 3}
                       />}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-                      <div className="absolute bottom-0 left-0 p-4">
-                          <h2 className="text-xl md:text-2xl font-bold font-headline text-white tracking-tight">
-                              {story.title}
-                          </h2>
-                      </div>
                     </div>
                   </Link>
                 </CarouselItem>
