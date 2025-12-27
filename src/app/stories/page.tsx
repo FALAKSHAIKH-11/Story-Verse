@@ -8,6 +8,8 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
 } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
 import Image from 'next/image';
@@ -29,6 +31,26 @@ export default function HomePage() {
   const plugin = React.useRef(
     Autoplay({ delay: 3000, stopOnInteraction: true })
   )
+
+  const SectionCarousel = ({ stories }: { stories: typeof adventureAndDiscovery }) => (
+    <Carousel
+      opts={{
+        align: "start",
+        dragFree: true,
+      }}
+      className="w-full"
+    >
+      <CarouselContent className="-ml-4">
+        {stories.map((story) => (
+          <CarouselItem key={story.id} className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5">
+            <StoryCard story={story} />
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <CarouselPrevious className="hidden md:flex" />
+      <CarouselNext className="hidden md:flex" />
+    </Carousel>
+  );
 
   return (
     <div className="flex flex-col gap-8 md:gap-12 py-8">
@@ -80,74 +102,42 @@ export default function HomePage() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">Adventure &amp; Discovery</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {adventureAndDiscovery.map(story => (
-              <StoryCard key={story.id} story={story} />
-            ))}
-          </div>
+          <SectionCarousel stories={adventureAndDiscovery} />
         </section>
 
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">Magic &amp; Wonder</h2>
-           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {magicAndWonder.map(story => (
-              <StoryCard key={story.id} story={story} />
-            ))}
-          </div>
+          <SectionCarousel stories={magicAndWonder} />
         </section>
         
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">Making Friends</h2>
-           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {makingFriends.map(story => (
-              <StoryCard key={story.id} story={story} />
-            ))}
-          </div>
+          <SectionCarousel stories={makingFriends} />
         </section>
 
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">Growing and Changing</h2>
-           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {growingAndChanging.map(story => (
-              <StoryCard key={story.id} story={story} />
-            ))}
-          </div>
+          <SectionCarousel stories={growingAndChanging} />
         </section>
 
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">New Challenges</h2>
-           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {newChallenges.map(story => (
-              <StoryCard key={story.id} story={story} />
-            ))}
-          </div>
+          <SectionCarousel stories={newChallenges} />
         </section>
 
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">Right &amp; Wrong</h2>
-           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {rightAndWrong.map(story => (
-              <StoryCard key={story.id} story={story} />
-            ))}
-          </div>
+          <SectionCarousel stories={rightAndWrong} />
         </section>
 
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">Friendly Competition</h2>
-           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {friendlyCompetition.map(story => (
-              <StoryCard key={story.id} story={story} />
-            ))}
-          </div>
+          <SectionCarousel stories={friendlyCompetition} />
         </section>
 
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">Facing Fears</h2>
-           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {facingFears.map(story => (
-              <StoryCard key={story.id} story={story} />
-            ))}
-          </div>
+          <SectionCarousel stories={facingFears} />
         </section>
         
       </div>
