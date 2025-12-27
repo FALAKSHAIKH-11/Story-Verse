@@ -8,8 +8,6 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
 import Image from 'next/image';
@@ -32,24 +30,14 @@ export default function HomePage() {
     Autoplay({ delay: 3000, stopOnInteraction: true })
   )
 
-  const SectionCarousel = ({ stories }: { stories: (typeof adventureAndDiscovery) }) => (
-    <Carousel
-      opts={{
-        align: "start",
-        dragFree: true,
-      }}
-      className="w-full"
-    >
-      <CarouselContent className="-ml-4">
+  const StorySection = ({ stories }: { stories: (typeof adventureAndDiscovery) }) => (
+    <div className="flex overflow-x-auto space-x-4 pb-4 -mx-4 px-4">
         {stories.map((story) => (
-          <CarouselItem key={story.id} className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5">
-            <StoryCard story={story} />
-          </CarouselItem>
+            <div key={story.id} className="min-w-[250px] sm:min-w-[300px]">
+                <StoryCard story={story} />
+            </div>
         ))}
-      </CarouselContent>
-      <CarouselPrevious className="hidden md:flex" />
-      <CarouselNext className="hidden md:flex" />
-    </Carousel>
+    </div>
   );
 
   return (
@@ -102,42 +90,42 @@ export default function HomePage() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">Adventure &amp; Discovery</h2>
-          <SectionCarousel stories={adventureAndDiscovery} />
+          <StorySection stories={adventureAndDiscovery} />
         </section>
 
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">Magic &amp; Wonder</h2>
-          <SectionCarousel stories={magicAndWonder} />
+          <StorySection stories={magicAndWonder} />
         </section>
         
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">Making Friends</h2>
-          <SectionCarousel stories={makingFriends} />
+          <StorySection stories={makingFriends} />
         </section>
 
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">Growing and Changing</h2>
-          <SectionCarousel stories={growingAndChanging} />
+          <StorySection stories={growingAndChanging} />
         </section>
 
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">New Challenges</h2>
-          <SectionCarousel stories={newChallenges} />
+          <StorySection stories={newChallenges} />
         </section>
 
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">Right &amp; Wrong</h2>
-          <SectionCarousel stories={rightAndWrong} />
+          <StorySection stories={rightAndWrong} />
         </section>
 
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">Friendly Competition</h2>
-          <SectionCarousel stories={friendlyCompetition} />
+          <StorySection stories={friendlyCompetition} />
         </section>
 
         <section>
           <h2 className="text-3xl font-bold font-subheadline mb-6">Facing Fears</h2>
-          <SectionCarousel stories={facingFears} />
+          <StorySection stories={facingFears} />
         </section>
         
       </div>
