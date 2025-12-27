@@ -15,13 +15,13 @@
     {
       "id": "space-cover",
       "description": "A colorful spaceship flying through a nebula.",
-      "imageUrl": "https://images.unsplash.com/photo-1528412294453-619cb8787670?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzcGFjZXNoaXAlMjBuZWJ1bGF8ZW58MHx8fHwxNzY2Njc3MTU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1528412294453-619cb8787670?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzcGFjZXNoaXAlMjBuZWJ1bGF8ZW58MHx8fHwxNzY2Njc3MTU3fDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "spaceship nebula"
     },
     {
       "id": "forest-cover",
       "description": "A magical, glowing forest at night.",
-      "imageUrl": "https://images.unsplash.com/photo-1593848814511-c15e9ae11265?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYWdpYyUyMGZvcmVzdHxlbnwwfHx8fDE3NjY2NjUyNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1593848814511-c15e9ae11265?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYWdpYyUyMGZvcmVzdHxlbnwwfHx8fDE3NjY2NjUyNjF8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "magic forest"
     },
     {
@@ -147,7 +147,7 @@
     {
       "id": "fruit-adventure-cover",
       "description": "A colorful arrangement of different fruits.",
-      "imageUrl": "https://images.unsplash.com/photo-1579722279790-76cf411131d4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2xvcmZ1bCUyMGZydWl0c3xlbnwwfHx8fDE3NjY4NTQyNDV8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://i.ibb.co/7tgKdXJx/download-1.jpg",
       "imageHint": "colorful fruits"
     },
     {
