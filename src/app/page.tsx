@@ -1,5 +1,19 @@
+'use client';
+
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function StartPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      router.push('/stories');
+    }, 4000); // Redirect after 4 seconds to match the animation
+
+    return () => clearTimeout(timer); // Cleanup the timer if the component unmounts
+  }, [router]);
+
   return (
     <div className="w-full h-screen flex items-center justify-center">
       <h1 
