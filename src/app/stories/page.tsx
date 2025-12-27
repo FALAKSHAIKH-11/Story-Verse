@@ -150,14 +150,6 @@ export default function HomePage() {
           </div>
         </section>
         
-        <section>
-          <h2 className="text-3xl font-bold font-subheadline mb-6">All Stories</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {stories.map(story => (
-                <StoryCard key={story.id} story={story} />
-              ))}
-            </div>
-        </section>
       </div>
     </div>
   );
