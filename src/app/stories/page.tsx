@@ -73,7 +73,7 @@ export default function HomePage() {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <section>
-          <h2 className="text-3xl font-bold font-headline mb-6">Adventure &amp; Discovery</h2>
+          <h2 className="text-3xl font-bold font-subheadline mb-6">Adventure &amp; Discovery</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {newAdventures.map(story => (
               <StoryCard key={story.id} story={story} />
@@ -82,7 +82,7 @@ export default function HomePage() {
         </section>
 
         <section>
-          <h2 className="text-3xl font-bold font-headline mb-6">For Younger Readers</h2>
+          <h2 className="text-3xl font-bold font-subheadline mb-6">For Younger Readers</h2>
            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {forYoungerReaders.map(story => (
               <StoryCard key={story.id} story={story} />
@@ -91,7 +91,7 @@ export default function HomePage() {
         </section>
 
         <section>
-          <h2 className="text-3xl font-bold font-headline mb-6">Mysteries &amp; Puzzles</h2>
+          <h2 className="text-3xl font-bold font-subheadline mb-6">Mysteries &amp; Puzzles</h2>
            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {mysteries.map(story => (
               <StoryCard key={story.id} story={story} />
@@ -100,7 +100,7 @@ export default function HomePage() {
         </section>
         
         <section>
-          <h2 className="text-3xl font-bold font-headline mb-6">All Stories</h2>
+          <h2 className="text-3xl font-bold font-subheadline mb-6">All Stories</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {stories.map(story => (
                 <StoryCard key={story.id} story={story} />

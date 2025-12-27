@@ -19,6 +19,7 @@ export default {
       fontFamily: {
         body: ['"PT Sans"', 'sans-serif'],
         headline: ['"Luckiest Guy"', 'cursive'],
+        subheadline: ['"Balsamiq Sans"', 'cursive'],
         code: ['monospace'],
       },
       colors: {
