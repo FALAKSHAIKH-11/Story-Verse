@@ -311,11 +311,89 @@ export const stories: Story[] = [
         isEnd: true
       }
     }
-  }
+  },
+  {
+    id: 'magical-christmas-adventure',
+    title: 'A Magical Christmas Adventure',
+    description: 'A story about a magical Christmas adventure.',
+    ageRange: '5-7',
+    coverImageId: 'magical-christmas-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'It was Christmas Eve, and the air was filled with magic.',
+        imageId: 'magical-christmas-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'tinkus-merry-christmas',
+    title: "Tinku's Merry Christmas",
+    description: "A little bear's first Christmas.",
+    ageRange: '3-5',
+    coverImageId: 'tinku-christmas-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'Tinku the bear was very excited. It was his first Christmas!',
+        imageId: 'tinku-christmas-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'wild-hearts-migration',
+    title: "Wild Heart's Song of the Great Migration",
+    description: 'The epic journey of animals across the savanna.',
+    ageRange: '6-8',
+    coverImageId: 'great-migration-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'The sun rose over the savanna, signaling the start of the great migration.',
+        imageId: 'great-migration-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'hazel-ellas-christmas-wish',
+    title: "Hazel and Ella's Christmas Wish",
+    description: "Two sisters make a special Christmas wish.",
+    ageRange: '4-6',
+    coverImageId: 'christmas-wish-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'Hazel and Ella looked out the window at the Christmas star and made a wish.',
+        imageId: 'christmas-wish-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'cellists-magical-christmas',
+    title: "The Cellist's Magical Christmas",
+    description: 'A cellist discovers the magic of Christmas through music.',
+    ageRange: '7-9',
+    coverImageId: 'cellist-christmas-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'On a snowy Christmas night, a cellist played a magical tune that filled the air with warmth and joy.',
+        imageId: 'cellist-christmas-cover',
+        isEnd: true,
+      },
+    },
+  },
 ];
 
 export const getStoryById = (id: string): Story | undefined => {
   return stories.find((story) => story.id === id);
 };
-
-    
