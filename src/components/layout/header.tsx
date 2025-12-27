@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -15,7 +16,6 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { signOut } from "firebase/auth";
 import { useAuth } from "@/firebase";
-import { useEffect, useState } from "react";
 
 function HeaderActions() {
   const { user } = useUser();
@@ -74,12 +74,6 @@ function HeaderActions() {
 
 export function Header() {
   const pathname = usePathname();
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
 
   if (pathname === '/') {
     return null;
@@ -93,7 +87,7 @@ export function Header() {
             STORY VERSE
           </span>
         </Link>
-        {isClient && <HeaderActions />}
+        <HeaderActions />
       </div>
     </header>
   );
