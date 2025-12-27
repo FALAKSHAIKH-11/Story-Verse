@@ -32,26 +32,28 @@ export default function HomePage() {
     Autoplay({ delay: 3000, stopOnInteraction: true })
   )
 
-  const StorySection = ({ stories }: { stories: (typeof adventureAndDiscovery) }) => (
-    <Carousel
-      opts={{
-        align: "start",
-        loop: true,
-      }}
-      className="w-full"
-    >
-      <CarouselContent>
-        {stories.map((story, index) => (
-          <CarouselItem key={index} className="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
-             <div className="p-1 h-full">
-                <StoryCard story={story} />
-            </div>
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      <CarouselPrevious className="hidden md:flex" />
-      <CarouselNext className="hidden md:flex" />
-    </Carousel>
+  const StorySection = ({ title, stories }: { title: string, stories: (typeof adventureAndDiscovery) }) => (
+    <section>
+        <h2 className="text-3xl font-bold font-subheadline mb-6">{title}</h2>
+        <Carousel
+          opts={{
+            align: "start",
+          }}
+          className="w-full"
+        >
+          <CarouselContent>
+            {stories.map((story, index) => (
+              <CarouselItem key={index} className="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                <div className="p-1 h-full">
+                    <StoryCard story={story} />
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="hidden md:flex" />
+          <CarouselNext className="hidden md:flex" />
+        </Carousel>
+    </section>
   );
 
   return (
@@ -75,7 +77,7 @@ export default function HomePage() {
               return (
                 <CarouselItem key={index} className="pl-0">
                   <Link href={`/story/${story.id}`}>
-                    <div className="relative aspect-w-16 aspect-h-9 w-full h-64 md:h-80 overflow-hidden rounded-lg">
+                    <div className="relative aspect-w-16 aspect-h-9 w-full h-64 md:h-80 overflow-hidden rounded-2xl">
                     {coverImage && <Image
                         src={coverImage.imageUrl}
                         alt={story.title}
@@ -102,46 +104,14 @@ export default function HomePage() {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <section>
-          <h2 className="text-3xl font-bold font-subheadline mb-6">Adventure &amp; Discovery</h2>
-          <StorySection stories={adventureAndDiscovery} />
-        </section>
-
-        <section>
-          <h2 className="text-3xl font-bold font-subheadline mb-6">Magic &amp; Wonder</h2>
-          <StorySection stories={magicAndWonder} />
-        </section>
-        
-        <section>
-          <h2 className="text-3xl font-bold font-subheadline mb-6">Making Friends</h2>
-          <StorySection stories={makingFriends} />
-        </section>
-
-        <section>
-          <h2 className="text-3xl font-bold font-subheadline mb-6">Growing and Changing</h2>
-          <StorySection stories={growingAndChanging} />
-        </section>
-
-        <section>
-          <h2 className="text-3xl font-bold font-subheadline mb-6">New Challenges</h2>
-          <StorySection stories={newChallenges} />
-        </section>
-
-        <section>
-          <h2 className="text-3xl font-bold font-subheadline mb-6">Right &amp; Wrong</h2>
-          <StorySection stories={rightAndWrong} />
-        </section>
-
-        <section>
-          <h2 className="text-3xl font-bold font-subheadline mb-6">Friendly Competition</h2>
-          <StorySection stories={friendlyCompetition} />
-        </section>
-
-        <section>
-          <h2 className="text-3xl font-bold font-subheadline mb-6">Facing Fears</h2>
-          <StorySection stories={facingFears} />
-        </section>
-        
+        <StorySection title="Adventure & Discovery" stories={adventureAndDiscovery} />
+        <StorySection title="Magic & Wonder" stories={magicAndWonder} />
+        <StorySection title="Making Friends" stories={makingFriends} />
+        <StorySection title="Growing and Changing" stories={growingAndChanging} />
+        <StorySection title="New Challenges" stories={newChallenges} />
+        <StorySection title="Right & Wrong" stories={rightAndWrong} />
+        <StorySection title="Friendly Competition" stories={friendlyCompetition} />
+        <StorySection title="Facing Fears" stories={facingFears} />
       </div>
     </div>
   );
