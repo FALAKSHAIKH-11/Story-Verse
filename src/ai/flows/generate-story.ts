@@ -13,6 +13,7 @@ import { z } from 'genkit';
 
 const GenerateStoryInputSchema = z.object({
   prompt: z.string().describe('The user-provided prompt or idea for the story.'),
+  language: z.string().describe('The language in which to generate the story.'),
 });
 export type GenerateStoryInput = z.infer<typeof GenerateStoryInputSchema>;
 
@@ -35,16 +36,17 @@ const prompt = ai.definePrompt({
   output: { schema: GenerateStoryOutputSchema },
   prompt: `You are a magical storyteller for young children (ages 5-8).
   A child has given you an idea for a story.
-  Your task is to write a short, enchanting, and positive story based on their prompt.
+  Your task is to write a short, enchanting, and positive story based on their prompt, in the specified language.
+
+  Language: {{{language}}}
+  Story Idea: {{{prompt}}}
 
   The story should be simple, easy to understand, and have a happy ending.
   It should be between 3 and 5 paragraphs long.
   Do not include any scary or sad themes.
 
-  Story Idea: {{{prompt}}}
-
-  Based on this idea, please generate a complete story.
-  Also, create a title for the story and a very short, 2-word prompt for an image that captures the essence of the story.`,
+  Based on this idea, please generate a complete story in the requested language.
+  Also, create a title for the story and a very short, 2-word prompt for an image that captures the essence of the story. The title and image prompt should also be in the requested language.`,
 });
 
 const generateStoryFlow = ai.defineFlow(
