@@ -2,10 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 import { generateStoryAction } from '@/app/actions';
 import { type GenerateStoryOutput } from '@/ai/flows/generate-story';
@@ -18,7 +15,9 @@ import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
-import { useRouter } from 'next/navigation';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 const plotOptions = [
     'Growing & Changing',
@@ -51,15 +50,14 @@ const styleOptions = [
     'Pixar',
 ];
 
-const formSchema = z.object({
-  prompt: z.string().optional(),
-  plot: z.array(z.string()).min(1, 'Please select at least one plot theme.'),
-  moral: z.array(z.string()).min(1, 'Please select at least one moral.'),
-  style: z.string().min(1, 'Please select a visual style.'),
-  aspectRatio: z.enum(['16:9', '9:16']).default('16:9'),
-  age: z.coerce.number().default(6),
-  language: z.string().default('English'),
-});
+const languageOptions = [
+    'English',
+    'Spanish',
+    'French',
+    'German',
+    'Italian',
+    'Japanese',
+];
 
 const Section = ({ title, children }: { title: string, children: React.ReactNode }) => (
     <div className="space-y-3 animate-in fade-in-50 slide-in-from-bottom-5 duration-500">
@@ -89,13 +87,14 @@ export default function CreateStoryPage() {
   const [story, setStory] = useState<GenerateStoryOutput | null>(null);
   const [isLoading, setIsLoading] =useState(false);
   const [error, setError] = useState<string | null>(null);
-  const router = useRouter();
 
   const [prompt, setPrompt] = useState('');
   const [selectedPlot, setSelectedPlot] = useState<string[]>([]);
   const [selectedMoral, setSelectedMoral] = useState<string[]>([]);
   const [selectedStyle, setSelectedStyle] = useState<string | null>(null);
   const [aspectRatio, setAspectRatio] = useState<'16:9' | '9:16'>('16:9');
+  const [age, setAge] = useState<number>(6);
+  const [language, setLanguage] = useState<string>('English');
   
   const toggleSelection = (option: string, selection: string[], setSelection: React.Dispatch<React.SetStateAction<string[]>>) => {
     setSelection(prev => 
@@ -124,8 +123,8 @@ export default function CreateStoryPage() {
         moral: selectedMoral,
         style: selectedStyle,
         aspectRatio: aspectRatio,
-        age: 6, // Default values, can be changed later
-        language: 'English',
+        age: age,
+        language: language,
     });
 
     if (result.success) {
@@ -184,6 +183,31 @@ export default function CreateStoryPage() {
         }}
         className="space-y-8"
       >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <Section title="Select a Language">
+                <Select value={language} onValueChange={setLanguage}>
+                    <SelectTrigger>
+                        <SelectValue placeholder="Select a language" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {languageOptions.map(lang => (
+                            <SelectItem key={lang} value={lang}>{lang}</SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+            </Section>
+            <Section title="Set Reader's Age">
+                <Input 
+                    type="number" 
+                    value={age} 
+                    onChange={(e) => setAge(Number(e.target.value))}
+                    min={2}
+                    max={12}
+                    className="w-full"
+                />
+            </Section>
+        </div>
+        
         <Section title="Aspect Ratio">
             <Tabs value={aspectRatio} onValueChange={(value) => setAspectRatio(value as '16:9' | '9:16')} className="w-full">
                 <TabsList className="grid w-full grid-cols-2">
