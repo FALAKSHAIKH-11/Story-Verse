@@ -32,7 +32,7 @@ export default function HomePage() {
     Autoplay({ delay: 3000, stopOnInteraction: true })
   )
 
-  const SectionCarousel = ({ stories }: { stories: typeof adventureAndDiscovery }) => (
+  const SectionCarousel = ({ stories }: { stories: (typeof adventureAndDiscovery) }) => (
     <Carousel
       opts={{
         align: "start",
@@ -73,7 +73,7 @@ export default function HomePage() {
               return (
                 <CarouselItem key={index} className="pl-0">
                   <Link href={`/story/${story.id}`}>
-                    <div className="relative aspect-[16/9] w-full h-64 md:h-80 overflow-hidden rounded-lg">
+                    <div className="relative aspect-w-16 aspect-h-9 w-full h-64 md:h-80 overflow-hidden rounded-lg">
                     {coverImage && <Image
                         src={coverImage.imageUrl}
                         alt={story.title}
