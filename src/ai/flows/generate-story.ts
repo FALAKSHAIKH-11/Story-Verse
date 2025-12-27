@@ -14,12 +14,13 @@ import { z } from 'genkit';
 const GenerateStoryInputSchema = z.object({
   prompt: z.string().describe('The user-provided prompt or idea for the story.'),
   language: z.string().describe('The language in which to generate the story.'),
+  age: z.number().describe('The target age of the child the story is for.'),
 });
 export type GenerateStoryInput = z.infer<typeof GenerateStoryInputSchema>;
 
 const GenerateStoryOutputSchema = z.object({
   title: z.string().describe('A creative and engaging title for the story.'),
-  story: z.string().describe('The full text of the generated story. It should be appropriate for a young child (around 5-8 years old), with a positive and gentle tone. The story should be 3-5 paragraphs long.'),
+  story: z.string().describe('The full text of the generated story. It should be appropriate for the target age, with a positive and gentle tone. The story should be 3-5 paragraphs long.'),
   imagePrompt: z.string().describe('A simple, descriptive prompt of 1-2 keywords for generating a cover image for the story. For example, "friendly dragon" or "magic castle".'),
 });
 export type GenerateStoryOutput = z.infer<typeof GenerateStoryOutputSchema>;
@@ -34,14 +35,16 @@ const prompt = ai.definePrompt({
   name: 'generateStoryPrompt',
   input: { schema: GenerateStoryInputSchema },
   output: { schema: GenerateStoryOutputSchema },
-  prompt: `You are a magical storyteller for young children (ages 5-8).
+  prompt: `You are a magical storyteller for young children.
   A child has given you an idea for a story.
-  Your task is to write a short, enchanting, and positive story based on their prompt, in the specified language.
+  Your task is to write a short, enchanting, and positive story based on their prompt, in the specified language, and tailored for the child's age.
 
   Language: {{{language}}}
+  Target Age: {{{age}}}
   Story Idea: {{{prompt}}}
 
   The story should be simple, easy to understand, and have a happy ending.
+  The vocabulary and sentence structure should be appropriate for the target age.
   It should be between 3 and 5 paragraphs long.
   Do not include any scary or sad themes.
 
