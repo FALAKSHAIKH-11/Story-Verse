@@ -3,6 +3,7 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from "@/components/ui/toaster"
 import { BottomNav } from '@/components/layout/bottom-nav';
+import { Header } from '@/components/layout/header';
 
 export const metadata: Metadata = {
   title: 'STORY VERSE',
@@ -23,7 +24,8 @@ export default function RootLayout({
       </head>
       <body className={cn("font-body antialiased", "min-h-screen bg-background font-sans")}>
         <div className="relative flex min-h-screen flex-col">
-          <main className="flex-1 pb-20">{children}</main>
+          <Header />
+          <main className="flex-1 pb-20 pt-16">{children}</main>
           <BottomNav />
         </div>
         <Toaster />
