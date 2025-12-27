@@ -17,7 +17,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 export default function HomePage() {
   const featuredStories = stories.slice(0, 4);
   const newAdventures = stories.slice(3);
-  const forYoungerReaders = stories.filter(s => s.ageRange.startsWith('4') || s.ageRange.startsWith('5'));
+  const magicAndWonder = stories.filter(s => s.id.includes('magic') || s.id.includes('dragon'));
   const mysteries = stories.filter(s => s.id.includes('mystery'));
 
   const plugin = React.useRef(
@@ -82,9 +82,9 @@ export default function HomePage() {
         </section>
 
         <section>
-          <h2 className="text-3xl font-bold font-subheadline mb-6">For Younger Readers</h2>
+          <h2 className="text-3xl font-bold font-subheadline mb-6">Magic &amp; Wonder</h2>
            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {forYoungerReaders.map(story => (
+            {magicAndWonder.map(story => (
               <StoryCard key={story.id} story={story} />
             ))}
           </div>
