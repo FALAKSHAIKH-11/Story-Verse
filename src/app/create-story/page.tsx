@@ -36,6 +36,8 @@ import {
 import { LoaderCircle, WandSparkles, Image as ImageIcon, X } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Image from 'next/image';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { cn } from '@/lib/utils';
 
 const formSchema = z.object({
   prompt: z
@@ -44,6 +46,7 @@ const formSchema = z.object({
   language: z.string(),
   age: z.coerce.number().min(3, "Age must be at least 3.").max(12, "This app is for children up to age 12."),
   referenceImage: z.string().optional(),
+  aspectRatio: z.enum(['16:9', '9:16']).default('16:9'),
 });
 
 export default function CreateStoryPage() {
@@ -51,6 +54,7 @@ export default function CreateStoryPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [aspectRatio, setAspectRatio] = useState<'16:9' | '9:16'>('16:9');
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -58,6 +62,7 @@ export default function CreateStoryPage() {
       prompt: 'A brave knight who is friends with a shy dragon.',
       language: 'English',
       age: 6,
+      aspectRatio: '16:9',
     },
   });
 
@@ -65,6 +70,7 @@ export default function CreateStoryPage() {
     setIsLoading(true);
     setError(null);
     setStory(null);
+    setAspectRatio(values.aspectRatio);
 
     const result = await generateStoryAction(values);
 
@@ -180,6 +186,38 @@ export default function CreateStoryPage() {
                   <FormMessage />
                 </FormItem>
 
+                <FormField
+                  control={form.control}
+                  name="aspectRatio"
+                  render={({ field }) => (
+                    <FormItem className="space-y-3">
+                      <FormLabel>Image Aspect Ratio</FormLabel>
+                      <FormControl>
+                        <RadioGroup
+                          onValueChange={field.onChange}
+                          defaultValue={field.value}
+                          className="flex space-x-4"
+                        >
+                          <FormItem className="flex items-center space-x-2 space-y-0">
+                            <FormControl>
+                              <RadioGroupItem value="16:9" id="r1" />
+                            </FormControl>
+                            <FormLabel htmlFor="r1" className="font-normal">Horizontal (16:9)</FormLabel>
+                          </FormItem>
+                          <FormItem className="flex items-center space-x-2 space-y-0">
+                            <FormControl>
+                              <RadioGroupItem value="9:16" id="r2" />
+                            </FormControl>
+                            <FormLabel htmlFor="r2" className="font-normal">Vertical (9:16)</FormLabel>
+                          </FormItem>
+                        </RadioGroup>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <FormField
                     control={form.control}
@@ -262,9 +300,12 @@ export default function CreateStoryPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+              <div className={cn("relative w-full overflow-hidden rounded-lg", {
+                'aspect-video': aspectRatio === '16:9',
+                'aspect-[9/16]': aspectRatio === '9:16',
+              })}>
                 <Image
-                  src={`https://picsum.photos/seed/${story.title.replace(/\s/g, '-')}/800/450`}
+                  src={`https://picsum.photos/seed/${story.title.replace(/\s/g, '-')}/${aspectRatio === '16:9' ? 800 : 450}/${aspectRatio === '16:9' ? 450 : 800}`}
                   alt={story.title}
                   data-ai-hint={story.imagePrompt}
                   fill

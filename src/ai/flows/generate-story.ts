@@ -21,6 +21,7 @@ const GenerateStoryInputSchema = z.object({
     .describe(
       "An optional reference image provided by the user, as a data URI."
     ),
+   aspectRatio: z.enum(['16:9', '9:16']).optional().describe('The desired aspect ratio for the cover image.'),
 });
 export type GenerateStoryInput = z.infer<typeof GenerateStoryInputSchema>;
 
