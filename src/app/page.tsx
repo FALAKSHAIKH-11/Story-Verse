@@ -1,11 +1,9 @@
 import { StoryCard } from '@/components/features/story-card';
-import { Header } from '@/components/layout/header';
 import { stories } from '@/lib/stories';
 
 export default function Home() {
   return (
     <>
-      <Header />
       <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold font-headline text-foreground tracking-tight">
