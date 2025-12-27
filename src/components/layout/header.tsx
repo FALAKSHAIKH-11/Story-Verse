@@ -2,16 +2,31 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, UserCircle } from "lucide-react";
+import { Mail, User, Palette } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useUser } from "@/firebase";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { signOut } from "firebase/auth";
+import { useAuth } from "@/firebase";
 
 export function Header() {
   const pathname = usePathname();
   const { user } = useUser();
+  const auth = useAuth();
 
   if (pathname === '/') {
     return null;
+  }
+
+  const handleSignOut = () => {
+    signOut(auth);
   }
 
   return (
@@ -22,17 +37,46 @@ export function Header() {
             STORY VERSE
           </span>
         </Link>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
           <Button variant="ghost" size="icon">
-            <Bell className="h-7 w-7" />
+            <Mail className="h-6 w-6" />
             <span className="sr-only">Notifications</span>
           </Button>
-          <Button variant="ghost" size="icon" asChild>
-            <Link href={user ? "/profile" : "/signup"}>
-              <UserCircle className="h-7 w-7" />
-              <span className="sr-only">User Profile</span>
-            </Link>
-          </Button>
+           <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <User className="h-6 w-6" />
+                  <span className="sr-only">User Profile</span>
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+                {user ? (
+                    <>
+                        <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem asChild>
+                            <Link href="/customize">
+                                <Palette className="mr-2 h-4 w-4" />
+                                <span>Customize Character</span>
+                            </Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem onClick={handleSignOut}>
+                            Log out
+                        </DropdownMenuItem>
+                    </>
+                ) : (
+                    <>
+                        <DropdownMenuItem asChild>
+                            <Link href="/login">Log In</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                            <Link href="/signup">Sign Up</Link>
+                        </DropdownMenuItem>
+                    </>
+                )}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
     </header>
