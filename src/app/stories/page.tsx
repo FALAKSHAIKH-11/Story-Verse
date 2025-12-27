@@ -15,7 +15,7 @@ import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function HomePage() {
-  const featuredStories = stories.slice(0, 3);
+  const featuredStories = stories.slice(0, 5);
   const newAdventures = stories.slice(3);
   const forYoungerReaders = stories.filter(s => s.ageRange.startsWith('4') || s.ageRange.startsWith('5'));
   const mysteries = stories.filter(s => s.id.includes('mystery'));
@@ -31,33 +31,34 @@ export default function HomePage() {
           plugins={[plugin.current]}
           opts={{
             loop: true,
+            align: "start",
           }}
           className="w-full"
           onMouseEnter={plugin.current.stop}
           onMouseLeave={plugin.current.reset}
         >
-          <CarouselContent>
+          <CarouselContent className="-ml-4">
             {featuredStories.map((story, index) => {
                const coverImage = PlaceHolderImages.find(
                   (img) => img.id === story.coverImageId
                 );
               return (
-                <CarouselItem key={index}>
+                <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
                   <Link href={`/story/${story.id}`}>
-                    <div className="relative aspect-[16/9] w-full h-64 md:h-96 overflow-hidden rounded-lg">
+                    <div className="relative aspect-[16/9] w-full h-64 md:h-80 overflow-hidden rounded-lg">
                     {coverImage && <Image
                         src={coverImage.imageUrl}
                         alt={story.title}
                         fill
                         className="object-cover"
-                        priority={index === 0}
+                        priority={index < 3}
                       />}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                      <div className="absolute bottom-0 left-0 p-8">
-                          <h2 className="text-3xl md:text-5xl font-bold font-headline text-white tracking-tight">
+                      <div className="absolute bottom-0 left-0 p-6">
+                          <h2 className="text-2xl md:text-3xl font-bold font-headline text-white tracking-tight">
                               {story.title}
                           </h2>
-                          <p className="mt-2 max-w-xl text-lg text-white/90">
+                          <p className="mt-1 max-w-xl text-md text-white/90 line-clamp-2">
                               {story.description}
                           </p>
                       </div>
