@@ -8,14 +8,13 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find(img => img.id === 'home-hero');
 
   return (
     <div className="w-full">
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28">
-        <div className="container relative grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-          <div className="text-center md:text-left">
+        <div className="container relative grid grid-cols-1 gap-8 items-center">
+          <div className="text-center">
             <h1 
               className="text-6xl md:text-8xl font-bold font-headline text-primary tracking-wider leading-tight"
               style={{textShadow: '0 4px 8px hsla(var(--foreground), 0.2)'}}
@@ -24,10 +23,10 @@ export default function Home() {
               <br />
               <span className="text-primary-foreground/90" style={{color: 'hsl(var(--primary))'}}>VERSE</span>
             </h1>
-            <p className="mt-6 max-w-lg mx-auto md:mx-0 text-lg text-foreground/80 font-medium" style={{textShadow: '0 1px 2px hsla(var(--background), 0.5)'}}>
+            <p className="mt-6 max-w-lg mx-auto text-lg text-foreground/80 font-medium" style={{textShadow: '0 1px 2px hsla(var(--background), 0.5)'}}>
               Dive into magical worlds where YOU are the hero. Every choice you make creates a new story. Ready to play?
             </p>
-             <div className="mt-8 flex gap-4 justify-center md:justify-start">
+             <div className="mt-8 flex gap-4 justify-center">
               <Button asChild size="lg" className="font-bold text-lg rounded-full">
                 <Link href="#story-carousel">Choose a Story</Link>
               </Button>
@@ -35,18 +34,6 @@ export default function Home() {
                 <Link href="/customize">Create Your Hero</Link>
               </Button>
             </div>
-          </div>
-          <div className="relative h-80 md:h-96">
-            {heroImage && (
-              <Image
-                src={heroImage.imageUrl}
-                alt={heroImage.description}
-                data-ai-hint={heroImage.imageHint}
-                fill
-                className="object-contain drop-shadow-2xl"
-                priority
-              />
-            )}
           </div>
         </div>
       </section>
