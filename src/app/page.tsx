@@ -19,9 +19,7 @@ export default function Home() {
               className="text-6xl md:text-8xl font-bold font-headline text-primary tracking-wider leading-tight"
               style={{textShadow: '0 4px 8px hsla(var(--foreground), 0.2)'}}
             >
-              STORY
-              <br />
-              <span className="text-primary-foreground/90" style={{color: 'hsl(var(--primary))'}}>VERSE</span>
+              STORY <span className="text-primary-foreground/90" style={{color: 'hsl(var(--primary))'}}>VERSE</span>
             </h1>
             <p className="mt-6 max-w-lg mx-auto text-lg text-foreground/80 font-medium" style={{textShadow: '0 1px 2px hsla(var(--background), 0.5)'}}>
               Dive into magical worlds where YOU are the hero. Every choice you make creates a new story. Ready to play?
