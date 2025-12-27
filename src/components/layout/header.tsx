@@ -15,20 +15,74 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { signOut } from "firebase/auth";
 import { useAuth } from "@/firebase";
+import { useEffect, useState } from "react";
 
-export function Header() {
-  const pathname = usePathname();
+function HeaderActions() {
   const { user } = useUser();
   const auth = useAuth();
-
-  if (pathname === '/') {
-    return null;
-  }
 
   const handleSignOut = () => {
     if(auth) {
       signOut(auth);
     }
+  }
+
+  return (
+     <div className="flex items-center gap-2">
+        <Button variant="ghost" size="icon">
+          <Mail />
+          <span className="sr-only">Notifications</span>
+        </Button>
+         <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <User />
+                <span className="sr-only">User Profile</span>
+              </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+              {user ? (
+                  <>
+                      <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem asChild>
+                          <Link href="/customize">
+                              <Palette className="mr-2 h-4 w-4" />
+                              <span>Customize Character</span>
+                          </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onClick={handleSignOut}>
+                          Log out
+                      </DropdownMenuItem>
+                  </>
+              ) : (
+                  <>
+                      <DropdownMenuItem asChild>
+                          <Link href="/login">Log In</Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild>
+                          <Link href="/signup">Sign Up</Link>
+                      </DropdownMenuItem>
+                  </>
+              )}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+  )
+}
+
+export function Header() {
+  const pathname = usePathname();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+
+  if (pathname === '/') {
+    return null;
   }
 
   return (
@@ -39,47 +93,7 @@ export function Header() {
             STORY VERSE
           </span>
         </Link>
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon">
-            <Mail />
-            <span className="sr-only">Notifications</span>
-          </Button>
-           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <User />
-                  <span className="sr-only">User Profile</span>
-                </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-                {user ? (
-                    <>
-                        <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem asChild>
-                            <Link href="/customize">
-                                <Palette className="mr-2 h-4 w-4" />
-                                <span>Customize Character</span>
-                            </Link>
-                        </DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem onClick={handleSignOut}>
-                            Log out
-                        </DropdownMenuItem>
-                    </>
-                ) : (
-                    <>
-                        <DropdownMenuItem asChild>
-                            <Link href="/login">Log In</Link>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem asChild>
-                            <Link href="/signup">Sign Up</Link>
-                        </DropdownMenuItem>
-                    </>
-                )}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
+        {isClient && <HeaderActions />}
       </div>
     </header>
   );
