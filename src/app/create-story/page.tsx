@@ -33,7 +33,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { LoaderCircle, WandSparkles } from 'lucide-react';
+import { LoaderCircle, WandSparkles, Image as ImageIcon, X } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Image from 'next/image';
 
@@ -43,12 +43,14 @@ const formSchema = z.object({
     .min(10, 'Please describe your story idea in at least 10 characters.'),
   language: z.string(),
   age: z.coerce.number().min(3, "Age must be at least 3.").max(12, "This app is for children up to age 12."),
+  referenceImage: z.string().optional(),
 });
 
 export default function CreateStoryPage() {
   const [story, setStory] = useState<GenerateStoryOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -74,6 +76,29 @@ export default function CreateStoryPage() {
 
     setIsLoading(false);
   }
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const dataUri = reader.result as string;
+        setImagePreview(dataUri);
+        form.setValue('referenceImage', dataUri);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const removeImage = () => {
+    setImagePreview(null);
+    form.setValue('referenceImage', undefined);
+    // Reset file input
+    const input = document.getElementById('image-upload') as HTMLInputElement;
+    if (input) {
+      input.value = '';
+    }
+  };
 
   return (
     <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
@@ -118,6 +143,43 @@ export default function CreateStoryPage() {
                     </FormItem>
                   )}
                 />
+
+                <FormItem>
+                  <FormLabel>Reference Image (Optional)</FormLabel>
+                  <FormControl>
+                    {imagePreview ? (
+                      <div className="relative aspect-video w-full group">
+                        <Image src={imagePreview} alt="Reference image preview" fill className="object-contain rounded-md border p-2" />
+                        <Button
+                          type="button"
+                          variant="destructive"
+                          size="icon"
+                          className="absolute top-2 right-2 h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity"
+                          onClick={removeImage}
+                        >
+                          <X className="h-4 w-4" />
+                          <span className="sr-only">Remove image</span>
+                        </Button>
+                      </div>
+                    ) : (
+                      <label
+                        htmlFor="image-upload"
+                        className="relative flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer hover:bg-accent"
+                      >
+                        <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                          <ImageIcon className="w-8 h-8 mb-2 text-muted-foreground" />
+                          <p className="mb-2 text-sm text-muted-foreground">
+                            <span className="font-semibold">Click to upload</span> or drag and drop
+                          </p>
+                          <p className="text-xs text-muted-foreground">PNG, JPG, or WEBP</p>
+                        </div>
+                        <input id="image-upload" type="file" className="hidden" accept="image/png, image/jpeg, image/webp" onChange={handleImageChange} />
+                      </label>
+                    )}
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <FormField
                     control={form.control}

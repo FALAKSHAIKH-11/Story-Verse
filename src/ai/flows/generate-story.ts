@@ -15,6 +15,12 @@ const GenerateStoryInputSchema = z.object({
   prompt: z.string().describe('The user-provided prompt or idea for the story.'),
   language: z.string().describe('The language in which to generate the story.'),
   age: z.number().describe('The target age of the child the story is for.'),
+  referenceImage: z
+    .string()
+    .optional()
+    .describe(
+      "An optional reference image provided by the user, as a data URI."
+    ),
 });
 export type GenerateStoryInput = z.infer<typeof GenerateStoryInputSchema>;
 
@@ -38,10 +44,12 @@ const prompt = ai.definePrompt({
   prompt: `You are a magical storyteller for young children.
   A child has given you an idea for a story.
   Your task is to write a short, enchanting, and positive story based on their prompt, in the specified language, and tailored for the child's age.
+  {{#if referenceImage}}Use the provided image as the primary inspiration for the characters and setting of the story.{{/if}}
 
   Language: {{{language}}}
   Target Age: {{{age}}}
   Story Idea: {{{prompt}}}
+  {{#if referenceImage}}Reference Image: {{media url=referenceImage}}{{/if}}
 
   The story should be simple, easy to understand, and have a happy ending.
   The vocabulary and sentence structure should be appropriate for the target age.
