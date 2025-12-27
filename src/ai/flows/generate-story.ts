@@ -12,9 +12,12 @@ import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
 const GenerateStoryInputSchema = z.object({
-  prompt: z.string().describe('The user-provided prompt or idea for the story.'),
+  prompt: z.string().optional().describe('The user-provided prompt or idea for the story.'),
   language: z.string().describe('The language in which to generate the story.'),
   age: z.number().describe('The target age of the child the story is for.'),
+  plot: z.array(z.string()).optional().describe('A list of plot points or themes to include.'),
+  moral: z.array(z.string()).optional().describe('A list of moral themes for the story.'),
+  style: z.string().optional().describe('The visual style for the cover image.'),
   referenceImage: z
     .string()
     .optional()
@@ -43,22 +46,45 @@ const prompt = ai.definePrompt({
   input: { schema: GenerateStoryInputSchema },
   output: { schema: GenerateStoryOutputSchema },
   prompt: `You are a magical storyteller for young children.
-  A child has given you an idea for a story.
-  Your task is to write a short, enchanting, and positive story based on their prompt, in the specified language, and tailored for the child's age.
+  Your task is to write a short, enchanting, and positive story based on the child's preferences, in the specified language, and tailored for their age.
   {{#if referenceImage}}Use the provided image as the primary inspiration for the characters and setting of the story.{{/if}}
 
   Language: {{{language}}}
   Target Age: {{{age}}}
+
+  {{#if prompt}}
   Story Idea: {{{prompt}}}
-  {{#if referenceImage}}Reference Image: {{media url=referenceImage}}{{/if}}
+  {{/if}}
+
+  {{#if plot}}
+  Incorporate the following plot themes:
+  {{#each plot}}
+  - {{{this}}}
+  {{/each}}
+  {{/if}}
+
+  {{#if moral}}
+  The story should teach the following moral lesson(s):
+  {{#each moral}}
+  - {{{this}}}
+  {{/each}}
+  {{/if}}
+
+  {{#if style}}
+  The visual style of the story's cover image should be: {{{style}}}. Use this to guide your image prompt.
+  {{/if}}
+
+  {{#if referenceImage}}
+  Reference Image: {{media url=referenceImage}}
+  {{/if}}
 
   The story should be simple, easy to understand, and have a happy ending.
   The vocabulary and sentence structure should be appropriate for the target age.
   It should be between 3 and 5 paragraphs long.
   Do not include any scary or sad themes.
 
-  Based on this idea, please generate a complete story in the requested language.
-  Also, create a title for the story and a very short, 2-word prompt for an image that captures the essence of the story. The title and image prompt should also be in the requested language.`,
+  Based on all this information, please generate a complete story in the requested language.
+  Also, create a title for the story and a very short, 2-word image prompt that captures the essence of the story and its visual style. The title and image prompt should also be in the requested language.`,
 });
 
 const generateStoryFlow = ai.defineFlow(
