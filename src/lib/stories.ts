@@ -264,8 +264,58 @@ export const stories: Story[] = [
       },
     },
   },
+  {
+    id: 'crystal-bond',
+    title: 'The Crystal Bond',
+    description: 'A story about a magical crystal.',
+    ageRange: '5-7',
+    coverImageId: 'crystal-bond-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'In a land of sparkling mountains, you find a glowing crystal.',
+        imageId: 'crystal-bond-cover',
+        isEnd: true
+      }
+    }
+  },
+  {
+    id: 'ebrars-tea-garden',
+    title: 'Ebrar\'s Tea Garden Adventure',
+    description: 'An adventure in a magical tea garden.',
+    ageRange: '4-6',
+    coverImageId: 'tea-garden-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'Welcome to Ebrar\'s Tea Garden, where the tea leaves whisper secrets.',
+        imageId: 'tea-garden-cover',
+        isEnd: true
+      }
+    }
+  },
+  {
+    id: 'babys-fruit-adventure',
+    title: 'Baby\'s Fruit Adventure',
+    description: 'A fun story about a baby exploring different fruits.',
+    ageRange: '3-5',
+    coverImageId: 'fruit-adventure-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'Once upon a time, a little baby went on an adventure to taste all the fruits in the world.',
+        imageId: 'fruit-adventure-cover',
+        isEnd: true
+      }
+    }
+  }
 ];
 
 export const getStoryById = (id: string): Story | undefined => {
   return stories.find((story) => story.id === id);
 };
+
+    
