@@ -26,7 +26,9 @@ export function Header() {
   }
 
   const handleSignOut = () => {
-    signOut(auth);
+    if(auth) {
+      signOut(auth);
+    }
   }
 
   return (
@@ -39,13 +41,13 @@ export function Header() {
         </Link>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="icon">
-            <Mail className="h-7 w-7" />
+            <Mail />
             <span className="sr-only">Notifications</span>
           </Button>
            <DropdownMenu>
             <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon">
-                  <User className="h-7 w-7" />
+                  <User />
                   <span className="sr-only">User Profile</span>
                 </Button>
             </DropdownMenuTrigger>
