@@ -119,6 +119,18 @@
       "description": "A magical unicorn in a forest.",
       "imageUrl": "https://images.unsplash.com/photo-1672855578640-f146da047985?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWdpY2FsJTIwdW5pY29ybnxlbnwwfHx8fDE3NjY4MjkzNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "magical unicorn"
+    },
+    {
+      "id": "alphabet-adventure-cover",
+      "description": "Colorful alphabet blocks spelling out 'ABC'.",
+      "imageUrl": "https://images.unsplash.com/photo-1601137176664-638517a123fe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhbHBoYWJldCUyMGJsb2Nrc3xlbnwwfHx8fDE3NjY3ODQ4MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "alphabet blocks"
+    },
+    {
+      "id": "lost-light-island-cover",
+      "description": "A mysterious island shrouded in mist at dusk.",
+      "imageUrl": "https://images.unsplash.com/photo-1720041802374-db32d4263016?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxteXN0ZXJpb3VzJTIwaXNsYW5kfGVufDB8fHx8MTc2Njg1MzcyNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mysterious island"
     }
   ]
 }

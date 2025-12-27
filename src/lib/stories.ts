@@ -216,6 +216,54 @@ export const stories: Story[] = [
     startNodeId: 1,
     nodes: {},
   },
+  {
+    id: 'alphabet-adventure',
+    title: 'The Alphabet Adventure',
+    description: 'Journey through a land of letters to solve a word puzzle.',
+    ageRange: '4-6',
+    coverImageId: 'alphabet-adventure-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'You find a colorful land where letters are alive! A wise owl tells you that to open the magic gate, you must find the letters C, A, and T.',
+        imageId: 'alphabet-adventure-cover',
+        choices: [
+          { text: 'Look for the letter C', nextNodeId: 2 },
+        ],
+      },
+      2: {
+        id: 2,
+        text: 'You found the letter C hiding behind a cloud! Now for the next one.',
+        imageId: 'alphabet-adventure-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'island-of-lost-light',
+    title: 'The Island of Lost Light',
+    description: 'Bring back the light to a mysterious island shrouded in darkness.',
+    ageRange: '7-9',
+    coverImageId: 'lost-light-island-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'You sail to a mysterious island where the light has been stolen by a tricky shadow creature. The islanders ask for your help.',
+        imageId: 'lost-light-island-cover',
+        choices: [
+          { text: 'Follow the shadow creature\'s trail', nextNodeId: 2 },
+        ],
+      },
+      2: {
+        id: 2,
+        text: 'The trail leads you to a dark forest, but you are not afraid. You\'ve brought your own lantern!',
+        imageId: 'lost-light-island-cover',
+        isEnd: true,
+      },
+    },
+  },
 ];
 
 export const getStoryById = (id: string): Story | undefined => {
