@@ -4,9 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bell, UserCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useUser } from "@/firebase";
 
 export function Header() {
   const pathname = usePathname();
+  const { user } = useUser();
 
   if (pathname === '/') {
     return null;
@@ -23,9 +25,11 @@ export function Header() {
             <Bell className="h-6 w-6" />
             <span className="sr-only">Notifications</span>
           </Button>
-          <Button variant="ghost" size="icon">
-            <UserCircle className="h-6 w-6" />
-            <span className="sr-only">User Profile</span>
+          <Button variant="ghost" size="icon" asChild>
+            <Link href={user ? "/profile" : "/signup"}>
+              <UserCircle className="h-6 w-6" />
+              <span className="sr-only">User Profile</span>
+            </Link>
           </Button>
         </div>
       </div>
