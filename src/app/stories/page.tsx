@@ -15,7 +15,7 @@ import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function HomePage() {
-  const featuredStories = stories.slice(0, 5);
+  const featuredStories = stories.slice(0, 4);
   const newAdventures = stories.slice(3);
   const forYoungerReaders = stories.filter(s => s.ageRange.startsWith('4') || s.ageRange.startsWith('5'));
   const mysteries = stories.filter(s => s.id.includes('mystery'));
@@ -43,7 +43,7 @@ export default function HomePage() {
                   (img) => img.id === story.coverImageId
                 );
               return (
-                <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                <CarouselItem key={index} className="pl-4">
                   <Link href={`/story/${story.id}`}>
                     <div className="relative aspect-[16/9] w-full h-64 md:h-80 overflow-hidden rounded-lg">
                     {coverImage && <Image
