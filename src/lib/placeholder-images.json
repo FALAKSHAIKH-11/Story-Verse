@@ -37,6 +37,24 @@
       "imageHint": "fairy castle"
     },
     {
+      "id": "castle-throne-room",
+      "description": "An empty, grand throne room with a large throne.",
+      "imageUrl": "https://images.unsplash.com/photo-1531777319985-9dca28eeae64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0aHJvbmUlMjByb29tfGVufDB8fHx8MTc2NjgyODY0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "throne room"
+    },
+    {
+      "id": "castle-crown",
+      "description": "A shiny gold crown with jewels.",
+      "imageUrl": "https://images.unsplash.com/photo-1742189415527-9149c0c546c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnb2xkJTIwY3Jvd258ZW58MHx8fHwxNzY2ODE5MDA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gold crown"
+    },
+    {
+      "id": "castle-kitchen",
+      "description": "A bustling medieval kitchen with chefs.",
+      "imageUrl": "https://images.unsplash.com/photo-1642799006886-9844db36ca6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXN0bGUlMjBraXRjaGVufGVufDB8fHx8MTc2NjgyODY0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "castle kitchen"
+    },
+    {
       "id": "dragon-cave",
       "description": "The entrance to a dark cave.",
       "imageUrl": "https://images.unsplash.com/photo-1613410881978-0ddd6ecbd6f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkYXJrJTIwY2F2ZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",

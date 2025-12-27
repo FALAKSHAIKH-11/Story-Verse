@@ -122,6 +122,37 @@ export const stories: Story[] = [
     startNodeId: 1,
     nodes: {},
   },
+  {
+    id: 'castle-mystery',
+    title: 'The Royal Mishap',
+    description: "The king's crown is missing! Explore the castle and find it before the royal parade.",
+    ageRange: '5-8',
+    coverImageId: 'castle-cover',
+    startNodeId: 1,
+    nodes: {
+        1: {
+            id: 1,
+            text: "You are visiting a grand castle for the Royal Parade! But there's a problem—the king has lost his crown! The parade starts in one hour. The king thinks he might have left it in the Throne Room or the Royal Kitchen.",
+            imageId: 'castle-throne-room',
+            choices: [
+                { text: "Check the Throne Room", nextNodeId: 2 },
+                { text: "Check the Royal Kitchen", nextNodeId: 3 }
+            ]
+        },
+        2: {
+            id: 2,
+            text: "You search the magnificent Throne Room. Behind the grand throne, you find a golden, sparkly crown! You saved the parade! The king is so grateful, he makes you the Royal Crown Finder for life.",
+            imageId: 'castle-crown',
+            isEnd: true
+        },
+        3: {
+            id: 3,
+            text: "You dash to the Royal Kitchen. It smells of delicious cakes, but there's no crown. A chef tells you he saw the court jester running towards the Throne Room with something shiny. You run to the Throne Room and find the crown just in time!",
+            imageId: 'castle-kitchen',
+            isEnd: true
+        }
+    }
+  },
 ];
 
 export const getStoryById = (id: string): Story | undefined => {
