@@ -14,7 +14,7 @@ import { useState } from "react";
 
 
 const navItems = [
-  { href: "/", label: "Stories", icon: BookOpen },
+  { href: "/stories", label: "Stories", icon: BookOpen },
   { href: "/customize", label: "Customize", icon: Palette },
   { href: "/recommendations", label: "For You", icon: Sparkles },
 ];
@@ -24,7 +24,7 @@ export function Header() {
   const [isSheetOpen, setSheetOpen] = useState(false);
 
   // Do not render header on the start page
-  if (pathname === '/start') {
+  if (pathname === '/') {
     return null;
   }
 
@@ -47,7 +47,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
-        <Link href="/" className="mr-6 flex items-center space-x-2">
+        <Link href="/stories" className="mr-6 flex items-center space-x-2">
           <BookHeart className="h-8 w-8 text-primary" />
           <span className="font-bold text-xl font-headline tracking-tighter">
             STORY VERSE
@@ -67,7 +67,7 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="left">
-               <Link href="/" className="mr-6 flex items-center space-x-2 mb-6" onClick={() => setSheetOpen(false)}>
+               <Link href="/stories" className="mr-6 flex items-center space-x-2 mb-6" onClick={() => setSheetOpen(false)}>
                 <BookHeart className="h-8 w-8 text-primary" />
                 <span className="font-bold text-xl font-headline tracking-tighter">
                   STORY VERSE

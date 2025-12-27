@@ -23,6 +23,7 @@ export default function RootLayout({
       </head>
       <body className={cn("font-body antialiased", "min-h-screen bg-background font-sans")}>
         <div className="relative flex min-h-screen flex-col">
+          <Header />
           <main className="flex-1">{children}</main>
         </div>
         <Toaster />
