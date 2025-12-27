@@ -18,7 +18,7 @@ export default function HomePage() {
   const featuredStories = stories.slice(0, 4);
   const newAdventures = stories.slice(3);
   const magicAndWonder = stories.filter(s => s.id.includes('magic') || s.id.includes('dragon'));
-  const mysteries = stories.filter(s => s.id.includes('mystery'));
+  const growingAndChanging = stories.filter(s => s.id.includes('space') || s.id.includes('sea'));
 
   const plugin = React.useRef(
     Autoplay({ delay: 3000, stopOnInteraction: true })
@@ -91,9 +91,9 @@ export default function HomePage() {
         </section>
 
         <section>
-          <h2 className="text-3xl font-bold font-subheadline mb-6">Mysteries &amp; Puzzles</h2>
+          <h2 className="text-3xl font-bold font-subheadline mb-6">Growing and Changing</h2>
            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {mysteries.map(story => (
+            {growingAndChanging.map(story => (
               <StoryCard key={story.id} story={story} />
             ))}
           </div>
