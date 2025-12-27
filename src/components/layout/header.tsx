@@ -29,14 +29,14 @@ function HeaderActions() {
 
   return (
      <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon">
-          <Mail />
+        <Button variant="ghost" className="p-2">
+          <Mail className="h-6 w-6" />
           <span className="sr-only">Notifications</span>
         </Button>
          <DropdownMenu>
           <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <User />
+              <Button variant="ghost" className="p-2">
+                <User className="h-6 w-6" />
                 <span className="sr-only">User Profile</span>
               </Button>
           </DropdownMenuTrigger>
