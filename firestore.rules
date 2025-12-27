@@ -129,6 +129,22 @@ service cloud.firestore {
       }
 
       /**
+       * @description Manages a user's generated stories.
+       * @path /users/{userId}/userStories/{userStoryId}
+       * @allow (list) An authenticated user (auth.uid: 'user_abc') listing their
+       *        own stories from `/users/user_abc/userStories`.
+       * @deny (get) An authenticated user (auth.uid: 'user_abc') trying to read a
+       *       story from `/users/user_xyz/userStories/...`.
+       * @principle Restricts all access to a user's own private story data.
+       */
+      match /userStories/{userStoryId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isCreatingValidUserSubcollectionDoc(userId);
+        allow update: if isExistingOwner(userId) && isUserIdImmutable();
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
        * @description Tracks a user's private progress within stories.
        * @path /users/{userId}/storyProgress/{progressId}
        * @allow (update) An authenticated user (auth.uid: 'user_abc') updating their
@@ -212,3 +228,5 @@ service cloud.firestore {
     }
   }
 }
+
+    

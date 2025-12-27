@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 
 import { generateStoryAction } from '@/app/actions';
 import { type GenerateStoryOutput } from '@/ai/flows/generate-story';
+import { useUser } from '@/firebase';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -18,6 +19,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useRouter } from 'next/navigation';
 
 const plotOptions = [
     'Growing & Changing',
@@ -85,8 +87,10 @@ const OptionPill = ({ option, isSelected, onToggle }: { option: string, isSelect
 
 export default function CreateStoryPage() {
   const [story, setStory] = useState<GenerateStoryOutput | null>(null);
-  const [isLoading, setIsLoading] =useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
+  const { user, isUserLoading } = useUser();
 
   const [prompt, setPrompt] = useState('');
   const [selectedPlot, setSelectedPlot] = useState<string[]>([]);
@@ -106,8 +110,11 @@ export default function CreateStoryPage() {
     setSelectedStyle(prev => prev === style ? null : style);
   };
 
-
   async function onSubmit() {
+    if (!user) {
+        setError("You must be logged in to create a story. Please sign up or log in.");
+        return;
+    }
     if (selectedPlot.length === 0 || selectedMoral.length === 0 || !selectedStyle) {
         setError("Please make a selection for plot, moral, and style.");
         return;
@@ -118,6 +125,7 @@ export default function CreateStoryPage() {
     setStory(null);
 
     const result = await generateStoryAction({
+        userId: user.uid,
         prompt,
         plot: selectedPlot,
         moral: selectedMoral,
@@ -134,6 +142,14 @@ export default function CreateStoryPage() {
     }
 
     setIsLoading(false);
+  }
+
+  if (isUserLoading) {
+    return (
+        <div className="flex justify-center items-center h-screen">
+            <LoaderCircle className="animate-spin h-12 w-12" />
+        </div>
+    );
   }
 
   if (story) {
@@ -163,7 +179,10 @@ export default function CreateStoryPage() {
                 </p>
                 </CardContent>
             </Card>
-            <Button onClick={() => setStory(null)} variant="outline" className="mt-4 w-full">Create Another Story</Button>
+            <div className="mt-4 flex flex-col sm:flex-row gap-2">
+                <Button onClick={() => setStory(null)} variant="outline" className="w-full">Create Another Story</Button>
+                <Button onClick={() => router.push('/library')} className="w-full">View My Library</Button>
+            </div>
         </div>
     )
   }
@@ -258,8 +277,8 @@ export default function CreateStoryPage() {
         )}
 
         <div className="sticky bottom-20 pb-2">
-            <Button type="submit" disabled={isLoading} size="lg" className="w-full h-14 text-lg rounded-2xl shadow-2xl shadow-primary/30">
-            {isLoading ? (
+            <Button type="submit" disabled={isLoading || isUserLoading} size="lg" className="w-full h-14 text-lg rounded-2xl shadow-2xl shadow-primary/30">
+            {isLoading || isUserLoading ? (
                 <LoaderCircle className="animate-spin" />
             ) : (
                 <>
@@ -273,3 +292,5 @@ export default function CreateStoryPage() {
     </div>
   );
 }
+
+    

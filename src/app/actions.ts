@@ -10,6 +10,10 @@ import {
   type PersonalizedStoryRecommendationsInput,
   type PersonalizedStoryRecommendationsOutput,
 } from "@/ai/flows/personalized-story-recommendations";
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { collection, serverTimestamp } from 'firebase/firestore';
+import { getFirestore } from 'firebase/firestore';
+import { initializeFirebase } from '@/firebase';
 
 export async function getPersonalizedRecommendations(
   input: PersonalizedStoryRecommendationsInput
@@ -24,15 +28,33 @@ export async function getPersonalizedRecommendations(
   }
 }
 
+type GenerateStoryActionInput = GenerateStoryInput & { userId?: string };
+
 export async function generateStoryAction(
-  input: GenerateStoryInput
+  input: GenerateStoryActionInput
 ): Promise<{ success: true; data: GenerateStoryOutput } | { success: false; error: string }> {
   try {
-    const story = await generateStory(input);
-    return { success: true, data: story };
+    const storyOutput = await generateStory(input);
+
+    if (input.userId) {
+      // Non-blocking write to Firestore
+      const { firestore } = initializeFirebase();
+      const userStoriesRef = collection(firestore, 'users', input.userId, 'userStories');
+      addDocumentNonBlocking(userStoriesRef, {
+        userId: input.userId,
+        ...storyOutput,
+        style: input.style,
+        aspectRatio: input.aspectRatio,
+        createdAt: serverTimestamp(),
+      });
+    }
+
+    return { success: true, data: storyOutput };
   } catch (e) {
     console.error(e);
     // It's better to return a generic error message to the client
     return { success: false, error: "Sorry, we couldn't generate a story at this time. Please try again later." };
   }
 }
+
+    
