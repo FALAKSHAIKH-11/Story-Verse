@@ -22,7 +22,7 @@ export default function HomePage() {
   const mysteries = stories.filter(s => s.id.includes('mystery'));
 
   return (
-    <div className="flex flex-col gap-8 md:gap-12">
+    <div className="flex flex-col gap-8 md:gap-12 py-8">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <Carousel
           opts={{
