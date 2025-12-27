@@ -37,6 +37,7 @@ export default function HomePage() {
     <section>
         <div className="flex justify-between items-center mb-4">
             <h2 className="text-2xl font-bold font-subheadline">{title}</h2>
+            <Button variant="link" className="text-muted-foreground">See more</Button>
         </div>
         <div className="flex overflow-x-auto gap-4 -mx-4 px-4 pb-4">
             {stories.map((story, index) => (
@@ -99,5 +100,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-    
