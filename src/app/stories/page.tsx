@@ -73,7 +73,7 @@ export default function HomePage() {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <section>
-          <h2 className="text-3xl font-bold font-headline mb-6">New Adventures</h2>
+          <h2 className="text-3xl font-bold font-headline mb-6">Adventure &amp; Discovery</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {newAdventures.map(story => (
               <StoryCard key={story.id} story={story} />
