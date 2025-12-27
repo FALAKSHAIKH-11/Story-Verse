@@ -20,7 +20,7 @@ export async function getPersonalizedRecommendations(
   } catch (e) {
     console.error(e);
     // It's better to return a generic error message to the client
-    return { success: false; error: "Sorry, we couldn't get recommendations at this time. Please try again later." };
+    return { success: false, error: "Sorry, we couldn't get recommendations at this time. Please try again later." };
   }
 }
 
