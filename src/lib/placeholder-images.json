@@ -15,7 +15,7 @@
     {
       "id": "space-cover",
       "description": "A colorful spaceship flying through a nebula.",
-      "imageUrl": "https://images.unsplash.com/photo-1528412294453-619cb8787670?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzcGFjZXNoaXAlMjBuZWJ1bGF8ZW58MHx8fHwxNzY2Njc3MTU3fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1528412294453-619cb8787670?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzcGFjZXNoaXAlMjBuZWJ1bGF8ZW58MHx8fHwxNzY2Njc3MTU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "spaceship nebula"
     },
     {
@@ -153,7 +153,7 @@
     {
       "id": "magical-christmas-cover",
       "description": "A snowy village square decorated for Christmas with a large, glowing Christmas tree.",
-      "imageUrl": "https://images.unsplash.com/photo-1607428423425-337a0a6538b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHw1fHxtYWdpY2FsJTIwY2hyaXN0bWFzfGVufDB8fHx8MTcyMDczMjYxN3ww&ixlib-rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://i.ibb.co/Gv5VxZJ/download-2.jpg",
       "imageHint": "magical christmas"
     },
     {
