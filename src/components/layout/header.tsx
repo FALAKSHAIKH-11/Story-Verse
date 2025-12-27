@@ -23,6 +23,11 @@ export function Header() {
   const pathname = usePathname();
   const [isSheetOpen, setSheetOpen] = useState(false);
 
+  // Do not render header on the start page
+  if (pathname === '/start') {
+    return null;
+  }
+
   const NavLink = ({ href, label, icon: Icon }: typeof navItems[0]) => (
     <Link
       href={href}
