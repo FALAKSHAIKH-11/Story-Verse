@@ -1,19 +1,18 @@
 
 'use client';
 
+import React from 'react';
 import { StoryCard } from '@/components/features/story-card';
 import { stories } from '@/lib/stories';
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from '@/components/ui/carousel';
+import Autoplay from "embla-carousel-autoplay";
 import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Card, CardContent } from '@/components/ui/card';
 
 export default function HomePage() {
   const featuredStories = stories.slice(0, 3);
@@ -21,14 +20,21 @@ export default function HomePage() {
   const forYoungerReaders = stories.filter(s => s.ageRange.startsWith('4') || s.ageRange.startsWith('5'));
   const mysteries = stories.filter(s => s.id.includes('mystery'));
 
+  const plugin = React.useRef(
+    Autoplay({ delay: 3000, stopOnInteraction: true })
+  )
+
   return (
     <div className="flex flex-col gap-8 md:gap-12 py-8">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <Carousel
+          plugins={[plugin.current]}
           opts={{
             loop: true,
           }}
           className="w-full"
+          onMouseEnter={plugin.current.stop}
+          onMouseLeave={plugin.current.reset}
         >
           <CarouselContent>
             {featuredStories.map((story, index) => {
@@ -61,8 +67,6 @@ export default function HomePage() {
               );
             })}
           </CarouselContent>
-          <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
-          <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
         </Carousel>
       </div>
 
