@@ -1,7 +1,6 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
-import { Header } from '@/components/layout/header';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
@@ -23,7 +22,6 @@ export default function RootLayout({
       </head>
       <body className={cn("font-body antialiased", "min-h-screen bg-background font-sans")}>
         <div className="relative flex min-h-screen flex-col">
-          {/* <Header /> */}
           <main className="flex-1">{children}</main>
         </div>
         <Toaster />
