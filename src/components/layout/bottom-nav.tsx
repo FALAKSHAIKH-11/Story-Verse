@@ -25,7 +25,7 @@ export function BottomNav() {
         "flex flex-col items-center justify-center gap-1 p-2 rounded-md text-xs font-medium transition-colors w-full",
         pathname === href
           ? "text-primary"
-          : "text-muted-foreground hover:bg-accent/80 hover:text-accent-foreground"
+          : "text-muted-foreground hover:text-accent-foreground"
       )}
     >
       <Icon className="h-6 w-6" />
