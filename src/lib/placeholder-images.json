@@ -105,25 +105,25 @@
     {
       "id": "ghost-cover",
       "description": "A friendly cartoon ghost.",
-      "imageUrl": "https://images.unsplash.com/photo-1696625545132-f23e3983585c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZnJpZW5kbHklMjBnaG9zdHxlbnwwfHx8fDE3NjY4MjkzNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1696625545132-f23e3983585c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZnJpZW5kbHklMjBnaG9zdHxlbnwwfHx8fDE3NjY4MjkzNjF8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "friendly ghost"
     },
     {
       "id": "pirate-cover",
       "description": "A pirate ship on the ocean.",
-      "imageUrl": "https://images.unsplash.com/photo-1614368454255-86a0ea4c3c05?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwaXJhdGUlMjBzaGlwfGVufDB8fHx8MTc2NjgyOTM2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1614368454255-86a0ea4c3c05?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwaXJhdGUlMjBzaGlwfGVufDB8fHx8MTc2NjgyOTM2MXww&ixlib.rb-4.1.0&q=80&w=1080",
       "imageHint": "pirate ship"
     },
     {
       "id": "unicorn-cover",
       "description": "A magical unicorn in a forest.",
-      "imageUrl": "https://images.unsplash.com/photo-1672855578640-f146da047985?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWdpY2FsJTIwdW5pY29ybnxlbnwwfHx8fDE3NjY4MjkzNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1672855578640-f146da047985?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWdpY2FsJTIwdW5pY29ybnxlbnwwfHx8fDE3NjY4MjkzNjF8MA&ixlib.rb-4.1.0&q=80&w=1080",
       "imageHint": "magical unicorn"
     },
     {
       "id": "alphabet-adventure-cover",
       "description": "Colorful alphabet blocks spelling out 'ABC'.",
-      "imageUrl": "https://i.ibb.co/M6gFrz4/alphabet.jpg",
+      "imageUrl": "https://i.ibb.co/rB4N0qH/Alphabet-Adventures-Workbook-Fun-ABC-Tracing-Coloring-Learning-Activities-for-Kids.jpg",
       "imageHint": "alphabet wooden"
     },
     {
@@ -165,19 +165,19 @@
     {
       "id": "great-migration-cover",
       "description": "A vast savanna with silhouettes of various animals like elephants and giraffes against a setting sun.",
-      "imageUrl": "https://images.unsplash.com/photo-1547471080-7cc2d5d88e98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHxzYXZhbm5hJTIwbWlncmF0aW9ufGVufDB8fHx8MTcyMDczMjYxN3ww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1547471080-7cc2d5d88e98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHxzYXZhbm5hJTIwbWlncmF0aW9ufGVufDB8fHx8MTcyMDczMjYxN3ww&ixlib-rb-4.0.3&q=80&w=1080",
       "imageHint": "savanna migration"
     },
     {
       "id": "christmas-wish-cover",
       "description": "Two young girls with hopeful expressions looking at a single sparkling star in a Christmas night sky.",
-      "imageUrl": "https://images.unsplash.com/photo-1513299784343-c0356e10a2f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHxjaGlsZHJlbiUyMGNocmlzdG1hcyUyMHdpc2h8ZW58MHx8fHwxNzIwNzMyNjE3fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1513299784343-c0356e10a2f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHxjaGlsZHJlbiUyMGNocmlzdG1hcyUyMHdpc2h8ZW58MHx8fHwxNzIwNzMyNjE3fDA&ixlib-rb-4.0.3&q=80&w=1080",
       "imageHint": "christmas wish"
     },
     {
       "id": "cellist-christmas-cover",
       "description": "A person playing a cello in a cozy room decorated for Christmas, with a fireplace in the background.",
-      "imageUrl": "https://images.unsplash.com/photo-1545041970-43a7a40c9510?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHxjZWxsaXN0JTIwY2hyaXN0bWFzfGVufDB8fHx8MTcyMDczMjYxN3ww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1545041970-43a7a40c9510?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHxjZWxsaXN0JTIwY2hyaXN0bWFzfGVufDB8fHx8MTcyMDczMjYxN3ww&ixlib-rb-4.0.3&q=80&w=1080",
       "imageHint": "cellist christmas"
     }
   ]
