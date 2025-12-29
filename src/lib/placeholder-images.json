@@ -9,7 +9,7 @@
     {
       "id": "dragon-cover",
       "description": "A friendly dragon on a mountain top.",
-      "imageUrl": "https://i.ibb.co/C36TMjr/download.jpg",
+      "imageUrl": "https://i.ibb.co/355J9NGr/download-3.jpg",
       "imageHint": "dragon mountain"
     },
     {
@@ -27,19 +27,19 @@
     {
       "id": "underwater-cover",
       "description": "A vibrant coral reef with fish.",
-      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "coral reef"
     },
     {
       "id": "castle-cover",
       "description": "A majestic castle on a hill.",
-      "imageUrl": "https://images.unsplash.com/photo-1549696504-8adee7fc3d11?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYWlyeSUyMGNhc3RsZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1549696504-8adee7fc3d11?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYWlyeSUyMGNhc3RsZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "fairy castle"
     },
     {
       "id": "castle-throne-room",
       "description": "An empty, grand throne room with a large throne.",
-      "imageUrl": "https://images.unsplash.com/photo-1531777319985-9dca28eeae64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0aHJvbmUlMjByb29tfGVufDB8fHx8MTc2NjgyODY0Mnww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1531777319985-9dca28eeae64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0aHJvbmUlMjByb29tfGVufDB8fHx8MTc2NjgyODY0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "throne room"
     },
     {
