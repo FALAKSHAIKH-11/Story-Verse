@@ -25,7 +25,6 @@ export default function HomePage() {
   const rightAndWrong = stories.filter(s => ['pirate-treasure', 'castle-mystery', 'talking-squirrel', 'unicorn-quest'].includes(s.id));
   const friendlyCompetition = stories.filter(s => ['robot-race', 'space-quest', 'pirate-treasure', 'talking-squirrel'].includes(s.id));
   const facingFears = stories.filter(s => ['dragon-adventure', 'deep-sea-mystery', 'ghost-friend', 'lost-star'].includes(s.id));
-  const holidayCheer = stories.filter(s => ['magical-christmas-adventure', 'tinkus-merry-christmas', 'hazel-ellas-christmas-wish', 'cellists-magical-christmas'].includes(s.id));
 
 
   const plugin = React.useRef(
@@ -87,7 +86,6 @@ export default function HomePage() {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <StorySection title="Holiday Cheer" stories={holidayCheer} />
         <StorySection title="Making Friends" stories={makingFriends} />
         <StorySection title="Growing and Changing" stories={growingAndChanging} />
         <StorySection title="New Challenges" stories={newChallenges} />
