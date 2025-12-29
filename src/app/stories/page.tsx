@@ -19,7 +19,7 @@ import { Button } from '@/components/ui/button';
 
 export default function HomePage() {
   const featuredStories = stories.slice(0, 4);
-  const adventureAndDiscovery = stories.filter(s => ['alphabet-adventure', 'island-of-lost-light', 'crystal-bond', 'ebrars-tea-garden', 'babys-fruit-adventure'].includes(s.id));
+  const adventureAndDiscovery = stories.filter(s => ['alphabet-adventure'].includes(s.id));
   const magicAndWonder = stories.filter(s => ['magical-christmas-adventure', 'tinkus-merry-christmas', 'wild-hearts-migration', 'hazel-ellas-christmas-wish', 'cellists-magical-christmas'].includes(s.id));
   const growingAndChanging = stories.filter(s => ['talking-squirrel', 'ghost-friend', 'mermaid-pearl', 'dragon-adventure'].includes(s.id));
   const makingFriends = stories.filter(s => ['dragon-adventure', 'ghost-friend', 'talking-squirrel', 'mermaid-pearl'].includes(s.id));
