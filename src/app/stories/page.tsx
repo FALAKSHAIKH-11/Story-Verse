@@ -19,8 +19,6 @@ import { Button } from '@/components/ui/button';
 
 export default function HomePage() {
   const featuredStories = stories.slice(0, 4);
-  const adventureAndDiscovery = stories.filter(s => ['alphabet-adventure', 'crystal-bond', 'ebrars-tea-garden', 'babys-fruit-adventure'].includes(s.id));
-  const magicAndWonder = stories.filter(s => ['magical-christmas-adventure', 'tinkus-merry-christmas', 'wild-hearts-migration', 'hazel-ellas-christmas-wish', 'cellists-magical-christmas'].includes(s.id));
   const growingAndChanging = stories.filter(s => ['talking-squirrel', 'ghost-friend', 'mermaid-pearl', 'dragon-adventure'].includes(s.id));
   const makingFriends = stories.filter(s => ['dragon-adventure', 'ghost-friend', 'talking-squirrel', 'mermaid-pearl'].includes(s.id));
   const newChallenges = stories.filter(s => ['robot-race', 'pirate-treasure', 'deep-sea-mystery', 'castle-mystery'].includes(s.id));
@@ -33,7 +31,7 @@ export default function HomePage() {
     Autoplay({ delay: 3000, stopOnInteraction: true })
   )
 
-  const StorySection = ({ title, stories }: { title: string, stories: (typeof adventureAndDiscovery) }) => (
+  const StorySection = ({ title, stories }: { title: string, stories: (typeof stories) }) => (
     <section>
         <div className="flex justify-between items-center mb-4">
             <h2 className="text-2xl font-bold font-subheadline">{title}</h2>
@@ -88,8 +86,6 @@ export default function HomePage() {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <StorySection title="Adventure &amp; Discovery" stories={adventureAndDiscovery} />
-        <StorySection title="Magic &amp; Wonder" stories={magicAndWonder} />
         <StorySection title="Making Friends" stories={makingFriends} />
         <StorySection title="Growing and Changing" stories={growingAndChanging} />
         <StorySection title="New Challenges" stories={newChallenges} />
