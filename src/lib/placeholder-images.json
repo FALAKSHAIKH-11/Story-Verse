@@ -9,7 +9,7 @@
     {
       "id": "dragon-cover",
       "description": "A friendly dragon on a mountain top.",
-      "imageUrl": "https://images.unsplash.com/photo-1582880463021-ca57d542f276?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkcmFnb24lMjBtb3VudGFpbnxlbnwwfHx8fDE3NjY2NjY2NjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://i.ibb.co/C36TMjr/download.jpg",
       "imageHint": "dragon mountain"
     },
     {
@@ -33,7 +33,7 @@
     {
       "id": "castle-cover",
       "description": "A majestic castle on a hill.",
-      "imageUrl": "https://images.unsplash.com/photo-1549696504-8adee7fc3d11?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYWlyeSUyMGNhc3RsZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1549696504-8adee7fc3d11?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYWlyeSUyMGNhc3RsZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "fairy castle"
     },
     {
