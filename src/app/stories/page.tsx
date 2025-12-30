@@ -20,7 +20,7 @@ import { Button } from '@/components/ui/button';
 export default function HomePage() {
   const featuredStories = stories.slice(0, 4);
   const growingAndChanging = stories.filter(s => ['talking-squirrel', 'ghost-friend', 'mermaid-pearl', 'dragon-adventure'].includes(s.id));
-  const makingFriends = stories.filter(s => ['ghost-friend', 'talking-squirrel', 'mermaid-pearl'].includes(s.id));
+  const makingFriends = stories.filter(s => ['ghost-friend', 'talking-squirrel', 'mermaid-pearl', 'bear-and-bee'].includes(s.id));
   const newChallenges = stories.filter(s => ['robot-race', 'pirate-treasure', 'deep-sea-mystery', 'castle-mystery'].includes(s.id));
   const rightAndWrong = stories.filter(s => ['pirate-treasure', 'castle-mystery', 'talking-squirrel', 'unicorn-quest'].includes(s.id));
   const friendlyCompetition = stories.filter(s => ['robot-race', 'space-quest', 'pirate-treasure', 'talking-squirrel'].includes(s.id));
@@ -88,12 +88,12 @@ export default function HomePage() {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <StorySection title="Explore &amp; Imagine" stories={exploreAndImagine} />
-        <StorySection title="Wonder &amp; Whimsy" stories={wonderAndWhimsy} />
+        <StorySection title="Explore & Imagine" stories={exploreAndImagine} />
+        <StorySection title="Wonder & Whimsy" stories={wonderAndWhimsy} />
         <StorySection title="Making Friends" stories={makingFriends} />
         <StorySection title="Growing and Changing" stories={growingAndChanging} />
         <StorySection title="New Challenges" stories={newChallenges} />
-        <StorySection title="Right &amp; Wrong" stories={rightAndWrong} />
+        <StorySection title="Right & Wrong" stories={rightAndWrong} />
         <StorySection title="Friendly Competition" stories={friendlyCompetition} />
         <StorySection title="Facing Fears" stories={facingFears} />
       </div>

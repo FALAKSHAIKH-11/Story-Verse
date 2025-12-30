@@ -266,141 +266,38 @@ export const stories: Story[] = [
     },
   },
   {
-    id: 'island-of-lost-light',
-    title: 'The Island of Lost Light',
-    description: 'Bring back the light to a mysterious island shrouded in darkness.',
-    ageRange: '7-9',
-    coverImageId: 'lost-light-island-cover',
+    id: 'bear-and-bee',
+    title: 'The Bear and the Bee',
+    description: 'A grumpy bear learns about friendship from a persistent little bee.',
+    ageRange: '4-6',
+    coverImageId: 'bear-and-bee-cover',
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
-        text: 'You sail to a mysterious island where the light has been stolen by a tricky shadow creature. The islanders ask for your help.',
-        imageId: 'lost-light-island-cover',
+        text: 'Barnaby the bear was very grumpy. He wanted some honey, but a little bee was buzzing right in front of the hive. "Go away!" grumbled Barnaby.',
+        imageId: 'bear-and-bee-cover',
         choices: [
-          { text: 'Follow the shadow creature\'s trail', nextNodeId: 2 },
+          { text: 'Wait for the bee to leave', nextNodeId: 2 },
+          { text: 'Ask the bee for some honey', nextNodeId: 3 },
         ],
       },
       2: {
         id: 2,
-        text: 'The trail leads you to a dark forest, but you are not afraid. You\'ve brought your own lantern!',
-        imageId: 'lost-light-island-cover',
+        text: 'Barnaby waited and waited, but the bee just kept buzzing. His tummy rumbled. Maybe being grumpy wasn\'t working.',
+        imageId: 'bear-and-bee-cover',
+        choices: [
+          { text: 'Try asking nicely', nextNodeId: 3 },
+        ],
+      },
+      3: {
+        id: 3,
+        text: 'Barnaby took a deep breath. "Excuse me, little bee," he said softly. "I would really love some honey." The bee smiled. "Of course! Friends share!" she buzzed, and led him to the sweetest honeycomb. Barnaby learned that making a friend is sweeter than any honey.',
+        imageId: 'bear-and-bee-cover',
         isEnd: true,
       },
     },
   },
-  {
-    id: 'crystal-bond',
-    title: 'The Crystal Bond',
-    description: 'A story about a magical crystal.',
-    ageRange: '5-7',
-    coverImageId: 'crystal-bond-cover',
-    startNodeId: 1,
-    nodes: {
-      1: {
-        id: 1,
-        text: 'In a land of sparkling mountains, you find a glowing crystal.',
-        imageId: 'crystal-bond-cover',
-        isEnd: true
-      }
-    }
-  },
-  {
-    id: 'babys-fruit-adventure',
-    title: 'Baby\'s Fruit Adventure',
-    description: 'A fun story about a baby exploring different fruits.',
-    ageRange: '3-5',
-    coverImageId: 'fruit-adventure-cover',
-    startNodeId: 1,
-    nodes: {
-      1: {
-        id: 1,
-        text: 'Once upon a time, a little baby went on an adventure to taste all the fruits in the world.',
-        imageId: 'fruit-adventure-cover',
-        isEnd: true
-      }
-    }
-  },
-  {
-    id: 'magical-christmas-adventure',
-    title: 'A Magical Christmas Adventure',
-    description: 'A story about a magical Christmas adventure.',
-    ageRange: '5-7',
-    coverImageId: 'magical-christmas-cover',
-    startNodeId: 1,
-    nodes: {
-      1: {
-        id: 1,
-        text: 'It was Christmas Eve, and the air was filled with magic.',
-        imageId: 'magical-christmas-cover',
-        isEnd: true,
-      },
-    },
-  },
-  {
-    id: 'tinkus-merry-christmas',
-    title: "Tinku's Merry Christmas",
-    description: "A little bear's first Christmas.",
-    ageRange: '3-5',
-    coverImageId: 'tinku-christmas-cover',
-    startNodeId: 1,
-    nodes: {
-      1: {
-        id: 1,
-        text: 'Tinku the bear was very excited. It was his first Christmas!',
-        imageId: 'tinku-christmas-cover',
-        isEnd: true,
-      },
-    },
-  },
-  {
-    id: 'wild-hearts-migration',
-    title: "Wild Heart's Song of the Great Migration",
-    description: 'The epic journey of animals across the savanna.',
-    ageRange: '6-8',
-    coverImageId: 'great-migration-cover',
-    startNodeId: 1,
-    nodes: {
-      1: {
-        id: 1,
-        text: 'The sun rose over the savanna, signaling the start of the great migration.',
-        imageId: 'great-migration-cover',
-        isEnd: true,
-      },
-    },
-  },
-  {
-    id: 'hazel-ellas-christmas-wish',
-    title: "Hazel and Ella's Christmas Wish",
-    description: "Two sisters make a special Christmas wish.",
-    ageRange: '4-6',
-    coverImageId: 'christmas-wish-cover',
-    startNodeId: 1,
-    nodes: {
-      1: {
-        id: 1,
-        text: 'Hazel and Ella looked out the window at the Christmas star and made a wish.',
-        imageId: 'christmas-wish-cover',
-        isEnd: true,
-      },
-    },
-  },
-  {
-    id: 'cellists-magical-christmas',
-    title: "The Cellist's Magical Christmas",
-    description: 'A cellist discovers the magic of Christmas through music.',
-    ageRange: '7-9',
-    coverImageId: 'cellist-christmas-cover',
-    startNodeId: 1,
-    nodes: {
-      1: {
-        id: 1,
-        text: 'On a snowy Christmas night, a cellist played a magical tune that filled the air with warmth and joy.',
-        imageId: 'cellist-christmas-cover',
-        isEnd: true,
-      },
-    },
-  }
 ];
 
 export const getStoryById = (id: string): Story | undefined => {

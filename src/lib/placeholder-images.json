@@ -21,13 +21,13 @@
     {
       "id": "forest-cover",
       "description": "A magical, glowing forest at night.",
-      "imageUrl": "https://images.unsplash.com/photo-1593848814511-c15e9ae11265?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYWdpYyUyMGZvcmVzdHxlbnwwfHx8fDE3NjY2NjUyNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1593848814511-c15e9ae11265?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYWdpYyUyMGZvcmVzdHxlbnwwfHx8fDE3NjY2NjUyNjF8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "magic forest"
     },
     {
       "id": "underwater-cover",
       "description": "A vibrant coral reef with fish.",
-      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "coral reef"
     },
     {
@@ -127,58 +127,16 @@
       "imageHint": "alphabet wooden"
     },
     {
-      "id": "lost-light-island-cover",
-      "description": "A mysterious island shrouded in mist at dusk.",
-      "imageUrl": "https://i.ibb.co/rK5FD4F/download.jpg",
-      "imageHint": "mysterious island"
-    },
-    {
-      "id": "magical-christmas-cover",
-      "description": "A snowy village square decorated for Christmas with a large, glowing Christmas tree.",
-      "imageUrl": "https://i.ibb.co/Gv5VxZJ/download-2.jpg",
-      "imageHint": "magical christmas"
-    },
-    {
-      "id": "tinku-christmas-cover",
-      "description": "A small, cute brown bear wearing a Santa hat, sitting next to a Christmas tree.",
-      "imageUrl": "https://images.unsplash.com/photo-1575510673423-0322e4d63866?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHxjdXRlJTIwYmVhciUyMHNhbnRhJTIwaGF0fGVufDB8fHx8MTcyMDczMjYxN3ww&ixlib-rb-4.0.3&q=80&w=1080",
-      "imageHint": "bear santa"
-    },
-    {
-      "id": "great-migration-cover",
-      "description": "A vast savanna with silhouettes of various animals like elephants and giraffes against a setting sun.",
-      "imageUrl": "https://images.unsplash.com/photo-1547471080-7cc2d5d88e98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHxzYXZhbm5hJTIwbWlncmF0aW9ufGVufDB8fHx8MTcyMDczMjYxN3ww&ixlib-rb-4.0.3&q=80&w=1080",
-      "imageHint": "savanna migration"
-    },
-    {
-      "id": "christmas-wish-cover",
-      "description": "Two young girls with hopeful expressions looking at a single sparkling star in a Christmas night sky.",
-      "imageUrl": "https://images.unsplash.com/photo-1513299784343-c0356e10a2f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHxjaGlsZHJlbiUyMGNocmlzdG1hcyUyMHdpc2h8ZW58MHx8fHwxNzIwNzMyNjE3fDA&ixlib-rb-4.0.3&q=80&w=1080",
-      "imageHint": "christmas wish"
-    },
-    {
-      "id": "cellist-christmas-cover",
-      "description": "A person playing a cello in a cozy room decorated for Christmas, with a fireplace in the background.",
-      "imageUrl": "https://images.unsplash.com/photo-1545041970-43a7a40c9510?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHxjZWxsaXN0JTIwY2hyaXN0bWFzfGVufDB8fHx8MTcyMDczMjYxN3ww&ixlib-rb-4.0.3&q=80&w=1080",
-      "imageHint": "cellist christmas"
-    },
-    {
-      "id": "crystal-bond-cover",
-      "description": "A glowing crystal in a mystical cave.",
-      "imageUrl": "https://i.ibb.co/C36TMjr/download.jpg",
-      "imageHint": "glowing crystal"
-    },
-    {
-      "id": "fruit-adventure-cover",
-      "description": "A colorful arrangement of different fruits.",
-      "imageUrl": "https://i.ibb.co/7tgKdXJ/download-1.jpg",
-      "imageHint": "colorful fruits"
-    },
-    {
       "id": "ruby-red-adventure-cover",
       "description": "A pair of sparkling ruby red shoes in a magical forest.",
       "imageUrl": "https://images.unsplash.com/photo-1601924638867-3a6de6b7a500?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8cmVkJTIwc2hvZXN8ZW58MHx8MHx8fDA%3D",
       "imageHint": "ruby shoes"
+    },
+    {
+      "id": "bear-and-bee-cover",
+      "description": "A friendly cartoon bear and a bee in a sunny field.",
+      "imageUrl": "https://images.unsplash.com/photo-1675599635020-522e1cd5c6a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxiZWFyJTIwYmVlfGVufDB8fHx8MTc2NzA4MDY5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bear bee"
     }
   ]
 }
