@@ -21,13 +21,13 @@
     {
       "id": "forest-cover",
       "description": "A magical, glowing forest at night.",
-      "imageUrl": "https://images.unsplash.com/photo-1593848814511-c15e9ae11265?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYWdpYyUyMGZvcmVzdHxlbnwwfHx8fDE3NjY2NjUyNjF8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://i.ibb.co/gMVy8FX0/Step-into-a-world-of-mystical-wonders-and.jpg",
       "imageHint": "magic forest"
     },
     {
       "id": "underwater-cover",
       "description": "A vibrant coral reef with fish.",
-      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "coral reef"
     },
     {
@@ -171,13 +171,13 @@
     {
       "id": "leo-and-bolt-cover",
       "description": "A boy and his robot friend working on a new invention.",
-      "imageUrl": "https://images.unsplash.com/photo-1638957319391-9b81b996afca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxib3klMjByb2JvdHxlbnwwfHx8fDE3NjcwODI2MTZ8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1638957319391-9b81b996afca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxib3klMjByb2JvdHxlbnwwfHx8fDE3NjcwODI2MTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "boy robot"
     },
     {
       "id": "peter-pan-sunken-city-cover",
       "description": "A mythical underwater city with glowing buildings.",
-      "imageUrl": "https://images.unsplash.com/photo-1722992587048-86b2bcd84a6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdW5rZW4lMjBjaXR5fGVufDB8fHx8MTc2NzA4MjYxNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1722992587048-86b2bcd84a6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdW5rZW4lMjBjaXR5fGVufDB8fHx8MTc2NzA4MjYxNnww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "sunken city"
     },
     {
