@@ -240,6 +240,30 @@ export const stories: Story[] = [
       },
     },
   },
+    {
+    id: 'ruby-red-adventure',
+    title: 'Ruby Red Adventure',
+    description: 'A pair of magical shoes leads to an unexpected journey.',
+    ageRange: '5-8',
+    coverImageId: 'ruby-red-adventure-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'In a dusty attic, you discover a pair of sparkling ruby red shoes. You try them on, and suddenly, you are whisked away to a magical forest!',
+        imageId: 'ruby-red-adventure-cover',
+        choices: [
+          { text: 'Explore the forest', nextNodeId: 2 },
+        ],
+      },
+      2: {
+        id: 2,
+        text: 'You meet a friendly lion who has lost his courage. He asks for your help to find the Wizard of the Woods.',
+        imageId: 'forest-cover',
+        isEnd: true,
+      },
+    },
+  },
   {
     id: 'island-of-lost-light',
     title: 'The Island of Lost Light',
@@ -397,3 +421,5 @@ export const stories: Story[] = [
 export const getStoryById = (id: string): Story | undefined => {
   return stories.find((story) => story.id === id);
 };
+
+    
