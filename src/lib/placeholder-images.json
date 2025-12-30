@@ -39,7 +39,7 @@
     {
       "id": "castle-throne-room",
       "description": "An empty, grand throne room with a large throne.",
-      "imageUrl": "https://images.unsplash.com/photo-1531777319985-9dca28eeae64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0aHJvbmUlMjByb29tfGVufDB8fHx8MTc2NjgyODY0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1531777319985-9dca28eeae64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0aHJvbmUlMjByb29tfGVufDB8fHx8MTc2NjgyODY0Mnww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "throne room"
     },
     {
@@ -179,12 +179,6 @@
       "description": "A pair of sparkling ruby red shoes in a magical forest.",
       "imageUrl": "https://images.unsplash.com/photo-1601924638867-3a6de6b7a500?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8cmVkJTIwc2hvZXN8ZW58MHx8MHx8fDA%3D",
       "imageHint": "ruby shoes"
-    },
-    {
-      "id": "fishing-friends-cover",
-      "description": "A cartoon bear and a small bird fishing together by a river.",
-      "imageUrl": "https://i.ibb.co/yQxVpS6/download-4.jpg",
-      "imageHint": "bear bird fishing"
     }
   ]
 }
