@@ -103,7 +103,14 @@ export const stories: Story[] = [
     ageRange: '6-8',
     coverImageId: 'space-cover',
     startNodeId: 1,
-    nodes: {},
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'space-cover',
+        isEnd: true,
+      },
+    },
   },
   {
     id: 'magic-forest',
@@ -112,7 +119,14 @@ export const stories: Story[] = [
     ageRange: '4-6',
     coverImageId: 'forest-cover',
     startNodeId: 1,
-    nodes: {},
+    nodes: {
+       1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'forest-cover',
+        isEnd: true,
+      },
+    },
   },
   {
     id: 'deep-sea-mystery',
@@ -347,6 +361,22 @@ export const stories: Story[] = [
         id: 3,
         text: 'You decide not to get involved and keep playing by yourself. Alex continues to sit alone, looking sad. Later, you wish you had done something to help.',
         imageId: 'a-brave-stand-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'the-kind-bus-riders',
+    title: 'The Kind Bus Riders',
+    description: 'A new story about kindness is coming soon.',
+    ageRange: 'all',
+    coverImageId: 'kind-bus-riders-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'kind-bus-riders-cover',
         isEnd: true,
       },
     },
