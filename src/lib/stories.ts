@@ -253,67 +253,17 @@ export const stories: Story[] = [
     },
   },
   {
-    id: 'bear-and-bee',
-    title: 'The Bear and the Bee',
-    description: 'A grumpy bear learns about friendship from a persistent little bee.',
-    ageRange: '4-6',
-    coverImageId: 'bear-and-bee-cover',
+    id: 'the-fishing-friends',
+    title: 'The Fishing Friends',
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'fishing-friends-cover',
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
-        text: 'Barnaby the bear was very grumpy. He wanted some honey, but a little bee was buzzing right in front of the hive. "Go away!" grumbled Barnaby.',
-        imageId: 'bear-and-bee-cover',
-        choices: [
-          { text: 'Wait for the bee to leave', nextNodeId: 2 },
-          { text: 'Ask the bee for some honey', nextNodeId: 3 },
-        ],
-      },
-      2: {
-        id: 2,
-        text: 'Barnaby waited and waited, but the bee just kept buzzing. His tummy rumbled. Maybe being grumpy wasn\'t working.',
-        imageId: 'bear-and-bee-cover',
-        choices: [
-          { text: 'Try asking nicely', nextNodeId: 3 },
-        ],
-      },
-      3: {
-        id: 3,
-        text: 'Barnaby took a deep breath. "Excuse me, little bee," he said softly. "I would really love some honey." The bee smiled. "Of course! Friends share!" she buzzed, and led him to the sweetest honeycomb. Barnaby learned that making a friend is sweeter than any honey.',
-        imageId: 'bear-and-bee-cover',
-        isEnd: true,
-      },
-    },
-  },
-  {
-    id: 'bonis-big-apple',
-    title: 'Boni\'s Big Apple',
-    description: 'Boni the bear finds a giant apple and learns to share with his friends.',
-    ageRange: '3-5',
-    coverImageId: 'bonis-big-apple-cover',
-    startNodeId: 1,
-    nodes: {
-      1: {
-        id: 1,
-        text: 'One sunny morning, Boni the bear found a huge, red apple. It was the biggest apple he had ever seen! "All for me!" he thought happily. But the apple was too big to carry.',
-        imageId: 'bonis-big-apple-cover',
-        choices: [
-          { text: 'Try to roll the apple home', nextNodeId: 2 },
-          { text: 'Ask his friends for help', nextNodeId: 3 },
-        ]
-      },
-      2: {
-        id: 2,
-        text: 'Boni pushed and pushed, but the apple only wiggled. It was too heavy! He was getting very tired.',
-        imageId: 'bonis-big-apple-cover',
-         choices: [
-          { text: 'Ask his friends for help', nextNodeId: 3 },
-        ]
-      },
-      3: {
-        id: 3,
-        text: 'Boni found his friends, a clever fox and a strong squirrel. "Can you help me?" he asked. Together, they rolled the giant apple to Boni\'s house. Boni sliced the apple and shared it with everyone. It was the crunchiest, sweetest apple ever, especially because he shared it with his friends.',
-        imageId: 'bonis-big-apple-cover',
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'fishing-friends-cover',
         isEnd: true,
       },
     },
@@ -361,6 +311,39 @@ export const stories: Story[] = [
         id: 3,
         text: 'You decide not to get involved and keep playing by yourself. Alex continues to sit alone, looking sad. Later, you wish you had done something to help.',
         imageId: 'a-brave-stand-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'bonis-big-apple',
+    title: "Boni's Big Apple",
+    description: "Boni the bear finds a giant apple and learns to share with his friends.",
+    ageRange: '3-5',
+    coverImageId: 'bonis-big-apple-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'One sunny morning, Boni the bear found a huge, red apple. It was the biggest apple he had ever seen! "All for me!" he thought happily. But the apple was too big to carry.',
+        imageId: 'bonis-big-apple-cover',
+        choices: [
+          { text: 'Try to roll the apple home', nextNodeId: 2 },
+          { text: 'Ask his friends for help', nextNodeId: 3 },
+        ]
+      },
+      2: {
+        id: 2,
+        text: 'Boni pushed and pushed, but the apple only wiggled. It was too heavy! He was getting very tired.',
+        imageId: 'bonis-big-apple-cover',
+         choices: [
+          { text: 'Ask his friends for help', nextNodeId: 3 },
+        ]
+      },
+      3: {
+        id: 3,
+        text: 'Boni found his friends, a clever fox and a strong squirrel. "Can you help me?" he asked. Together, they rolled the giant apple to Boni\'s house. Boni sliced the apple and shared it with everyone. It was the crunchiest, sweetest apple ever, especially because he shared it with his friends.',
+        imageId: 'bonis-big-apple-cover',
         isEnd: true,
       },
     },
@@ -425,6 +408,70 @@ export const stories: Story[] = [
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
         imageId: 'the-whispering-woods-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'the-little-red-detective',
+    title: 'The Little Red Detective',
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'little-red-detective-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'little-red-detective-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'leo-and-bolt',
+    title: "Leo and Bolt's Big Idea",
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'leo-and-bolt-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'leo-and-bolt-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'peter-pan-sunken-city',
+    title: 'Peter Pan and the Sunken City',
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'peter-pan-sunken-city-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'peter-pan-sunken-city-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'rios-mountain-journey',
+    title: "Rio's Mountain Journey",
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'rios-mountain-journey-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'rios-mountain-journey-cover',
         isEnd: true,
       },
     },
