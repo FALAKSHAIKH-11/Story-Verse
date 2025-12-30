@@ -23,7 +23,7 @@ export default function HomePage() {
   const makingFriends = stories.filter(s => ['the-fishing-friends', 'bonis-big-apple', 'daisy-and-the-giant', 'a-brave-stand'].includes(s.id));
   const newChallenges = stories.filter(s => ['the-little-red-detective', 'leo-and-bolt', 'peter-pan-sunken-city', 'rios-mountain-journey'].includes(s.id));
   const rightAndWrong = stories.filter(s => ['greece-and-eges-park-adventure', 'pistachio-and-sugars-adventure', 'sparkle-and-the-midnight-mango', 'boos-big-discovery'].includes(s.id));
-  const friendlyCompetition = stories.filter(s => ['robot-race', 'space-quest', 'pirate-treasure'].includes(s.id));
+  const friendlyCompetition = stories.filter(s => ['the-magic-new-year-clock', 'leos-lost-ball', 'the-dance-dreamers', 'leos-kind-race'].includes(s.id));
   const facingFears = stories.filter(s => ['dragon-adventure', 'deep-sea-mystery', 'lost-star'].includes(s.id));
   const exploreAndImagine = stories.filter(s => ['alphabet-adventure', 'ruby-red-adventure', 'space-quest', 'magic-forest'].includes(s.id));
   const wonderAndWhimsy = stories.filter(s => ['unicorn-quest'].includes(s.id));

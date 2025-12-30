@@ -27,7 +27,7 @@
     {
       "id": "underwater-cover",
       "description": "A vibrant coral reef with fish.",
-      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "coral reef"
     },
     {
@@ -39,13 +39,13 @@
     {
       "id": "castle-throne-room",
       "description": "An empty, grand throne room with a large throne.",
-      "imageUrl": "https://images.unsplash.com/photo-1531777319985-9dca28eeae64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0aHJvbmUlMjByb29tfGVufDB8fHx8MTc2NjgyODY0Mnww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1531777319985-9dca28eeae64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0aHJvbmUlMjByb29tfGVufDB8fHx8MTc2NjgyODY0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "throne room"
     },
     {
       "id": "castle-crown",
       "description": "A shiny gold crown with jewels.",
-      "imageUrl": "https://images.unsplash.com/photo-1742189415527-9149c0c546c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnb2xkJTIwY3Jvd258ZW58MHx8fHwxNzY2ODE5MDA5fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1742189415527-9149c0c546c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnb2xkJTIwY3Jvd258ZW58MHx8fHwxNzY2ODE5MDA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "gold crown"
     },
     {
@@ -177,7 +177,7 @@
     {
       "id": "peter-pan-sunken-city-cover",
       "description": "A mythical underwater city with glowing buildings.",
-      "imageUrl": "https://images.unsplash.com/photo-1722992587048-86b2bcd84a6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdW5rZW4lMjBjaXR5fGVufDB8fHx8MTc2NzA4MjYxNnww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1722992587048-86b2bcd84a6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdW5rZW4lMjBjaXR5fGVufDB8fHx8MTc2NzA4MjYxNnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "sunken city"
     },
     {
@@ -195,20 +195,44 @@
     {
       "id": "pistachio-sugar-adventure-cover",
       "description": "Two cats on an adventure.",
-      "imageUrl": "https://images.unsplash.com/photo-1522426190118-a7fdff7b341c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYXRzJTIwYWR2ZW50dXJlfGVufDB8fHx8MTc2NzA4MjkwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1522426190118-a7fdff7b341c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYXRzJTIwYWR2ZW50dXJlfGVufDB8fHx8MTc2NzA4MjkwNHww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "cats adventure"
     },
     {
       "id": "sparkle-midnight-mango-cover",
       "description": "A cat looking at a mango at night.",
-      "imageUrl": "https://images.unsplash.com/photo-1673010960635-d0d1ad81b90a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYXQlMjBtYW5nb3xlbnwwfHx8fDE3NjcwODI5MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1673010960635-d0d1ad81b90a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYXQlMjBtYW5nb3xlbnwwfHx8fDE3NjcwODI5MDR8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "cat mango"
     },
     {
       "id": "boos-big-discovery-cover",
       "description": "A friendly ghost making a discovery.",
-      "imageUrl": "https://images.unsplash.com/photo-1665994658284-6ac037988a1f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z2hvc3QlMjBkaXNjb3Zlcnl8ZW58MHx8fHwxNzY3MDgyOTA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1665994658284-6ac037988a1f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z2hvc3QlMjBkaXNjb3Zlcnl8ZW58MHx8fHwxNzY3MDgyOTA0fDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "ghost discovery"
+    },
+    {
+      "id": "the-magic-new-year-clock-cover",
+      "description": "A magical clock counting down to the new year.",
+      "imageUrl": "https://i.ibb.co/7QrGzW9/image.png",
+      "imageHint": "magic clock"
+    },
+    {
+      "id": "leos-lost-ball-cover",
+      "description": "A boy searching for his lost ball in a vibrant park.",
+      "imageUrl": "https://i.ibb.co/3cHqLZb/image.png",
+      "imageHint": "boy lost-ball"
+    },
+    {
+      "id": "the-dance-dreamers-cover",
+      "description": "Two friends practicing their dance moves under a spotlight.",
+      "imageUrl": "https://i.ibb.co/jGN6pGW/image.png",
+      "imageHint": "friends dancing"
+    },
+    {
+      "id": "leos-kind-race-cover",
+      "description": "A boy helping his friend during a race in a sunny park.",
+      "imageUrl": "https://i.ibb.co/Yy4zNf1/image.png",
+      "imageHint": "kids race"
     }
   ]
 }

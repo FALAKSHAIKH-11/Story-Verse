@@ -135,7 +135,14 @@ export const stories: Story[] = [
     ageRange: '7-9',
     coverImageId: 'underwater-cover',
     startNodeId: 1,
-    nodes: {},
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'underwater-cover',
+        isEnd: true,
+      },
+    },
   },
   {
     id: 'castle-mystery',
@@ -175,7 +182,14 @@ export const stories: Story[] = [
     ageRange: '5-7',
     coverImageId: 'lost-star-cover',
     startNodeId: 1,
-    nodes: {},
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'lost-star-cover',
+        isEnd: true,
+      },
+    },
   },
   {
     id: 'robot-race',
@@ -184,7 +198,14 @@ export const stories: Story[] = [
     ageRange: '7-9',
     coverImageId: 'robot-race-cover',
     startNodeId: 1,
-    nodes: {},
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'robot-race-cover',
+        isEnd: true,
+      },
+    },
   },
   {
     id: 'pirate-treasure',
@@ -193,7 +214,14 @@ export const stories: Story[] = [
     ageRange: '7-10',
     coverImageId: 'pirate-cover',
     startNodeId: 1,
-    nodes: {},
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'pirate-cover',
+        isEnd: true,
+      },
+    },
   },
   {
     id: 'unicorn-quest',
@@ -202,7 +230,14 @@ export const stories: Story[] = [
     ageRange: '5-8',
     coverImageId: 'unicorn-cover',
     startNodeId: 1,
-    nodes: {},
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'unicorn-cover',
+        isEnd: true,
+      },
+    },
   },
   {
     id: 'alphabet-adventure',
@@ -536,6 +571,70 @@ export const stories: Story[] = [
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
         imageId: 'boos-big-discovery-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'the-magic-new-year-clock',
+    title: 'The Magic New Year Clock',
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'the-magic-new-year-clock-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'the-magic-new-year-clock-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'leos-lost-ball',
+    title: "Leo's Lost Ball",
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'leos-lost-ball-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'leos-lost-ball-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'the-dance-dreamers',
+    title: 'The Dance Dreamers',
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'the-dance-dreamers-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'the-dance-dreamers-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'leos-kind-race',
+    title: "Leo's Kind Race",
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'leos-kind-race-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'leos-kind-race-cover',
         isEnd: true,
       },
     },
