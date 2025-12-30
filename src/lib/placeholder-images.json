@@ -297,7 +297,7 @@
     {
       "id": "bunnys-forest-friends-cover",
       "description": "A cute bunny with its forest animal friends.",
-      "imageUrl": "https://images.unsplash.com/photo-1765958516464-2a7ff73d1bca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxidW5ueSUyMGZyaWVuZHN8ZW58MHx8fHwxNzY3MTEyNDQxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1765958516464-2a7ff73d1bca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxidW5ueSUyMGZyaWVuZHN8ZW58MHx8fHwxNzY3MTEyNDQxfDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "bunny friends"
     },
     {
@@ -317,6 +317,12 @@
       "description": "An honest woodcutter by a river with a golden axe.",
       "imageUrl": "https://images.unsplash.com/photo-1541848139599-7456d5329a28?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "woodcutter axe"
+    },
+    {
+      "id": "turtle-ninjas-unite-cover",
+      "description": "Four cartoon turtle ninjas standing together.",
+      "imageUrl": "https://i.ibb.co/tZ5wGzD/image.png",
+      "imageHint": "turtle ninjas"
     }
   ]
 }

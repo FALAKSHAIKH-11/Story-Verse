@@ -24,7 +24,7 @@ export default function HomePage() {
   const newChallenges = stories.filter(s => ['the-little-red-detective', 'leo-and-bolt', 'peter-pan-sunken-city', 'rios-mountain-journey', 'the-whispering-woods'].includes(s.id));
   const rightAndWrong = stories.filter(s => ['greece-and-eges-park-adventure', 'pistachio-and-sugars-adventure', 'sparkle-and-the-midnight-mango', 'boos-big-discovery', 'the-honest-woodcutter'].includes(s.id));
   const friendlyCompetition = stories.filter(s => ['the-magic-new-year-clock', 'leos-lost-ball', 'the-dance-dreamers', 'leos-kind-race'].includes(s.id));
-  const facingFears = stories.filter(s => ['the-shadow', 'the-clever-girl-and-the-fox', 'clouds-colourful-feelings', 'the-cloud-catcher', 'yanas-sweet-sleep'].includes(s.id));
+  const facingFears = stories.filter(s => ['the-shadow', 'the-clever-girl-and-the-fox', 'clouds-colourful-feelings', 'the-cloud-catcher', 'yanas-sweet-sleep', 'turtle-ninjas-unite'].includes(s.id));
   const exploreAndImagine = stories.filter(s => ['alphabet-adventure', 'little-red-riding-hood', 'space-quest', 'magic-forest', 'lion-king-kindness'].includes(s.id));
   const wonderAndWhimsy = stories.filter(s => ['unicorn-quest', 'a-new-years-wish', 'jahandars-flying-dreams', 'rapunzels-magical-escape', 'the-crystal-bond'].includes(s.id));
 

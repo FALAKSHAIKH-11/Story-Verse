@@ -864,6 +864,22 @@ export const stories: Story[] = [
       },
     },
   },
+    {
+    id: 'turtle-ninjas-unite',
+    title: 'Turtle Ninjas Unite',
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'turtle-ninjas-unite-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'turtle-ninjas-unite-cover',
+        isEnd: true,
+      },
+    },
+  },
 ];
 
 export const getStoryById = (id: string): Story | undefined => {
