@@ -21,7 +21,7 @@
     {
       "id": "forest-cover",
       "description": "A magical, glowing forest at night.",
-      "imageUrl": "https://images.unsplash.com/photo-1593848814511-c15e9ae11265?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYWdpYyUyMGZvcmVzdHxlbnwwfHx8fDE3NjY2NjUyNjF8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1593848814511-c15e9ae11265?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYWdpYyUyMGZvcmVzdHxlbnwwfHx8fDE3NjY2NjUyNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "magic forest"
     },
     {
@@ -33,13 +33,13 @@
     {
       "id": "castle-cover",
       "description": "A majestic castle on a hill.",
-      "imageUrl": "https://images.unsplash.com/photo-1549696504-8adee7fc3d11?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYWlyeSUyMGNhc3RsZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1549696504-8adee7fc3d11?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYWlyeSUyMGNhc3RsZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "fairy castle"
     },
     {
       "id": "castle-throne-room",
       "description": "An empty, grand throne room with a large throne.",
-      "imageUrl": "https://images.unsplash.com/photo-1531777319985-9dca28eeae64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0aHJvbmUlMjByb29tfGVufDB8fHx8MTc2NjgyODY0Mnww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1531777319985-9dca28eeae64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0aHJvbmUlMjByb29tfGVufDB8fHx8MTc2NjgyODY0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "throne room"
     },
     {
@@ -135,8 +135,14 @@
     {
       "id": "bear-and-bee-cover",
       "description": "A friendly cartoon bear and a bee in a sunny field.",
-      "imageUrl": "https://images.unsplash.com/photo-1675599635020-522e1cd5c6a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxiZWFyJTIwYmVlfGVufDB8fHx8MTc2NzA4MDY5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1675599635020-522e1cd5c6a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxiZWFyJTIwYmVlfGVufDB8fHx8MTc2NzA4MDY5Mnww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "bear bee"
+    },
+    {
+      "id": "new-story-cover",
+      "description": "A placeholder image for a new story, showing an open book with glowing pages.",
+      "imageUrl": "https://images.unsplash.com/photo-1623697899806-4ec29b41be36?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwbGFjZWhvbGRlciUyMGJvb2t8ZW58MHx8fHwxNzY3MDgwODMzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "placeholder book"
     }
   ]
 }
