@@ -1,3 +1,4 @@
+
 import type { ImagePlaceholder } from './placeholder-images';
 import { PlaceHolderImages } from './placeholder-images';
 
@@ -412,30 +413,6 @@ export const stories: Story[] = [
         id: 1,
         text: 'On a snowy Christmas night, a cellist played a magical tune that filled the air with warmth and joy.',
         imageId: 'cellist-christmas-cover',
-        isEnd: true,
-      },
-    },
-  },
-  {
-    id: 'lucys-pyramid-mystery',
-    title: "Lucy's Pyramid Mystery",
-    description: "Join Lucy as she solves ancient riddles in a mysterious Egyptian pyramid.",
-    ageRange: '7-10',
-    coverImageId: 'pyramid-mystery-cover',
-    startNodeId: 1,
-    nodes: {
-      1: {
-        id: 1,
-        text: "Lucy, a young explorer with a love for history, finds a mysterious map that leads her to the great pyramids of Egypt. She finds a hidden entrance and steps inside.",
-        imageId: 'pyramid-mystery-cover',
-        choices: [
-          { text: 'Light a torch and go deeper', nextNodeId: 2 },
-        ],
-      },
-      2: {
-        id: 2,
-        text: "The walls are covered in hieroglyphs! A carving of the cat-goddess Bastet seems to whisper a riddle: 'I have a neck without a head, and a body without legs. What am I?'",
-        imageId: 'pyramid-mystery-cover',
         isEnd: true,
       },
     },
