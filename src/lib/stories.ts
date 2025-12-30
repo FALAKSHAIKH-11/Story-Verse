@@ -131,8 +131,8 @@ export const stories: Story[] = [
   {
     id: 'deep-sea-mystery',
     title: 'Deep Sea Mystery',
-    description: 'Explore the ocean depths and solve a fishy mystery.',
-    ageRange: '7-9',
+    description: 'A new and exciting story will be available here soon. Check back later!',
+    ageRange: 'all',
     coverImageId: 'underwater-cover',
     startNodeId: 1,
     nodes: {
@@ -178,8 +178,8 @@ export const stories: Story[] = [
   {
     id: 'lost-star',
     title: 'The Lost Star',
-    description: 'Help a little star find its way back to its constellation.',
-    ageRange: '5-7',
+    description: 'A new and exciting story will be available here soon. Check back later!',
+    ageRange: 'all',
     coverImageId: 'lost-star-cover',
     startNodeId: 1,
     nodes: {
@@ -194,8 +194,8 @@ export const stories: Story[] = [
   {
     id: 'robot-race',
     title: 'The Great Robot Race',
-    description: 'Build a robot and compete in the annual robot race.',
-    ageRange: '7-9',
+    description: 'A new and exciting story will be available here soon. Check back later!',
+    ageRange: 'all',
     coverImageId: 'robot-race-cover',
     startNodeId: 1,
     nodes: {
@@ -210,8 +210,8 @@ export const stories: Story[] = [
   {
     id: 'pirate-treasure',
     title: "The Pirate's Treasure",
-    description: "You find a treasure map and go on an adventure to find the pirate's loot.",
-    ageRange: '7-10',
+    description: "A new and exciting story will be available here soon. Check back later!",
+    ageRange: 'all',
     coverImageId: 'pirate-cover',
     startNodeId: 1,
     nodes: {
@@ -226,8 +226,8 @@ export const stories: Story[] = [
   {
     id: 'unicorn-quest',
     title: "The Unicorn's Quest",
-    description: "A unicorn needs your help to find a magical flower to save its home.",
-    ageRange: '5-8',
+    description: "A new and exciting story will be available here soon. Check back later!",
+    ageRange: 'all',
     coverImageId: 'unicorn-cover',
     startNodeId: 1,
     nodes: {
@@ -265,7 +265,7 @@ export const stories: Story[] = [
   },
     {
     id: 'ruby-red-adventure',
-    title: 'Ruby Red Adventure',
+    title: 'Little Red Riding Hood',
     description: 'A pair of magical shoes leads to an unexpected journey.',
     ageRange: '5-8',
     coverImageId: 'ruby-red-adventure-cover',
