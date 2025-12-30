@@ -20,7 +20,7 @@ import { Button } from '@/components/ui/button';
 export default function HomePage() {
   const featuredStories = stories.slice(0, 4);
   const growingAndChanging = stories.filter(s => ['ghost-friend', 'mermaid-pearl', 'dragon-adventure'].includes(s.id));
-  const makingFriends = stories.filter(s => ['ghost-friend', 'mermaid-pearl', 'bear-and-bee', 'new-story-placeholder', 'fishing-friends'].includes(s.id));
+  const makingFriends = stories.filter(s => ['ghost-friend', 'mermaid-pearl', 'bear-and-bee', 'new-story-placeholder', 'daisy-and-the-giant'].includes(s.id));
   const newChallenges = stories.filter(s => ['robot-race', 'pirate-treasure', 'deep-sea-mystery', 'castle-mystery'].includes(s.id));
   const rightAndWrong = stories.filter(s => ['pirate-treasure', 'castle-mystery', 'unicorn-quest'].includes(s.id));
   const friendlyCompetition = stories.filter(s => ['robot-race', 'space-quest', 'pirate-treasure'].includes(s.id));
@@ -100,3 +100,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+    

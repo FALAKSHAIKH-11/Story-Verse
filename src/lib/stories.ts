@@ -290,6 +290,22 @@ export const stories: Story[] = [
     },
   },
   {
+    id: 'new-story-placeholder',
+    title: 'Coming Soon!',
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'new-story-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'new-story-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
     id: 'fishing-friends',
     title: 'The Fishing Friends',
     description: 'Two friends learn that patience is the best catch of the day.',
@@ -314,17 +330,17 @@ export const stories: Story[] = [
     },
   },
   {
-    id: 'new-story-placeholder',
-    title: 'Coming Soon!',
+    id: 'daisy-and-the-giant',
+    title: 'Daisy and the Giant',
     description: 'A new adventure is on its way.',
     ageRange: 'all',
-    coverImageId: 'new-story-cover',
+    coverImageId: 'daisy-and-the-giant-cover',
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
-        imageId: 'new-story-cover',
+        imageId: 'daisy-and-the-giant-cover',
         isEnd: true,
       },
     },
@@ -334,3 +350,5 @@ export const stories: Story[] = [
 export const getStoryById = (id: string): Story | undefined => {
   return stories.find((story) => story.id === id);
 };
+
+    
