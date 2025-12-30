@@ -26,6 +26,7 @@ export default function HomePage() {
   const friendlyCompetition = stories.filter(s => ['robot-race', 'space-quest', 'pirate-treasure', 'talking-squirrel'].includes(s.id));
   const facingFears = stories.filter(s => ['dragon-adventure', 'deep-sea-mystery', 'ghost-friend', 'lost-star'].includes(s.id));
   const exploreAndImagine = stories.filter(s => ['space-quest', 'magic-forest', 'deep-sea-mystery'].includes(s.id));
+  const wonderAndWhimsy = stories.filter(s => ['talking-squirrel', 'ghost-friend', 'unicorn-quest', 'mermaid-pearl'].includes(s.id));
 
 
   const plugin = React.useRef(
@@ -88,6 +89,7 @@ export default function HomePage() {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <StorySection title="Explore & Imagine" stories={exploreAndImagine} />
+        <StorySection title="Wonder & Whimsy" stories={wonderAndWhimsy} />
         <StorySection title="Making Friends" stories={makingFriends} />
         <StorySection title="Growing and Changing" stories={growingAndChanging} />
         <StorySection title="New Challenges" stories={newChallenges} />
