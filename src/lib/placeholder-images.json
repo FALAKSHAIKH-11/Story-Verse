@@ -27,7 +27,7 @@
     {
       "id": "underwater-cover",
       "description": "A vibrant coral reef with fish.",
-      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "coral reef"
     },
     {
@@ -141,8 +141,14 @@
     {
       "id": "new-story-cover",
       "description": "A placeholder image for a new story, showing an open book with glowing pages.",
-      "imageUrl": "https://images.unsplash.com/photo-1623697899806-4ec29b41be36?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwbGFjZWhvbGRlciUyMGJvb2t8ZW58MHx8fHwxNzY3MDgwODMzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1623697899806-4ec29b41be36?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwbGFjZWhvbGRlciUyMGJvb2t8ZW58MHx8fHwxNzY3MDgwODMzfDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "placeholder book"
+    },
+    {
+      "id": "fishing-friends-cover",
+      "description": "A cartoon cat and bear fishing together by a lake.",
+      "imageUrl": "https://images.unsplash.com/photo-1746188319241-089e43b565ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjYXJ0b29uJTIwZmlzaGluZ3xlbnwwfHx8fDE3NjcwODA5OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cartoon fishing"
     }
   ]
 }

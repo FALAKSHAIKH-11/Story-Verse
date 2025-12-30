@@ -299,6 +299,30 @@ export const stories: Story[] = [
     },
   },
   {
+    id: 'fishing-friends',
+    title: 'The Fishing Friends',
+    description: 'Two friends learn that patience is the best catch of the day.',
+    ageRange: '4-7',
+    coverImageId: 'fishing-friends-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A cat and a bear, the best of friends, went fishing by a quiet lake. They cast their lines and waited.',
+        imageId: 'fishing-friends-cover',
+        choices: [
+          { text: 'Wait patiently', nextNodeId: 2 },
+        ],
+      },
+      2: {
+        id: 2,
+        text: 'Hours passed, but no fish were biting. The bear started to get grumpy. "This is boring!" he sighed. The cat smiled, "The best part of fishing is spending time together!" Just then, a fish tugged on the line! They caught one!',
+        imageId: 'fishing-friends-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
     id: 'new-story-placeholder',
     title: 'Coming Soon!',
     description: 'A new adventure is on its way.',
@@ -319,5 +343,3 @@ export const stories: Story[] = [
 export const getStoryById = (id: string): Story | undefined => {
   return stories.find((story) => story.id === id);
 };
-
-    
