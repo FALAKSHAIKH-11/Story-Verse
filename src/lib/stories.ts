@@ -381,6 +381,22 @@ export const stories: Story[] = [
       },
     },
   },
+  {
+    id: 'the-little-fox-and-the-star',
+    title: 'The Little Fox and the Star',
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'fox-star-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'fox-star-cover',
+        isEnd: true,
+      },
+    },
+  },
 ];
 
 export const getStoryById = (id: string): Story | undefined => {

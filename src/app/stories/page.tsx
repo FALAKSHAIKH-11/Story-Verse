@@ -24,7 +24,7 @@ export default function HomePage() {
   const newChallenges = stories.filter(s => ['robot-race', 'pirate-treasure', 'deep-sea-mystery', 'castle-mystery'].includes(s.id));
   const rightAndWrong = stories.filter(s => ['pirate-treasure', 'castle-mystery', 'unicorn-quest'].includes(s.id));
   const friendlyCompetition = stories.filter(s => ['robot-race', 'space-quest', 'pirate-treasure'].includes(s.id));
-  const facingFears = stories.filter(s => ['dragon-adventure', 'deep-sea-mystery', 'lost-star'].includes(s.id));
+  const facingFears = stories.filter(s => ['dragon-adventure', 'deep-sea-mystery', 'lost-star', 'the-little-fox-and-the-star'].includes(s.id));
   const exploreAndImagine = stories.filter(s => ['alphabet-adventure', 'ruby-red-adventure', 'space-quest', 'magic-forest'].includes(s.id));
   const wonderAndWhimsy = stories.filter(s => ['unicorn-quest'].includes(s.id));
 
