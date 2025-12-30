@@ -45,7 +45,7 @@
     {
       "id": "castle-crown",
       "description": "A shiny gold crown with jewels.",
-      "imageUrl": "https://images.unsplash.com/photo-1742189415527-9149c0c546c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnb2xkJTIwY3Jvd258ZW58MHx8fHwxNzY2ODE5MDA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1742189415527-9149c0c546c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnb2xkJTIwY3Jvd258ZW58MHx8fHwxNzY2ODE5MDA5fDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "gold crown"
     },
     {
@@ -183,7 +183,7 @@
     {
       "id": "rios-mountain-journey-cover",
       "description": "A child looking up at a giant, mystical mountain.",
-      "imageUrl": "https://images.unsplash.com/photo-1685560366138-4c9abe044bf1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtb3VudGFpbiUyMGpvdXJuZXl8ZW58MHx8fHwxNzY3MDgyNjE2fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1685560366138-4c9abe044bf1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtb3VudGFpbiUyMGpvdXJuZXl8ZW58MHx8fHwxNzY3MDgyNjE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "mountain journey"
     },
     {
@@ -233,6 +233,36 @@
       "description": "A boy helping his friend during a race in a sunny park.",
       "imageUrl": "https://i.ibb.co/Yy4zNf1/image.png",
       "imageHint": "kids race"
+    },
+    {
+      "id": "the-shadow-cover",
+      "description": "A child looking at their own large shadow on a wall.",
+      "imageUrl": "https://i.ibb.co/pW7Y7rF/image.png",
+      "imageHint": "child shadow"
+    },
+    {
+      "id": "clever-girl-fox-cover",
+      "description": "A smart-looking girl outsmarting a cunning fox in a forest.",
+      "imageUrl": "https://i.ibb.co/WcWfS6F/image.png",
+      "imageHint": "girl fox"
+    },
+    {
+      "id": "clouds-colourful-feelings-cover",
+      "description": "A fluffy cloud showing different colors to represent emotions.",
+      "imageUrl": "https://i.ibb.co/gDHs7zV/image.png",
+      "imageHint": "colorful cloud"
+    },
+    {
+      "id": "cloud-catcher-cover",
+      "description": "A child with a large net trying to catch clouds in the sky.",
+      "imageUrl": "https://i.ibb.co/hLqg4zP/image.png",
+      "imageHint": "child catching-clouds"
+    },
+    {
+      "id": "yanas-sweet-sleep-cover",
+      "description": "A child sleeping peacefully in bed with sweet dreams floating above.",
+      "imageUrl": "https://i.ibb.co/4Z5n2L7/image.png",
+      "imageHint": "child sleeping"
     }
   ]
 }

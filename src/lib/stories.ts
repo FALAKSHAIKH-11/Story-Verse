@@ -639,8 +639,90 @@ export const stories: Story[] = [
       },
     },
   },
+  {
+    id: 'the-shadow',
+    title: 'The Shadow',
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'the-shadow-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'the-shadow-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'the-clever-girl-and-the-fox',
+    title: 'The Clever Girl and the Fox',
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'clever-girl-fox-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'clever-girl-fox-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'clouds-colourful-feelings',
+    title: "Cloud's Colourful Feelings",
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'clouds-colourful-feelings-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'clouds-colourful-feelings-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'the-cloud-catcher',
+    title: 'The Cloud Catcher',
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'cloud-catcher-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'cloud-catcher-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'yanas-sweet-sleep',
+    title: "Yana's Sweet Sleep",
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'yanas-sweet-sleep-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'yanas-sweet-sleep-cover',
+        isEnd: true,
+      },
+    },
+  },
 ];
 
 export const getStoryById = (id: string): Story | undefined => {
   return stories.find((story) => story.id === id);
 };
+
+    
