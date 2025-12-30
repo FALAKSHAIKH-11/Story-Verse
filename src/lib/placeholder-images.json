@@ -165,7 +165,7 @@
     {
       "id": "little-red-detective-cover",
       "description": "A silhouette of a small detective looking through a magnifying glass.",
-      "imageUrl": "https://images.unsplash.com/photo-1658149771802-524836bf3f47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsaXR0bGUlMjBkZXRlY3RpdmV8ZW58MHx8fHwxNzY3MDgyNjE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1658149771802-524836bf3f47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsaXR0bGUlMjBkZXRlY3RpdmV8ZW58MHx8fHwxNzY3MDgyNjE2fDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "little detective"
     },
     {
@@ -287,6 +287,12 @@
       "description": "Two friends holding a glowing crystal.",
       "imageUrl": "https://i.ibb.co/51b9WdM/image.png",
       "imageHint": "glowing crystal"
+    },
+    {
+      "id": "lion-king-kindness-cover",
+      "description": "A kind lion in a lush jungle.",
+      "imageUrl": "https://images.unsplash.com/photo-1653294180829-94c9517f32a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxraW5kJTIwbGlvbnxlbnwwfHx8fDE3NjcxMTE2NDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kind lion"
     }
   ]
 }

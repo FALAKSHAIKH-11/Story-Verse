@@ -783,6 +783,22 @@ export const stories: Story[] = [
       },
     },
   },
+  {
+    id: 'lion-king-kindness',
+    title: "The Lion King's Kindness",
+    description: 'A story about a kind lion.',
+    ageRange: 'all',
+    coverImageId: 'lion-king-kindness-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'lion-king-kindness-cover',
+        isEnd: true,
+      },
+    },
+  },
 ];
 
 export const getStoryById = (id: string): Story | undefined => {
