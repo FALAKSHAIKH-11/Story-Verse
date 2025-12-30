@@ -102,13 +102,13 @@ export const stories: Story[] = [
     title: "Ebrar's Tea Garden Adventure",
     description: 'Pilot a spaceship, explore alien planets, and make new friends.',
     ageRange: '6-8',
-    coverImageId: 'space-cover',
+    coverImageId: 'ebrars-tea-garden-adventure-cover',
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
-        imageId: 'space-cover',
+        imageId: 'ebrars-tea-garden-adventure-cover',
         isEnd: true,
       },
     },
