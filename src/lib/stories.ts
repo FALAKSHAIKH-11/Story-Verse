@@ -1,4 +1,5 @@
 
+
 import type { ImagePlaceholder } from './placeholder-images';
 import { PlaceHolderImages } from './placeholder-images';
 
@@ -433,7 +434,7 @@ export const stories: Story[] = [
   },
   {
     id: 'the-whispering-woods',
-    title: 'The Whispering Woods',
+    title: 'The Sleepless Child and the Dream Train',
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'the-whispering-woods-cover',
