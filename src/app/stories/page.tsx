@@ -33,11 +33,13 @@ export default function HomePage() {
     Autoplay({ delay: 3000, stopOnInteraction: true })
   )
 
-  const StorySection = ({ title, stories }: { title: string, stories: (typeof stories) }) => (
+  const StorySection = ({ title, stories, categoryId }: { title: string, stories: (typeof stories), categoryId: string }) => (
     <section>
         <div className="flex justify-between items-center mb-4">
             <h2 className="text-2xl font-bold font-subheadline">{title}</h2>
-            <Button variant="link" className="text-muted-foreground">See more</Button>
+            <Button asChild variant="link" className="text-muted-foreground">
+                <Link href={`/stories/${categoryId}`}>See more</Link>
+            </Button>
         </div>
         <div className="flex overflow-x-auto gap-4 -mx-4 px-4 pb-4">
             {stories.map((story, index) => (
@@ -88,14 +90,14 @@ export default function HomePage() {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <StorySection title="Explore &amp; Imagine" stories={exploreAndImagine} />
-        <StorySection title="Wonder &amp; Whimsy" stories={wonderAndWhimsy} />
-        <StorySection title="Making Friends" stories={makingFriends} />
-        <StorySection title="Growing and Changing" stories={growingAndChanging} />
-        <StorySection title="New Challenges" stories={newChallenges} />
-        <StorySection title="Right &amp; Wrong" stories={rightAndWrong} />
-        <StorySection title="Friendly Competition" stories={friendlyCompetition} />
-        <StorySection title="Facing Fears" stories={facingFears} />
+        <StorySection title="Explore &amp; Imagine" stories={exploreAndImagine} categoryId="explore-and-imagine" />
+        <StorySection title="Wonder &amp; Whimsy" stories={wonderAndWhimsy} categoryId="wonder-and-whimsy" />
+        <StorySection title="Making Friends" stories={makingFriends} categoryId="making-friends" />
+        <StorySection title="Growing and Changing" stories={growingAndChanging} categoryId="growing-and-changing" />
+        <StorySection title="New Challenges" stories={newChallenges} categoryId="new-challenges" />
+        <StorySection title="Right &amp; Wrong" stories={rightAndWrong} categoryId="right-and-wrong" />
+        <StorySection title="Friendly Competition" stories={friendlyCompetition} categoryId="friendly-competition" />
+        <StorySection title="Facing Fears" stories={facingFears} categoryId="facing-fears" />
       </div>
     </div>
   );
