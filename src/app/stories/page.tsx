@@ -25,7 +25,7 @@ export default function HomePage() {
   const rightAndWrong = stories.filter(s => ['pirate-treasure', 'castle-mystery', 'talking-squirrel', 'unicorn-quest'].includes(s.id));
   const friendlyCompetition = stories.filter(s => ['robot-race', 'space-quest', 'pirate-treasure', 'talking-squirrel'].includes(s.id));
   const facingFears = stories.filter(s => ['dragon-adventure', 'deep-sea-mystery', 'ghost-friend', 'lost-star'].includes(s.id));
-  const exploreAndImagine = stories.filter(s => ['alphabet-adventure', 'magic-forest', 'ruby-red-adventure'].includes(s.id));
+  const exploreAndImagine = stories.filter(s => ['alphabet-adventure', 'ebrars-tea-garden', 'ruby-red-adventure'].includes(s.id));
   const wonderAndWhimsy = stories.filter(s => ['talking-squirrel', 'ghost-friend', 'unicorn-quest', 'mermaid-pearl'].includes(s.id));
 
 
@@ -100,5 +100,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-    
