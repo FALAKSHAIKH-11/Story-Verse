@@ -25,7 +25,7 @@ export default function HomePage() {
   const rightAndWrong = stories.filter(s => ['pirate-treasure', 'castle-mystery', 'talking-squirrel', 'unicorn-quest'].includes(s.id));
   const friendlyCompetition = stories.filter(s => ['robot-race', 'space-quest', 'pirate-treasure', 'talking-squirrel'].includes(s.id));
   const facingFears = stories.filter(s => ['dragon-adventure', 'deep-sea-mystery', 'ghost-friend', 'lost-star'].includes(s.id));
-  const exploreAndImagine = stories.filter(s => ['space-quest', 'magic-forest', 'deep-sea-mystery'].includes(s.id));
+  const exploreAndImagine = stories.filter(s => ['alphabet-adventure', 'magic-forest', 'deep-sea-mystery'].includes(s.id));
   const wonderAndWhimsy = stories.filter(s => ['talking-squirrel', 'ghost-friend', 'unicorn-quest', 'mermaid-pearl'].includes(s.id));
 
 
@@ -88,12 +88,12 @@ export default function HomePage() {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <StorySection title="Explore & Imagine" stories={exploreAndImagine} />
-        <StorySection title="Wonder & Whimsy" stories={wonderAndWhimsy} />
+        <StorySection title="Explore &amp; Imagine" stories={exploreAndImagine} />
+        <StorySection title="Wonder &amp; Whimsy" stories={wonderAndWhimsy} />
         <StorySection title="Making Friends" stories={makingFriends} />
         <StorySection title="Growing and Changing" stories={growingAndChanging} />
         <StorySection title="New Challenges" stories={newChallenges} />
-        <StorySection title="Right & Wrong" stories={rightAndWrong} />
+        <StorySection title="Right &amp; Wrong" stories={rightAndWrong} />
         <StorySection title="Friendly Competition" stories={friendlyCompetition} />
         <StorySection title="Facing Fears" stories={facingFears} />
       </div>
