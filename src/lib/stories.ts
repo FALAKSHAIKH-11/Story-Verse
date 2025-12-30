@@ -476,6 +476,70 @@ export const stories: Story[] = [
       },
     },
   },
+  {
+    id: 'greece-and-eges-park-adventure',
+    title: "Greece and Ege's Park Adventure",
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'greece-ege-park-adventure-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'greece-ege-park-adventure-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'pistachio-and-sugars-adventure',
+    title: "Pistachio and Sugar's Adventure",
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'pistachio-sugar-adventure-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'pistachio-sugar-adventure-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'sparkle-and-the-midnight-mango',
+    title: 'Sparkle and the Midnight Mango',
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'sparkle-midnight-mango-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'sparkle-midnight-mango-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'boos-big-discovery',
+    title: "Boo's Big Discovery",
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'boos-big-discovery-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'boos-big-discovery-cover',
+        isEnd: true,
+      },
+    },
+  },
 ];
 
 export const getStoryById = (id: string): Story | undefined => {

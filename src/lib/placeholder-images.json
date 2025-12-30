@@ -27,7 +27,7 @@
     {
       "id": "underwater-cover",
       "description": "A vibrant coral reef with fish.",
-      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "coral reef"
     },
     {
@@ -39,7 +39,7 @@
     {
       "id": "castle-throne-room",
       "description": "An empty, grand throne room with a large throne.",
-      "imageUrl": "https://images.unsplash.com/photo-1531777319985-9dca28eeae64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0aHJvbmUlMjByb29tfGVufDB8fHx8MTc2NjgyODY0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1531777319985-9dca28eeae64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0aHJvbmUlMjByb29tfGVufDB8fHx8MTc2NjgyODY0Mnww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "throne room"
     },
     {
@@ -177,14 +177,38 @@
     {
       "id": "peter-pan-sunken-city-cover",
       "description": "A mythical underwater city with glowing buildings.",
-      "imageUrl": "https://images.unsplash.com/photo-1722992587048-86b2bcd84a6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdW5rZW4lMjBjaXR5fGVufDB8fHx8MTc2NzA4MjYxNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1722992587048-86b2bcd84a6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdW5rZW4lMjBjaXR5fGVufDB8fHx8MTc2NzA4MjYxNnww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "sunken city"
     },
     {
       "id": "rios-mountain-journey-cover",
       "description": "A child looking up at a giant, mystical mountain.",
-      "imageUrl": "https://images.unsplash.com/photo-1685560366138-4c9abe044bf1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtb3VudGFpbiUyMGpvdXJuZXl8ZW58MHx8fHwxNzY3MDgyNjE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1685560366138-4c9abe044bf1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtb3VudGFpbiUyMGpvdXJuZXl8ZW58MHx8fHwxNzY3MDgyNjE2fDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "mountain journey"
+    },
+    {
+      "id": "greece-ege-park-adventure-cover",
+      "description": "Two kids on an adventure in a park.",
+      "imageUrl": "https://images.unsplash.com/photo-1749015314315-1c193d1f67e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxraWRzJTIwcGFya3xlbnwwfHx8fDE3NjcwODI5MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kids park"
+    },
+    {
+      "id": "pistachio-sugar-adventure-cover",
+      "description": "Two cats on an adventure.",
+      "imageUrl": "https://images.unsplash.com/photo-1522426190118-a7fdff7b341c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYXRzJTIwYWR2ZW50dXJlfGVufDB8fHx8MTc2NzA4MjkwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cats adventure"
+    },
+    {
+      "id": "sparkle-midnight-mango-cover",
+      "description": "A cat looking at a mango at night.",
+      "imageUrl": "https://images.unsplash.com/photo-1673010960635-d0d1ad81b90a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYXQlMjBtYW5nb3xlbnwwfHx8fDE3NjcwODI5MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cat mango"
+    },
+    {
+      "id": "boos-big-discovery-cover",
+      "description": "A friendly ghost making a discovery.",
+      "imageUrl": "https://images.unsplash.com/photo-1665994658284-6ac037988a1f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z2hvc3QlMjBkaXNjb3Zlcnl8ZW58MHx8fHwxNzY3MDgyOTA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ghost discovery"
     }
   ]
 }
