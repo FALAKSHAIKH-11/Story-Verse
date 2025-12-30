@@ -303,6 +303,37 @@ export const stories: Story[] = [
       },
     },
   },
+  {
+    id: 'a-brave-stand',
+    title: 'A Brave Stand',
+    description: 'Learn the courage to stand up for a new friend.',
+    ageRange: '6-8',
+    coverImageId: 'a-brave-stand-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'At the park, you see a new kid named Alex sitting alone. Some other kids are pointing and laughing. Alex looks sad.',
+        imageId: 'a-brave-stand-cover',
+        choices: [
+          { text: 'Go and say hello to Alex', nextNodeId: 2 },
+          { text: 'Ignore the situation', nextNodeId: 3 },
+        ],
+      },
+      2: {
+        id: 2,
+        text: 'You walk over to Alex and say, "Hi, I like your cool shoes!" Alex smiles. You ask Alex to play, and soon you are both laughing. The other kids see you having fun and realize being mean is not fun at all. You made a new friend and helped someone feel welcome.',
+        imageId: 'a-brave-stand-cover',
+        isEnd: true,
+      },
+       3: {
+        id: 3,
+        text: 'You decide not to get involved and keep playing by yourself. Alex continues to sit alone, looking sad. Later, you wish you had done something to help.',
+        imageId: 'a-brave-stand-cover',
+        isEnd: true,
+      },
+    },
+  },
 ];
 
 export const getStoryById = (id: string): Story | undefined => {

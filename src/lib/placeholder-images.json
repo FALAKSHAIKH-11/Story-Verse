@@ -45,7 +45,7 @@
     {
       "id": "castle-crown",
       "description": "A shiny gold crown with jewels.",
-      "imageUrl": "https://images.unsplash.com/photo-1742189415527-9149c0c546c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnb2xkJTIwY3Jvd258ZW58MHx8fHwxNzY2ODE5MDA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1742189415527-9149c0c546c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnb2xkJTIwY3Jvd258ZW58MHx8fHwxNzY2ODE5MDA5fDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "gold crown"
     },
     {
@@ -128,9 +128,15 @@
     },
     {
       "id": "daisy-and-the-giant-cover",
-      "description": "A placeholder image for Daisy and the Giant.",
+      "description": "A young girl with a daisy in her hair looks up at a friendly giant.",
       "imageUrl": "https://i.ibb.co/3s02x15/image.png",
       "imageHint": "daisy giant"
+    },
+    {
+      "id": "a-brave-stand-cover",
+      "description": "A group of diverse children standing together, looking brave and united.",
+      "imageUrl": "https://i.ibb.co/68M3z0g/image.png",
+      "imageHint": "brave friends"
     }
   ]
 }
