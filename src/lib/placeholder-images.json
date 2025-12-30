@@ -21,7 +21,7 @@
     {
       "id": "forest-cover",
       "description": "A magical, glowing forest at night.",
-      "imageUrl": "https://images.unsplash.com/photo-1593848814511-c15e9ae11265?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYWdpYyUyMGZvcmVzdHxlbnwwfHx8fDE3NjY2NjUyNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1593848814511-c15e9ae11265?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYWdpYyUyMGZvcmVzdHxlbnwwfHx8fDE3NjY2NjUyNjF8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "magic forest"
     },
     {
@@ -45,7 +45,7 @@
     {
       "id": "castle-crown",
       "description": "A shiny gold crown with jewels.",
-      "imageUrl": "https://images.unsplash.com/photo-1742189415527-9149c0c546c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnb2xkJTIwY3Jvd258ZW58MHx8fHwxNzY2ODE5MDA5fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1742189415527-9149c0c546c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnb2xkJTIwY3Jvd258ZW58MHx8fHwxNzY2ODE5MDA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "gold crown"
     },
     {
@@ -77,12 +77,6 @@
       "description": "An ancient map piece.",
       "imageUrl": "https://images.unsplash.com/photo-1536430291604-5e07b05f0592?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYXAlMjBwaWVjZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "map piece"
-    },
-    {
-      "id": "squirrel-cover",
-      "description": "A cute squirrel in a forest.",
-      "imageUrl": "https://images.unsplash.com/photo-1741780604313-bfdd7af45fbe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjdXRlJTIwc3F1aXJyZWx8ZW58MHx8fHwxNzY2ODI5MzYxfDA&ixlib-rb-4.1.0&q=80&w=1080",
-      "imageHint": "cute squirrel"
     },
     {
       "id": "lost-star-cover",
@@ -147,7 +141,7 @@
     {
       "id": "fishing-friends-cover",
       "description": "A cartoon cat and bear fishing together by a lake.",
-      "imageUrl": "https://images.unsplash.com/photo-1746188319241-089e43b565ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjYXJ0b29uJTIwZmlzaGluZ3xlbnwwfHx8fDE3NjcwODA5OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1746188319241-089e43b565ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjYXJ0b29uJTIwZmlzaGluZ3xlbnwwfHx8fDE3NjcwODA5OTJ8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "cartoon fishing"
     }
   ]

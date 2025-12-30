@@ -155,15 +155,6 @@ export const stories: Story[] = [
     }
   },
   {
-    id: 'talking-squirrel',
-    title: 'The Talking Squirrel',
-    description: 'A grumpy squirrel needs your help to find his lost acorns.',
-    ageRange: '4-6',
-    coverImageId: 'squirrel-cover',
-    startNodeId: 1,
-    nodes: {},
-  },
-  {
     id: 'lost-star',
     title: 'The Lost Star',
     description: 'Help a little star find its way back to its constellation.',
