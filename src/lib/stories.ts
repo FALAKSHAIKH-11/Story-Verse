@@ -225,7 +225,7 @@ export const stories: Story[] = [
   },
   {
     id: 'unicorn-quest',
-    title: "The Unicorn's Quest",
+    title: "The Island of Lost Light",
     description: "A new and exciting story will be available here soon. Check back later!",
     ageRange: 'all',
     coverImageId: 'unicorn-cover',
@@ -788,5 +788,3 @@ export const stories: Story[] = [
 export const getStoryById = (id: string): Story | undefined => {
   return stories.find((story) => story.id === id);
 };
-
-    
