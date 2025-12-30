@@ -19,8 +19,8 @@ import { Button } from '@/components/ui/button';
 
 export default function HomePage() {
   const featuredStories = stories.slice(0, 4);
-  const growingAndChanging = stories.filter(s => ['the-kind-bus-riders', 'the-little-fox-and-the-star', 'tommys-rainbow-journey', 'the-whispering-woods'].includes(s.id));
-  const makingFriends = stories.filter(s => ['the-fishing-friends', 'bonis-big-apple', 'daisy-and-the-giant', 'a-brave-stand'].includes(s.id));
+  const growingAndChanging = stories.filter(s => ['the-kind-bus-riders', 'the-little-fox-and-the-star', 'tommys-rainbow-journey', 'the-whispering-woods', 'tiny-steps-big-fun'].includes(s.id));
+  const makingFriends = stories.filter(s => ['the-fishing-friends', 'bonis-big-apple', 'daisy-and-the-giant', 'a-brave-stand', 'bunnys-forest-friends'].includes(s.id));
   const newChallenges = stories.filter(s => ['the-little-red-detective', 'leo-and-bolt', 'peter-pan-sunken-city', 'rios-mountain-journey'].includes(s.id));
   const rightAndWrong = stories.filter(s => ['greece-and-eges-park-adventure', 'pistachio-and-sugars-adventure', 'sparkle-and-the-midnight-mango', 'boos-big-discovery'].includes(s.id));
   const friendlyCompetition = stories.filter(s => ['the-magic-new-year-clock', 'leos-lost-ball', 'the-dance-dreamers', 'leos-kind-race'].includes(s.id));

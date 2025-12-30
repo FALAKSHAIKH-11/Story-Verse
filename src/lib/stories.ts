@@ -799,6 +799,38 @@ export const stories: Story[] = [
       },
     },
   },
+  {
+    id: 'bunnys-forest-friends',
+    title: "Bunny's Forest Friends",
+    description: "A new adventure is on its way.",
+    ageRange: 'all',
+    coverImageId: 'bunnys-forest-friends-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'bunnys-forest-friends-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'tiny-steps-big-fun',
+    title: "Tiny Steps, Big Fun",
+    description: "A new adventure is on its way.",
+    ageRange: 'all',
+    coverImageId: 'tiny-steps-big-fun-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'tiny-steps-big-fun-cover',
+        isEnd: true,
+      },
+    },
+  },
 ];
 
 export const getStoryById = (id: string): Story | undefined => {
