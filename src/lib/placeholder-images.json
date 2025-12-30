@@ -27,7 +27,7 @@
     {
       "id": "underwater-cover",
       "description": "A vibrant coral reef with fish.",
-      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "coral reef"
     },
     {
@@ -39,7 +39,7 @@
     {
       "id": "castle-throne-room",
       "description": "An empty, grand throne room with a large throne.",
-      "imageUrl": "https://images.unsplash.com/photo-1531777319985-9dca28eeae64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0aHJvbmUlMjByb29tfGVufDB8fHx8MTc2NjgyODY0Mnww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1531777319985-9dca28eeae64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0aHJvbmUlMjByb29tfGVufDB8fHx8MTc2NjgyODY0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "throne room"
     },
     {
@@ -121,10 +121,10 @@
       "imageHint": "bear bee"
     },
     {
-      "id": "new-story-cover",
-      "description": "A placeholder image for a new story, showing an open book with glowing pages.",
-      "imageUrl": "https://images.unsplash.com/photo-1623697899806-4ec29b41be36?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwbGFjZWhvbGRlciUyMGJvb2t8ZW58MHx8fHwxNzY3MDgwODMzfDA&ixlib-rb-4.1.0&q=80&w=1080",
-      "imageHint": "placeholder book"
+      "id": "bonis-big-apple-cover",
+      "description": "A cute cartoon bear happily holding a giant red apple in a forest.",
+      "imageUrl": "https://i.ibb.co/c85wQkC/image.png",
+      "imageHint": "bear apple"
     },
     {
       "id": "daisy-and-the-giant-cover",

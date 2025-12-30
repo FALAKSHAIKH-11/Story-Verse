@@ -272,17 +272,34 @@ export const stories: Story[] = [
     },
   },
   {
-    id: 'new-story-placeholder',
-    title: 'Coming Soon!',
-    description: 'A new adventure is on its way.',
-    ageRange: 'all',
-    coverImageId: 'new-story-cover',
+    id: 'bonis-big-apple',
+    title: 'Boni\'s Big Apple',
+    description: 'Boni the bear finds a giant apple and learns to share with his friends.',
+    ageRange: '3-5',
+    coverImageId: 'bonis-big-apple-cover',
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
-        imageId: 'new-story-cover',
+        text: 'One sunny morning, Boni the bear found a huge, red apple. It was the biggest apple he had ever seen! "All for me!" he thought happily. But the apple was too big to carry.',
+        imageId: 'bonis-big-apple-cover',
+        choices: [
+          { text: 'Try to roll the apple home', nextNodeId: 2 },
+          { text: 'Ask his friends for help', nextNodeId: 3 },
+        ]
+      },
+      2: {
+        id: 2,
+        text: 'Boni pushed and pushed, but the apple only wiggled. It was too heavy! He was getting very tired.',
+        imageId: 'bonis-big-apple-cover',
+         choices: [
+          { text: 'Ask his friends for help', nextNodeId: 3 },
+        ]
+      },
+      3: {
+        id: 3,
+        text: 'Boni found his friends, a clever fox and a strong squirrel. "Can you help me?" he asked. Together, they rolled the giant apple to Boni\'s house. Boni sliced the apple and shared it with everyone. It was the crunchiest, sweetest apple ever, especially because he shared it with his friends.',
+        imageId: 'bonis-big-apple-cover',
         isEnd: true,
       },
     },
