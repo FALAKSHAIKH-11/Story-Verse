@@ -397,6 +397,38 @@ export const stories: Story[] = [
       },
     },
   },
+  {
+    id: 'tommys-rainbow-journey',
+    title: 'Tommy\'s Rainbow Journey',
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'tommys-rainbow-journey-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'tommys-rainbow-journey-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'the-whispering-woods',
+    title: 'The Whispering Woods',
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'the-whispering-woods-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'the-whispering-woods-cover',
+        isEnd: true,
+      },
+    },
+  },
 ];
 
 export const getStoryById = (id: string): Story | undefined => {

@@ -149,6 +149,18 @@
       "description": "A small fox looking up at a bright star in the night sky.",
       "imageUrl": "https://i.ibb.co/2S2VdYj/image.png",
       "imageHint": "fox star"
+    },
+    {
+      "id": "tommys-rainbow-journey-cover",
+      "description": "A young boy looking at a vibrant rainbow in a green field.",
+      "imageUrl": "https://i.ibb.co/hRjH6Jc/image.png",
+      "imageHint": "boy rainbow"
+    },
+    {
+      "id": "the-whispering-woods-cover",
+      "description": "A mysterious, misty forest with tall trees.",
+      "imageUrl": "https://i.ibb.co/P9tLd5v/image.png",
+      "imageHint": "whispering woods"
     }
   ]
 }
