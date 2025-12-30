@@ -264,17 +264,17 @@ export const stories: Story[] = [
     },
   },
     {
-    id: 'ruby-red-adventure',
+    id: 'little-red-riding-hood',
     title: 'Little Red Riding Hood',
     description: 'A pair of magical shoes leads to an unexpected journey.',
     ageRange: '5-8',
-    coverImageId: 'ruby-red-adventure-cover',
+    coverImageId: 'little-red-riding-hood-cover',
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
         text: 'In a dusty attic, you discover a pair of sparkling ruby red shoes. You try them on, and suddenly, you are whisked away to a magical forest!',
-        imageId: 'ruby-red-adventure-cover',
+        imageId: 'little-red-riding-hood-cover',
         choices: [
           { text: 'Explore the forest', nextNodeId: 2 },
         ],
@@ -715,6 +715,70 @@ export const stories: Story[] = [
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
         imageId: 'yanas-sweet-sleep-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'a-new-years-wish',
+    title: "A New Year's Wish",
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'new-year-wish-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'new-year-wish-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'jahandars-flying-dreams',
+    title: "Jahandar's Flying Dreams",
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'jahandars-flying-dreams-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'jahandars-flying-dreams-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'rapunzels-magical-escape',
+    title: "Rapunzel's Magical Escape",
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'rapunzels-magical-escape-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'rapunzels-magical-escape-cover',
+        isEnd: true,
+      },
+    },
+  },
+  {
+    id: 'the-crystal-bond',
+    title: 'The Crystal Bond',
+    description: 'A new adventure is on its way.',
+    ageRange: 'all',
+    coverImageId: 'the-crystal-bond-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'A new and exciting story will be available here soon. Check back later!',
+        imageId: 'the-crystal-bond-cover',
         isEnd: true,
       },
     },

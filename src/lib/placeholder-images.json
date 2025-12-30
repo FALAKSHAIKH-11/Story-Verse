@@ -109,7 +109,7 @@
       "imageHint": "alphabet wooden"
     },
     {
-      "id": "ruby-red-adventure-cover",
+      "id": "little-red-riding-hood-cover",
       "description": "A pair of sparkling ruby red shoes in a magical forest.",
       "imageUrl": "https://i.ibb.co/jkw14j9C/Little-Red-Riding-Hood-Little-Board-Book-by-lesley-sims-Usborne-Books.jpg",
       "imageHint": "ruby shoes"
@@ -263,6 +263,30 @@
       "description": "A child sleeping peacefully in bed with sweet dreams floating above.",
       "imageUrl": "https://i.ibb.co/4Z5n2L7/image.png",
       "imageHint": "child sleeping"
+    },
+    {
+      "id": "new-year-wish-cover",
+      "description": "A magical clock counting down to midnight.",
+      "imageUrl": "https://i.ibb.co/YQpPMp7/image.png",
+      "imageHint": "magical clock"
+    },
+    {
+      "id": "jahandars-flying-dreams-cover",
+      "description": "A boy flying on a magic carpet over a city.",
+      "imageUrl": "https://i.ibb.co/PggQc8z/image.png",
+      "imageHint": "flying carpet"
+    },
+    {
+      "id": "rapunzels-magical-escape-cover",
+      "description": "A princess with long hair in a tall tower.",
+      "imageUrl": "https://i.ibb.co/yQxGjX4/image.png",
+      "imageHint": "rapunzel tower"
+    },
+    {
+      "id": "the-crystal-bond-cover",
+      "description": "Two friends holding a glowing crystal.",
+      "imageUrl": "https://i.ibb.co/51b9WdM/image.png",
+      "imageHint": "glowing crystal"
     }
   ]
 }
