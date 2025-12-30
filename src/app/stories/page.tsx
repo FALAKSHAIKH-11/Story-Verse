@@ -29,7 +29,7 @@ export default function HomePage() {
   const wonderAndWhimsy = stories.filter(s => ['unicorn-quest', 'a-new-years-wish', 'jahandars-flying-dreams', 'rapunzels-magical-escape', 'the-crystal-bond'].includes(s.id));
 
 
-  const plugin = React.useRef(
+  const mainCarouselPlugin = React.useRef(
     Autoplay({ delay: 3000, stopOnInteraction: true })
   )
 
@@ -41,13 +41,23 @@ export default function HomePage() {
                 <Link href={`/stories/${categoryId}`}>See more</Link>
             </Button>
         </div>
-        <div className="flex overflow-x-auto gap-4 -mx-4 px-4 pb-4">
-            {stories.map((story, index) => (
-                <div key={index} className="min-w-[150px] sm:min-w-[200px]">
-                    <StoryCard story={story} />
-                </div>
-            ))}
-        </div>
+        <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full"
+        >
+            <CarouselContent className="-ml-2 md:-ml-4">
+                {stories.map((story, index) => (
+                    <CarouselItem key={index} className="pl-2 md:pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5">
+                        <StoryCard story={story} />
+                    </CarouselItem>
+                ))}
+            </CarouselContent>
+            <CarouselPrevious className="hidden sm:flex" />
+            <CarouselNext className="hidden sm:flex" />
+        </Carousel>
     </section>
   );
 
@@ -55,14 +65,14 @@ export default function HomePage() {
     <div className="flex flex-col gap-8 md:gap-12 py-8">
       <div className="-mx-4">
         <Carousel
-          plugins={[plugin.current]}
+          plugins={[mainCarouselPlugin.current]}
           opts={{
             loop: true,
             align: "start",
           }}
           className="w-full embla-fade"
-          onMouseEnter={plugin.current.stop}
-          onMouseLeave={plugin.current.reset}
+          onMouseEnter={mainCarouselPlugin.current.stop}
+          onMouseLeave={mainCarouselPlugin.current.reset}
         >
           <CarouselContent className="-ml-4">
             {featuredStories.map((story, index) => {
