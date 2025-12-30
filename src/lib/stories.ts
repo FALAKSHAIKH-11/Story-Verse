@@ -306,22 +306,6 @@ export const stories: Story[] = [
     }
   },
   {
-    id: 'ebrars-tea-garden',
-    title: 'Ebrar\'s Tea Garden Adventure',
-    description: 'An adventure in a magical tea garden.',
-    ageRange: '4-6',
-    coverImageId: 'tea-garden-cover',
-    startNodeId: 1,
-    nodes: {
-      1: {
-        id: 1,
-        text: 'Welcome to Ebrar\'s Tea Garden, where the tea leaves whisper secrets.',
-        imageId: 'tea-garden-cover',
-        isEnd: true
-      }
-    }
-  },
-  {
     id: 'babys-fruit-adventure',
     title: 'Baby\'s Fruit Adventure',
     description: 'A fun story about a baby exploring different fruits.',
@@ -417,6 +401,37 @@ export const stories: Story[] = [
       },
     },
   },
+  {
+    id: 'the-fishing-friends',
+    title: 'The Fishing Friends',
+    description: 'A bear and a bird learn to fish together.',
+    ageRange: '4-6',
+    coverImageId: 'fishing-friends-cover',
+    startNodeId: 1,
+    nodes: {
+      1: {
+        id: 1,
+        text: 'Barnaby the bear was trying to catch fish in the river, but they were too fast! From a tree, a little bluebird named Pip watched him. "Having trouble?" chirped Pip.',
+        imageId: 'fishing-friends-cover',
+        choices: [
+          { text: 'Ask the bird for help', nextNodeId: 2 },
+          { text: 'Keep trying on his own', nextNodeId: 3 }
+        ],
+      },
+      2: {
+        id: 2,
+        text: '"I can see the fish from up here!" said Pip. "I\'ll tell you where to splash!" Working together, Barnaby and Pip caught lots of fish. They shared their meal and became the best of friends.',
+        imageId: 'fishing-friends-cover',
+        isEnd: true
+      },
+      3: {
+        id: 3,
+        text: 'Barnaby kept splashing and splashing, but he couldn\'t catch a single fish. Finally, tired and hungry, he sat down. Pip flew down and said, "Teamwork makes the dream work!" The next day, they tried together and had a great feast.',
+        imageId: 'fishing-friends-cover',
+        isEnd: true
+      }
+    }
+  }
 ];
 
 export const getStoryById = (id: string): Story | undefined => {

@@ -27,7 +27,7 @@
     {
       "id": "underwater-cover",
       "description": "A vibrant coral reef with fish.",
-      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "coral reef"
     },
     {
@@ -45,7 +45,7 @@
     {
       "id": "castle-crown",
       "description": "A shiny gold crown with jewels.",
-      "imageUrl": "https://images.unsplash.com/photo-1742189415527-9149c0c546c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnb2xkJTIwY3Jvd258ZW58MHx8fHwxNzY2ODE5MDA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1742189415527-9149c0c546c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnb2xkJTIwY3Jvd258ZW58MHx8fHwxNzY2ODE5MDA5fDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "gold crown"
     },
     {
@@ -169,12 +169,6 @@
       "imageHint": "glowing crystal"
     },
     {
-      "id": "tea-garden-cover",
-      "description": "A serene tea garden on a sunny day.",
-      "imageUrl": "https://i.ibb.co/JFF1JSY/The-Tenacious-Little-Sprout-story-kids.jpg",
-      "imageHint": "tea garden"
-    },
-    {
       "id": "fruit-adventure-cover",
       "description": "A colorful arrangement of different fruits.",
       "imageUrl": "https://i.ibb.co/7tgKdXJ/download-1.jpg",
@@ -185,6 +179,12 @@
       "description": "A pair of sparkling ruby red shoes in a magical forest.",
       "imageUrl": "https://images.unsplash.com/photo-1601924638867-3a6de6b7a500?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8cmVkJTIwc2hvZXN8ZW58MHx8MHx8fDA%3D",
       "imageHint": "ruby shoes"
+    },
+    {
+      "id": "fishing-friends-cover",
+      "description": "A cartoon bear and a small bird fishing together by a river.",
+      "imageUrl": "https://i.ibb.co/yQxVpS6/download-4.jpg",
+      "imageHint": "bear bird fishing"
     }
   ]
 }
