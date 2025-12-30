@@ -98,7 +98,7 @@ export const stories: Story[] = [
   },
   {
     id: 'space-quest',
-    title: 'Galaxy Quest',
+    title: "Ebrar's Tea Garden Adventure",
     description: 'Pilot a spaceship, explore alien planets, and make new friends.',
     ageRange: '6-8',
     coverImageId: 'space-cover',
