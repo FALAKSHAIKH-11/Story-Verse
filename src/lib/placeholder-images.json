@@ -205,12 +205,6 @@
       "imageHint": "cats adventure"
     },
     {
-      "id": "sparkle-midnight-mango-cover",
-      "description": "A cat looking at a mango at night.",
-      "imageUrl": "https://images.unsplash.com/photo-1673010960635-d0d1ad81b90a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYXQlMjBtYW5nb3xlbnwwfHx8fDE3NjcwODI5MDR8MA&ixlib-rb-4.1.0&q=80&w=1080",
-      "imageHint": "cat mango"
-    },
-    {
       "id": "boos-big-discovery-cover",
       "description": "A friendly ghost making a discovery.",
       "imageUrl": "https://images.unsplash.com/photo-1665994658284-6ac037988a1f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z2hvc3QlMjBkaXNjb3Zlcnl8ZW58MHx8fHwxNzY3MDgyOTA0fDA&ixlib-rb-4.1.0&q=80&w=1080",
@@ -329,6 +323,12 @@
       "description": "Four cartoon turtle ninjas standing together.",
       "imageUrl": "https://i.ibb.co/pvFSHMGY/Whats-App-Image-2025-12-31-at-1-34-21-PM.jpg",
       "imageHint": "turtle ninjas"
+    },
+    {
+      "id": "sparkle-and-the-midnight-mango-cover",
+      "description": "A cat looking at a mango at night.",
+      "imageUrl": "https://i.ibb.co/JwWpmJBd/Whats-App-Image-2025-12-31-at-2-05-09-PM.jpg",
+      "imageHint": "cat mango"
     },
     {
       "id": "island-lost-light-cover",

@@ -549,7 +549,7 @@ export const stories: Story[] = [
     title: 'Sparkle and the Midnight Mango',
     description: 'A new adventure is on its way.',
     ageRange: 'all',
-    coverImageId: 'sparkle-midnight-mango-cover',
+    coverImageId: 'sparkle-and-the-midnight-mango-cover',
     startNodeId: 1,
     nodes: {
       1: {
