@@ -93,13 +93,13 @@
     {
       "id": "robot-race-cover",
       "description": "Colorful robots on a race track.",
-      "imageUrl": "https://images.unsplash.com/photo-1555349152-8e8b4eadb217?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cm9ib3QlMjByYWNlfGVufDB8fHx8MTc2NjgyOTM2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://i.ibb.co/NdHDdNK1/Whats-App-Image-2025-12-31-at-9-54-43-PM.jpg",
       "imageHint": "robot race"
     },
     {
       "id": "pirate-cover",
       "description": "A pirate ship on the ocean.",
-      "imageUrl": "https://images.unsplash.com/photo-1614368454255-86a0ea4c3c05?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwaXJhdGUlMjBzaGlwfGVufDB8fHx8MTc2NjgyOTM2MXww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1614368454255-86a0ea4c3c05?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwaXJhdGUlMjBzaGlwfGVufDB8fHx8MTc2NjgyOTM2MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pirate ship"
     },
     {
@@ -193,6 +193,12 @@
       "imageHint": "little detective"
     },
     {
+      "id": "pistachio-and-sugars-adventure-cover",
+      "description": "Two cats on an adventure.",
+      "imageUrl": "https://i.ibb.co/4RTLLfps/Whats-App-Image-2025-12-31-at-9-55-22-PM.jpg",
+      "imageHint": "cats adventure"
+    },
+    {
       "id": "little-red-riding-hood-cover",
       "description": "A pair of sparkling ruby red shoes in a magical forest.",
       "imageUrl": "https://i.ibb.co/jkw14j9C/Little-Red-Riding-Hood-Little-Board-Book-by-lesley-sims-Usborne-Books.jpg",
@@ -251,12 +257,6 @@
       "description": "Two kids on an adventure in a park.",
       "imageUrl": "https://images.unsplash.com/photo-1749015314315-1c193d1f67e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxraWRzJTIwcGFya3xlbnwwfHx8fDE3NjcwODI5MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "kids park"
-    },
-    {
-      "id": "pistachio-sugar-adventure-cover",
-      "description": "Two cats on an adventure.",
-      "imageUrl": "https://i.ibb.co/4RTLLfps/Whats-App-Image-2025-12-31-at-9-55-22-PM.jpg",
-      "imageHint": "cats adventure"
     },
     {
       "id": "boos-big-discovery-cover",
