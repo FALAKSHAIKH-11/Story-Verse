@@ -33,7 +33,7 @@
     {
       "id": "underwater-cover",
       "description": "A vibrant coral reef with fish.",
-      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "coral reef"
     },
     {
@@ -279,7 +279,7 @@
     {
       "id": "rapunzels-magical-escape-cover",
       "description": "A princess with long hair in a tall tower.",
-      "imageUrl": "https://i.ibb.co/yQxGjX4/image.png",
+      "imageUrl": "https://i.ibb.co/0p09jmFV/Whats-App-Image-2025-12-31-at-10-00-25-PM.jpg",
       "imageHint": "rapunzel tower"
     },
     {
