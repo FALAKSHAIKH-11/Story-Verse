@@ -229,13 +229,13 @@ export const stories: Story[] = [
     title: "The Island of Lost Light",
     description: "A new and exciting story will be available here soon. Check back later!",
     ageRange: 'all',
-    coverImageId: 'unicorn-cover',
+    coverImageId: 'island-lost-light-cover',
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
-        imageId: 'unicorn-cover',
+        imageId: 'island-lost-light-cover',
         isEnd: true,
       },
     },

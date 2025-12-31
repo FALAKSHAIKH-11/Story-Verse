@@ -329,6 +329,12 @@
       "description": "Four cartoon turtle ninjas standing together.",
       "imageUrl": "https://i.ibb.co/pvFSHMGY/Whats-App-Image-2025-12-31-at-1-34-21-PM.jpg",
       "imageHint": "turtle ninjas"
+    },
+    {
+      "id": "island-lost-light-cover",
+      "description": "A mysterious island with a glowing lighthouse.",
+      "imageUrl": "https://i.ibb.co/rGN1Bsdt/Whats-App-Image-2025-12-31-at-1-35-27-PM.jpg",
+      "imageHint": "glowing lighthouse"
     }
   ]
 }
