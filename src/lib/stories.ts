@@ -193,8 +193,8 @@ export const stories: Story[] = [
     },
   },
   {
-    id: 'robot-race',
-    title: 'The Great Robot Race',
+    id: 'leo-and-bolts-big-idea',
+    title: "Leo and Bolt's Big Idea",
     description: 'A new and exciting story will be available here soon. Check back later!',
     ageRange: 'all',
     coverImageId: 'robot-race-cover',
@@ -533,13 +533,13 @@ export const stories: Story[] = [
     title: "Pistachio and Sugar's Adventure",
     description: 'A new adventure is on its way.',
     ageRange: 'all',
-    coverImageId: 'pistachio-sugar-adventure-cover',
+    coverImageId: 'pistachio-and-sugars-adventure-cover',
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
-        imageId: 'pistachio-sugar-adventure-cover',
+        imageId: 'pistachio-and-sugars-adventure-cover',
         isEnd: true,
       },
     },
@@ -890,5 +890,7 @@ export const getStoryById = (id: string): Story | undefined => {
     
     
 
+
+    
 
     
