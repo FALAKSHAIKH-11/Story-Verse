@@ -63,13 +63,13 @@
     {
       "id": "dragon-cave",
       "description": "The entrance to a dark cave.",
-      "imageUrl": "https://images.unsplash.com/photo-1613410881978-0ddd6ecbd6f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkYXJrJTIwY2F2ZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1613410881978-0ddd6ecbd6f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkYXJrJTIwY2F2ZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "dark cave"
     },
     {
       "id": "dragon-treasure",
       "description": "A pile of gold and jewels.",
-      "imageUrl": "https://images.unsplash.com/photo-1632817451436-34858201ca88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxnb2xkJTIwdHJlYXN1cmV8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1632817451436-34858201ca88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxnb2xkJTIwdHJlYXN1cmV8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "gold treasure"
     },
     {
@@ -110,9 +110,9 @@
     },
     {
       "id": "alphabet-adventure-cover",
-      "description": "Colorful alphabet blocks spelling out 'ABC'.",
-      "imageUrl": "https://i.ibb.co/rB4N0qH/Alphabet-Adventures-Workbook-Fun-ABC-Tracing-Coloring-Learning-Activities-for-Kids.jpg",
-      "imageHint": "alphabet wooden"
+      "description": "A colorful illustration of the alphabet adventure.",
+      "imageUrl": "https://i.ibb.co/4wwDyWjq/Whats-App-Image-2025-12-31-at-9-58-45-PM.jpg",
+      "imageHint": "alphabet adventure"
     },
     {
       "id": "little-red-riding-hood-cover",
@@ -177,31 +177,31 @@
     {
       "id": "leo-and-bolt-cover",
       "description": "A boy and his robot friend working on a new invention.",
-      "imageUrl": "https://images.unsplash.com/photo-1638957319391-9b81b996afca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxib3klMjByb2JvdHxlbnwwfHx8fDE3NjcwODI2MTZ8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1638957319391-9b81b996afca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxib3klMjByb2JvdHxlbnwwfHx8fDE3NjcwODI2MTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "boy robot"
     },
     {
       "id": "peter-pan-sunken-city-cover",
       "description": "A mythical underwater city with glowing buildings.",
-      "imageUrl": "https://images.unsplash.com/photo-1722992587048-86b2bcd84a6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdW5rZW4lMjBjaXR5fGVufDB8fHx8MTc2NzA4MjYxNnww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1722992587048-86b2bcd84a6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdW5rZW4lMjBjaXR5fGVufDB8fHx8MTc2NzA4MjYxNnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "sunken city"
     },
     {
       "id": "rios-mountain-journey-cover",
       "description": "A child looking up at a giant, mystical mountain.",
-      "imageUrl": "https://images.unsplash.com/photo-1685560366138-4c9abe044bf1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtb3VudGFpbiUyMGpvdXJuZXl8ZW58MHx8fHwxNzY3MDgyNjE2fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1685560366138-4c9abe044bf1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtb3VudGFpbiUyMGpvdXJuZXl8ZW58MHx8fHwxNzY3MDgyNjE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "mountain journey"
     },
     {
       "id": "greece-ege-park-adventure-cover",
       "description": "Two kids on an adventure in a park.",
-      "imageUrl": "https://images.unsplash.com/photo-1749015314315-1c193d1f67e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxraWRzJTIwcGFya3xlbnwwfHx8fDE3NjcwODI5MDR8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1749015314315-1c193d1f67e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxraWRzJTIwcGFya3xlbnwwfHx8fDE3NjcwODI5MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "kids park"
     },
     {
       "id": "pistachio-sugar-adventure-cover",
       "description": "Two cats on an adventure.",
-      "imageUrl": "https://images.unsplash.com/photo-1522426190118-a7fdff7b341c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYXRzJTIwYWR2ZW50dXJlfGVufDB8fHx8MTc2NzA4MjkwNHww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1522426190118-a7fdff7b341c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYXRzJTIwYWR2ZW50dXJlfGVufDB8fHx8MTc2NzA4MjkwNHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "cats adventure"
     },
     {
