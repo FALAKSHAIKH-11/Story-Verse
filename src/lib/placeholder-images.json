@@ -20,9 +20,9 @@
     },
     {
       "id": "ebrars-tea-garden-adventure-cover",
-      "description": "A playful and cute story book cover with pink and blue colors.",
-      "imageUrl": "https://i.ibb.co/PG0G09Wx/Pink-and-Blue-Playful-Cute-Story-Book-Cover.jpg",
-      "imageHint": "playful cute"
+      "description": "A whimsical tea party in a garden.",
+      "imageUrl": "https://i.ibb.co/RkLxhx3C/Whats-App-Image-2025-12-31-at-1-34-57-PM.jpg",
+      "imageHint": "tea party"
     },
     {
       "id": "forest-cover",
@@ -103,7 +103,7 @@
       "imageHint": "pirate ship"
     },
     {
-      "id": "unicorn-cover",
+      "id": "unicorn-quest",
       "description": "A magical unicorn in a forest.",
       "imageUrl": "https://images.unsplash.com/photo-1672855578640-f146da047985?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWdpY2FsJTIwdW5pY29ybnxlbnwwfHx8fDE3NjY4MjkzNjF8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "magical unicorn"
@@ -171,7 +171,7 @@
     {
       "id": "little-red-detective-cover",
       "description": "A silhouette of a small detective looking through a magnifying glass.",
-      "imageUrl": "https://images.unsplash.com/photo-1658149771802-524836bf3f47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsaXR0bGUlMjBkZXRlY3RpdmV8ZW58MHx8fHwxNzY3MDgyNjE2fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1658149771802-524836bf3f47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsaXR0bGUlMjBkZXRlY3RpdmV8ZW58MHx8fHwxNzY3MDgyNjE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "little detective"
     },
     {
