@@ -19,7 +19,7 @@ export function StoryCard({ story }: StoryCardProps) {
   return (
     <Link href={`/story/${story.id}`} className="group block h-full">
         <Card className="overflow-hidden transition-all duration-300 ease-in-out group-hover:shadow-lg group-hover:-translate-y-1 bg-transparent border-none shadow-none rounded-2xl">
-          <div className="relative aspect-[3/4] w-full">
+          <div className="relative aspect-video w-full">
             {coverImage && (
               <Image
                 src={coverImage.imageUrl}
