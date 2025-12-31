@@ -555,7 +555,7 @@ export const stories: Story[] = [
       1: {
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
-        imageId: 'sparkle-midnight-mango-cover',
+        imageId: 'sparkle-and-the-midnight-mango-cover',
         isEnd: true,
       },
     },
