@@ -453,13 +453,13 @@ export const stories: Story[] = [
     title: 'The Little Red Detective',
     description: 'A new adventure is on its way.',
     ageRange: 'all',
-    coverImageId: 'little-red-detective-cover',
+    coverImageId: 'the-little-red-detective-cover',
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
-        imageId: 'little-red-detective-cover',
+        imageId: 'the-little-red-detective-cover',
         isEnd: true,
       },
     },
@@ -693,13 +693,13 @@ export const stories: Story[] = [
     title: 'The Cloud Catcher',
     description: 'A new adventure is on its way.',
     ageRange: 'all',
-    coverImageId: 'cloud-catcher-cover',
+    coverImageId: 'the-cloud-catcher-cover',
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
-        imageId: 'cloud-catcher-cover',
+        imageId: 'the-cloud-catcher-cover',
         isEnd: true,
       },
     },
@@ -888,4 +888,7 @@ export const getStoryById = (id: string): Story | undefined => {
 
     
     
+    
+
+
     

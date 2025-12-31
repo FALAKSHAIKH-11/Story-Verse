@@ -69,7 +69,7 @@
     {
       "id": "dragon-treasure",
       "description": "A pile of gold and jewels.",
-      "imageUrl": "https://images.unsplash.com/photo-1632817451436-34858201ca88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxnb2xkJTIwdHJlYXN1cmV8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1632817451436-34858201ca88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxnb2xkJTIwdHJlYXN1cmV8ZW58MHx8fHwxNzY2NzMyMTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "gold treasure"
     },
     {
@@ -81,7 +81,7 @@
     {
       "id": "dragon-puzzle-piece",
       "description": "An ancient map piece.",
-      "imageUrl": "https://images.unsplash.com/photo-1536430291604-5e07b05f0592?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYXAlMjBwaWVjZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1536430291604-5e07b05f0592?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYXAlMjBwaWVjZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "map piece"
     },
     {
@@ -93,7 +93,7 @@
     {
       "id": "robot-race-cover",
       "description": "Colorful robots on a race track.",
-      "imageUrl": "https://images.unsplash.com/photo-1555349152-8e8b4eadb217?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cm9ib3QlMjByYWNlfGVufDB8fHx8MTc2NjgyOTM2MXww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1555349152-8e8b4eadb217?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cm9ib3QlMjByYWNlfGVufDB8fHx8MTc2NjgyOTM2MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "robot race"
     },
     {
@@ -109,22 +109,70 @@
       "imageHint": "magical unicorn"
     },
     {
+      "id": "the-dance-dreamers-cover",
+      "description": "Two friends practicing their dance moves under a spotlight.",
+      "imageUrl": "https://i.ibb.co/svjW5GzW/Whats-App-Image-2025-12-31-at-2-00-42-PM.jpg",
+      "imageHint": "friends dancing"
+    },
+    {
+      "id": "the-cloud-catcher-cover",
+      "description": "A child with a large net trying to catch clouds in the sky.",
+      "imageUrl": "https://i.ibb.co/6cMpRzL8/Whats-App-Image-2025-12-31-at-2-01-49-PM.jpg",
+      "imageHint": "child catching-clouds"
+    },
+    {
+      "id": "clouds-colourful-feelings-cover",
+      "description": "A fluffy cloud showing different colors to represent emotions.",
+      "imageUrl": "https://i.ibb.co/DDCfWx2W/Whats-App-Image-2025-12-31-at-2-04-30-PM.jpg",
+      "imageHint": "colorful cloud"
+    },
+    {
+      "id": "sparkle-and-the-midnight-mango-cover",
+      "description": "A cat looking at a mango at night.",
+      "imageUrl": "https://i.ibb.co/JwWpmJBd/Whats-App-Image-2025-12-31-at-2-05-09-PM.jpg",
+      "imageHint": "cat mango"
+    },
+    {
+      "id": "bonis-big-apple-cover",
+      "description": "A cute cartoon bear happily holding a giant red apple in a forest.",
+      "imageUrl": "https://i.ibb.co/HfKHfqfh/Whats-App-Image-2025-12-31-at-2-07-24-PM.jpg",
+      "imageHint": "bear apple"
+    },
+    {
+      "id": "bunnys-forest-friends-cover",
+      "description": "A cute bunny with its forest animal friends.",
+      "imageUrl": "https://i.ibb.co/S7wYqK3Y/Whats-App-Image-2025-12-31-at-2-07-46-PM.jpg",
+      "imageHint": "bunny friends"
+    },
+    {
+      "id": "rapunzels-magical-escape-cover",
+      "description": "A princess with long hair in a tall tower.",
+      "imageUrl": "https://i.ibb.co/0p09jmFV/Whats-App-Image-2025-12-31-at-10-00-25-PM.jpg",
+      "imageHint": "rapunzel tower"
+    },
+    {
+      "id": "jahandars-flying-dreams-cover",
+      "description": "A boy flying on a magic carpet over a city.",
+      "imageUrl": "https://i.ibb.co/rRCbYndm/Whats-App-Image-2025-12-31-at-9-59-46-PM.jpg",
+      "imageHint": "flying carpet"
+    },
+    {
+      "id": "the-crystal-bond-cover",
+      "description": "Two friends holding a glowing crystal.",
+      "imageUrl": "https://i.ibb.co/RGSFyybC/Whats-App-Image-2025-12-31-at-9-59-22-PM.jpg",
+      "imageHint": "glowing crystal"
+    },
+    {
       "id": "alphabet-adventure-cover",
       "description": "A colorful illustration of the alphabet adventure.",
       "imageUrl": "https://i.ibb.co/4wwDyWjq/Whats-App-Image-2025-12-31-at-9-58-45-PM.jpg",
       "imageHint": "alphabet adventure"
     },
     {
-      "id": "little-red-riding-hood-cover",
-      "description": "A pair of sparkling ruby red shoes in a magical forest.",
-      "imageUrl": "https://i.ibb.co/jkw14j9C/Little-Red-Riding-Hood-Little-Board-Book-by-lesley-sims-Usborne-Books.jpg",
-      "imageHint": "ruby shoes"
-    },
-    {
-      "id": "fishing-friends-cover",
-      "description": "Two friends fishing by a calm lake at sunset.",
-      "imageUrl": "https://i.ibb.co/Zc8J9wY/image.png",
-      "imageHint": "friends fishing"
+      "id": "the-whispering-woods-cover",
+      "description": "A mysterious, misty forest with tall trees.",
+      "imageUrl": "https://i.ibb.co/bMbvWYtS/Whats-App-Image-2025-12-31-at-9-58-11-PM.jpg",
+      "imageHint": "whispering woods"
     },
     {
       "id": "daisy-and-the-giant-cover",
@@ -139,10 +187,22 @@
       "imageHint": "brave friends"
     },
     {
-      "id": "bonis-big-apple-cover",
-      "description": "A cute cartoon bear happily holding a giant red apple in a forest.",
-      "imageUrl": "https://i.ibb.co/HfKHfqfh/Whats-App-Image-2025-12-31-at-2-07-24-PM.jpg",
-      "imageHint": "bear apple"
+      "id": "the-little-red-detective-cover",
+      "description": "A silhouette of a small detective looking through a magnifying glass.",
+      "imageUrl": "https://i.ibb.co/nNv2Ghy5/Whats-App-Image-2025-12-31-at-9-56-17-PM.jpg",
+      "imageHint": "little detective"
+    },
+    {
+      "id": "little-red-riding-hood-cover",
+      "description": "A pair of sparkling ruby red shoes in a magical forest.",
+      "imageUrl": "https://i.ibb.co/jkw14j9C/Little-Red-Riding-Hood-Little-Board-Book-by-lesley-sims-Usborne-Books.jpg",
+      "imageHint": "ruby shoes"
+    },
+    {
+      "id": "fishing-friends-cover",
+      "description": "Two friends fishing by a calm lake at sunset.",
+      "imageUrl": "https://i.ibb.co/Zc8J9wY/image.png",
+      "imageHint": "friends fishing"
     },
     {
       "id": "kind-bus-riders-cover",
@@ -169,21 +229,15 @@
       "imageHint": "whispering woods"
     },
     {
-      "id": "little-red-detective-cover",
-      "description": "A silhouette of a small detective looking through a magnifying glass.",
-      "imageUrl": "https://images.unsplash.com/photo-1658149771802-524836bf3f47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsaXR0bGUlMjBkZXRlY3RpdmV8ZW58MHx8fHwxNzY3MDgyNjE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "little detective"
-    },
-    {
       "id": "leo-and-bolt-cover",
       "description": "A boy and his robot friend working on a new invention.",
-      "imageUrl": "https://images.unsplash.com/photo-1638957319391-9b81b996afca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxib3klMjByb2JvdHxlbnwwfHx8fDE3NjcwODI2MTZ8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1638957319391-9b81b996afca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxib3klMjByb2JvdHxlbnwwfHx8fDE3NjcwODI2MTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "boy robot"
     },
     {
       "id": "peter-pan-sunken-city-cover",
       "description": "A mythical underwater city with glowing buildings.",
-      "imageUrl": "https://images.unsplash.com/photo-1722992587048-86b2bcd84a6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdW5rZW4lMjBjaXR5fGVufDB8fHx8MTc2NzA4MjYxNnww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1722992587048-86b2bcd84a6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdW5rZW4lMjBjaXR5fGVufDB8fHx8MTc2NzA4MjYxNnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "sunken city"
     },
     {
@@ -207,7 +261,7 @@
     {
       "id": "boos-big-discovery-cover",
       "description": "A friendly ghost making a discovery.",
-      "imageUrl": "https://images.unsplash.com/photo-1665994658284-6ac037988a1f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z2hvc3QlMjBkaXNjb3Zlcnl8ZW58MHx8fHwxNzY3MDgyOTA0fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1665994658284-6ac037988a1f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z2hvc3QlMjBkaXNjb3Zlcnl8ZW58MHx8fHwxNzY3MDgyOTA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "ghost discovery"
     },
     {
@@ -221,12 +275,6 @@
       "description": "A boy searching for his lost ball in a vibrant park.",
       "imageUrl": "https://i.ibb.co/3cHqLZb/image.png",
       "imageHint": "boy lost-ball"
-    },
-    {
-      "id": "the-dance-dreamers-cover",
-      "description": "Two friends practicing their dance moves under a spotlight.",
-      "imageUrl": "https://i.ibb.co/svjW5GzW/Whats-App-Image-2025-12-31-at-2-00-42-PM.jpg",
-      "imageHint": "friends dancing"
     },
     {
       "id": "leos-kind-race-cover",
@@ -247,18 +295,6 @@
       "imageHint": "girl fox"
     },
     {
-      "id": "clouds-colourful-feelings-cover",
-      "description": "A fluffy cloud showing different colors to represent emotions.",
-      "imageUrl": "https://i.ibb.co/DDCfWx2W/Whats-App-Image-2025-12-31-at-2-04-30-PM.jpg",
-      "imageHint": "colorful cloud"
-    },
-    {
-      "id": "the-cloud-catcher-cover",
-      "description": "A child with a large net trying to catch clouds in the sky.",
-      "imageUrl": "https://i.ibb.co/6cMpRzL8/Whats-App-Image-2025-12-31-at-2-01-49-PM.jpg",
-      "imageHint": "child catching-clouds"
-    },
-    {
       "id": "yanas-sweet-sleep-cover",
       "description": "A child sleeping peacefully in bed with sweet dreams floating above.",
       "imageUrl": "https://i.ibb.co/4Z5n2L7/image.png",
@@ -271,46 +307,16 @@
       "imageHint": "magical clock"
     },
     {
-      "id": "jahandars-flying-dreams-cover",
-      "description": "A boy flying on a magic carpet over a city.",
-      "imageUrl": "https://i.ibb.co/rRCbYndm/Whats-App-Image-2025-12-31-at-9-59-46-PM.jpg",
-      "imageHint": "flying carpet"
-    },
-    {
-      "id": "rapunzels-magical-escape-cover",
-      "description": "A princess with long hair in a tall tower.",
-      "imageUrl": "https://i.ibb.co/0p09jmFV/Whats-App-Image-2025-12-31-at-10-00-25-PM.jpg",
-      "imageHint": "rapunzel tower"
-    },
-    {
-      "id": "the-crystal-bond-cover",
-      "description": "Two friends holding a glowing crystal.",
-      "imageUrl": "https://i.ibb.co/RGSFyybC/Whats-App-Image-2025-12-31-at-9-59-22-PM.jpg",
-      "imageHint": "glowing crystal"
-    },
-    {
       "id": "lion-king-kindness-cover",
       "description": "A kind lion in a lush jungle.",
       "imageUrl": "https://i.ibb.co/ccnh0yR2/Whats-App-Image-2025-12-31-at-1-28-53-PM.jpg",
       "imageHint": "kind lion"
     },
     {
-      "id": "bunnys-forest-friends-cover",
-      "description": "A cute bunny with its forest animal friends.",
-      "imageUrl": "https://i.ibb.co/S7wYqK3Y/Whats-App-Image-2025-12-31-at-2-07-46-PM.jpg",
-      "imageHint": "bunny friends"
-    },
-    {
       "id": "tiny-steps-big-fun-cover",
       "description": "A small child taking its first steps.",
       "imageUrl": "https://images.unsplash.com/photo-1725108204944-4e4b0eba5d85?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjaGlsZCUyMHdhbGtpbmd8ZW58MHx8fHwxNzY3MTEyNDQxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "child walking"
-    },
-    {
-      "id": "the-whispering-woods-cover",
-      "description": "A mysterious, misty forest with tall trees.",
-      "imageUrl": "https://i.ibb.co/bMbvWYtS/Whats-App-Image-2025-12-31-at-9-58-11-PM.jpg",
-      "imageHint": "whispering woods"
     },
     {
       "id": "the-honest-woodcutter-cover",
@@ -323,12 +329,6 @@
       "description": "Four cartoon turtle ninjas standing together.",
       "imageUrl": "https://i.ibb.co/pvFSHMGY/Whats-App-Image-2025-12-31-at-1-34-21-PM.jpg",
       "imageHint": "turtle ninjas"
-    },
-    {
-      "id": "sparkle-and-the-midnight-mango-cover",
-      "description": "A cat looking at a mango at night.",
-      "imageUrl": "https://i.ibb.co/JwWpmJBd/Whats-App-Image-2025-12-31-at-2-05-09-PM.jpg",
-      "imageHint": "cat mango"
     },
     {
       "id": "island-lost-light-cover",
