@@ -15,13 +15,13 @@
     {
       "id": "space-cover",
       "description": "A colorful spaceship flying through a nebula.",
-      "imageUrl": "https://i.ibb.co/TDv7WrwY/David-Dean.jpg",
+      "imageUrl": "https://i.ibb.co/TDv7Wrw/David-Dean.jpg",
       "imageHint": "boy reading"
     },
     {
       "id": "ebrars-tea-garden-adventure-cover",
       "description": "A whimsical tea party in a garden.",
-      "imageUrl": "https://i.ibb.co/RkLxhx3C/Whats-App-Image-2025-12-31-at-1-34-57-PM.jpg",
+      "imageUrl": "https://i.ibb.co/RkLxhx3/Whats-App-Image-2025-12-31-at-1-34-57-PM.jpg",
       "imageHint": "tea party"
     },
     {
@@ -57,7 +57,7 @@
     {
       "id": "castle-kitchen",
       "description": "A bustling medieval kitchen with chefs.",
-      "imageUrl": "https://images.unsplash.com/photo-1642799006886-9844db36ca6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXN0bGUlMjBraXRjaGVufGVufDB8fHx8MTc2NjgyODY0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1642799006886-9844db36ca6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXN0bGUlMjBraXRjaGVufGVufDB8fHx8MTc2NjgyODY0Mnww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "castle kitchen"
     },
     {
@@ -81,13 +81,13 @@
     {
       "id": "dragon-puzzle-piece",
       "description": "An ancient map piece.",
-      "imageUrl": "https://images.unsplash.com/photo-1536430291604-5e07b05f0592?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYXAlMjBwaWVjZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1536430291604-5e07b05f0592?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYXAlMjBwaWVjZXxlbnwwfHx8fDE3NjY3MzIxMzd8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "map piece"
     },
     {
       "id": "lost-star-cover",
       "description": "A starry night sky.",
-      "imageUrl": "https://images.unsplash.com/photo-1507400492013-162706c8c05e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3RhcnJ5JTIwc2t5fGVufDB8fHx8MTc2Njc4MDY4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1507400492013-162706c8c05e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3RhcnJ5JTIwc2t5fGVufDB8fHx8MTc2Njc4MDY4MHww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "starry sky"
     },
     {
@@ -99,7 +99,7 @@
     {
       "id": "pirate-cover",
       "description": "A pirate ship on the ocean.",
-      "imageUrl": "https://images.unsplash.com/photo-1614368454255-86a0ea4c3c05?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwaXJhdGUlMjBzaGlwfGVufDB8fHx8MTc2NjgyOTM2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1614368454255-86a0ea4c3c05?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwaXJhdGUlMjBzaGlwfGVufDB8fHx8fDE3NjY4MjkzNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pirate ship"
     },
     {
