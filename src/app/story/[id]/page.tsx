@@ -4,15 +4,13 @@
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { getStoryById, type Story } from '@/lib/stories';
+import { getStoryById, type Story, type StoryNode } from '@/lib/stories';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import {
-  ArrowLeft,
-  ChevronLeft,
-  CirclePlay,
-  MoreHorizontal,
   ArrowRight,
+  ChevronLeft,
+  MoreHorizontal,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
@@ -21,17 +19,19 @@ export default function StoryPage() {
   const router = useRouter();
   const { id } = params;
   const [story, setStory] = useState<Story | null>(null);
+  const [currentNode, setCurrentNode] = useState<StoryNode | null>(null);
 
   useEffect(() => {
     if (typeof id === 'string') {
       const foundStory = getStoryById(id);
       if (foundStory) {
         setStory(foundStory);
+        setCurrentNode(foundStory.nodes[foundStory.startNodeId]);
       }
     }
   }, [id]);
 
-  if (!story) {
+  if (!story || !currentNode) {
     return (
       <div className="flex justify-center items-center h-screen">
         Loading story...
@@ -39,7 +39,7 @@ export default function StoryPage() {
     );
   }
 
-  const image = PlaceHolderImages.find((img) => img.id === story.coverImageId);
+  const image = PlaceHolderImages.find((img) => img.id === currentNode.imageId);
 
   return (
     <div className="bg-muted/30 min-h-screen">
@@ -61,7 +61,13 @@ export default function StoryPage() {
         </header>
 
         <div className="relative aspect-video w-full overflow-hidden rounded-2xl shadow-lg mb-4">
-          {image && (
+          {currentNode.videoUrl ? (
+            <video
+              src={currentNode.videoUrl}
+              controls
+              className="w-full h-full object-cover"
+            />
+          ) : image && (
             <Image
               src={image.imageUrl}
               alt={story.title}
@@ -112,6 +118,10 @@ export default function StoryPage() {
             </div>
           </div>
         </div>
+         <Button size="lg" className="w-full mt-6 h-14 text-lg">
+          Start Reading
+          <ArrowRight className="ml-2 h-5 w-5" />
+        </Button>
       </div>
     </div>
   );
