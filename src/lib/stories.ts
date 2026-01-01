@@ -197,13 +197,13 @@ export const stories: Story[] = [
     title: "Leo and Bolt's Big Idea",
     description: 'A new and exciting story will be available here soon. Check back later!',
     ageRange: 'all',
-    coverImageId: 'robot-race-cover',
+    coverImageId: 'leo-and-bolt-cover',
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
-        imageId: 'robot-race-cover',
+        imageId: 'leo-and-bolt-cover',
         isEnd: true,
       },
     },
@@ -895,6 +895,7 @@ export const getStoryById = (id: string): Story | undefined => {
 
     
     
+
 
 
 
