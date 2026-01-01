@@ -179,6 +179,12 @@
       "description": "Cover image for Peter Pan and the Sunken City",
       "imageUrl": "https://i.ibb.co/QFWp35F3/Whats-App-Image-2025-12-31-at-10-50-22-PM.jpg",
       "imageHint": "peter pan"
+    },
+    {
+      "id": "leos-lost-ball-cover",
+      "description": "Cover image for Leo's Lost Ball",
+      "imageUrl": "https://i.ibb.co/pjhHcFck/Whats-App-Image-2025-12-31-at-10-48-22-PM.jpg",
+      "imageHint": "lost ball"
     }
   ]
 }
