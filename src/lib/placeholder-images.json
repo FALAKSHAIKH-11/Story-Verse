@@ -113,6 +113,18 @@
       "description": "Cover image for The Crystal Bond",
       "imageUrl": "https://i.ibb.co/RGSFyybC/Whats-App-Image-2025-12-31-at-9-59-22-PM.jpg",
       "imageHint": "crystal bond"
+    },
+    {
+      "id": "the-whispering-woods-cover",
+      "description": "Cover image for The Whispering Woods",
+      "imageUrl": "https://i.ibb.co/bMbvWYtS/Whats-App-Image-2025-12-31-at-9-58-11-PM.jpg",
+      "imageHint": "whispering woods"
+    },
+    {
+      "id": "daisy-and-the-giant-cover",
+      "description": "Cover image for Daisy and the Giant",
+      "imageUrl": "https://i.ibb.co/9kRQz5tN/Whats-App-Image-2025-12-31-at-9-57-30-PM.jpg",
+      "imageHint": "daisy giant"
     }
   ]
 }
