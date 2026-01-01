@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
@@ -11,6 +12,7 @@ import {
   ChevronLeft,
   CirclePlay,
   MoreHorizontal,
+  ArrowRight,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
