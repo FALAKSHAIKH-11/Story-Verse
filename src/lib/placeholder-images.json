@@ -5,6 +5,18 @@
       "description": "Cover image for Ebrar's Tea Garden Adventure",
       "imageUrl": "https://i.ibb.co/RkLxhx3C/Whats-App-Image-2025-12-31-at-1-34-57-PM.jpg",
       "imageHint": "tea garden"
+    },
+    {
+      "id": "enchanted-forest-cover",
+      "description": "Cover image for The Enchanted Forest",
+      "imageUrl": "https://i.ibb.co/gMVy8FX0/Step-into-a-world-of-mystical-wonders-and.jpg",
+      "imageHint": "enchanted forest"
+    },
+    {
+      "id": "alphabet-adventure-cover",
+      "description": "Cover image for The Alphabet Adventure",
+      "imageUrl": "https://i.ibb.co/4wwDyWjq/Whats-App-Image-2025-12-31-at-9-58-45-PM.jpg",
+      "imageHint": "alphabet adventure"
     }
   ]
 }

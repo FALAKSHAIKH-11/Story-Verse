@@ -118,13 +118,13 @@ export const stories: Story[] = [
     title: 'The Enchanted Forest',
     description: 'Uncover the secrets of an enchanted forest and its quirky inhabitants.',
     ageRange: '4-6',
-    coverImageId: 'forest-cover',
+    coverImageId: 'enchanted-forest-cover',
     startNodeId: 1,
     nodes: {
        1: {
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
-        imageId: 'forest-cover',
+        imageId: 'enchanted-forest-cover',
         isEnd: true,
       },
     },
@@ -895,3 +895,4 @@ export const getStoryById = (id: string): Story | undefined => {
 
     
     
+
