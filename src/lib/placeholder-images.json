@@ -69,14 +69,26 @@
     {
       "id": "the-dance-dreamers-cover",
       "description": "Cover image for The Dance Dreamers",
-      "imageUrl": "https://i.ibb.co/svjW5Gz/Whats-App-Image-2025-12-31-at-2-00-42-PM.jpg",
+      "imageUrl": "https://i.ibb.co/svjW5GzW/Whats-App-Image-2025-12-31-at-2-00-42-PM.jpg",
       "imageHint": "dance dreamers"
     },
     {
       "id": "the-cloud-catcher-cover",
       "description": "Cover image for The Cloud Catcher",
-      "imageUrl": "https://i.ibb.co/6cMpRzL/Whats-App-Image-2025-12-31-at-2-01-49-PM.jpg",
+      "imageUrl": "https://i.ibb.co/6cMpRzL8/Whats-App-Image-2025-12-31-at-2-01-49-PM.jpg",
       "imageHint": "cloud catcher"
+    },
+    {
+      "id": "clouds-colourful-feelings-cover",
+      "description": "Cover image for Cloud's Colourful Feelings",
+      "imageUrl": "https://i.ibb.co/DDCfWx2W/Whats-App-Image-2025-12-31-at-2-04-30-PM.jpg",
+      "imageHint": "colourful clouds"
+    },
+    {
+      "id": "sparkle-and-the-midnight-mango-cover",
+      "description": "Cover image for Sparkle and the Midnight Mango",
+      "imageUrl": "https://i.ibb.co/JwWpmJBd/Whats-App-Image-2025-12-31-at-2-05-09-PM.jpg",
+      "imageHint": "midnight mango"
     }
   ]
 }
