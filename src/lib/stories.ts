@@ -36,68 +36,6 @@ export type Story = {
 
 export const stories: Story[] = [
   {
-    id: 'dragon-adventure',
-    title: 'The Friendly Dragon',
-    description: 'Befriend a dragon and help it protect its treasure!',
-    ageRange: '5-7',
-    coverImageId: 'dragon-cover',
-    startNodeId: 1,
-    nodes: {
-      1: {
-        id: 1,
-        text: "You are a brave adventurer exploring the Whispering Mountains. You stumble upon a large, shimmering cave. A soft, rumbling sound comes from within. It sounds like a giant purr.",
-        imageId: 'dragon-cave',
-        choices: [
-          { text: 'Enter the cave bravely', nextNodeId: 2 },
-          { text: 'Call out to see who is inside', nextNodeId: 3 },
-        ],
-      },
-      2: {
-        id: 2,
-        text: 'You step inside and find a huge, golden dragon sleeping on a pile of treasure! It slowly opens one eye. "Well, hello there, little one," it rumbles. "You are not scared?"',
-        imageId: 'dragon-treasure',
-        choices: [
-          { text: '"Not at all! You look very friendly."', nextNodeId: 4 },
-          { text: 'Stand silently, in awe', nextNodeId: 4 },
-        ],
-      },
-      3: {
-        id: 3,
-        text: 'You call out, "Hello? Is anyone in there?" The rumbling stops. A giant, golden head peeks out of the cave. "It has been a long time since I had a visitor," the dragon says with a smile.',
-        imageId: 'dragon-cave',
-        choices: [
-          { text: '"I am an adventurer! Can I come in?"', nextNodeId: 4 },
-        ],
-      },
-      4: {
-        id: 4,
-        text: 'The dragon, whose name is Ignis, is happy to have a friend. "A sneaky goblin has stolen a piece of my treasure map," he explains. "Without it, I cannot remember where I buried my favorite magical bouncy ball. Can you help me solve his puzzle to get it back?"',
-        imageId: 'dragon-treasure',
-        minigame: {
-          type: 'puzzle',
-          prompt: "The goblin left a riddle: I have cities, but no houses. I have mountains, but no trees. I have water, but no fish. What am I?",
-          onCompleteNextNodeId: 5,
-        }
-      },
-      5: {
-        id: 5,
-        text: 'You shout, "A map!" The goblin appears with a poof, hands over the map piece, and runs away. "Amazing!" roars Ignis. "Now we can find my bouncy ball! But the map is incomplete. Can you draw the path through the mountains to the big X?"',
-        imageId: 'dragon-puzzle-piece',
-        minigame: {
-          type: 'drawing',
-          prompt: "Draw a path from the cave to the big X!",
-          onCompleteNextNodeId: 6,
-        }
-      },
-      6: {
-        id: 6,
-        text: 'Following the path you drew, you and Ignis find the magical bouncy ball! You spend the rest of the day playing together in the mountains. You made a new, very large friend.',
-        imageId: 'dragon-village',
-        isEnd: true,
-      },
-    },
-  },
-  {
     id: 'space-quest',
     title: "Ebrar's Tea Garden Adventure",
     description: 'Pilot a spaceship, explore alien planets, and make new friends.',
@@ -130,69 +68,6 @@ export const stories: Story[] = [
     },
   },
   {
-    id: 'deep-sea-mystery',
-    title: 'Deep Sea Mystery',
-    description: 'A new and exciting story will be available here soon. Check back later!',
-    ageRange: 'all',
-    coverImageId: 'underwater-cover',
-    startNodeId: 1,
-    nodes: {
-      1: {
-        id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
-        imageId: 'underwater-cover',
-        isEnd: true,
-      },
-    },
-  },
-  {
-    id: 'castle-mystery',
-    title: 'The Royal Mishap',
-    description: "The king's crown is missing! Explore the castle and find it before the royal parade.",
-    ageRange: '5-8',
-    coverImageId: 'castle-cover',
-    startNodeId: 1,
-    nodes: {
-        1: {
-            id: 1,
-            text: "You are visiting a grand castle for the Royal Parade! But there's a problem—the king has lost his crown! The parade starts in one hour. The king thinks he might have left it in the Throne Room or the Royal Kitchen.",
-            imageId: 'castle-throne-room',
-            choices: [
-                { text: "Check the Throne Room", nextNodeId: 2 },
-                { text: "Check the Royal Kitchen", nextNodeId: 3 }
-            ]
-        },
-        2: {
-            id: 2,
-            text: "You search the magnificent Throne Room. Behind the grand throne, you find a golden, sparkly crown! You saved the parade! The king is so grateful, he makes you the Royal Crown Finder for life.",
-            imageId: 'castle-crown',
-            isEnd: true
-        },
-        3: {
-            id: 3,
-            text: "You dash to the Royal Kitchen. It smells of delicious cakes, but there's no crown. A chef tells you he saw the court jester running towards the Throne Room with something shiny. You run to the Throne Room and find the crown just in time!",
-            imageId: 'castle-kitchen',
-            isEnd: true
-        }
-    }
-  },
-  {
-    id: 'lost-star',
-    title: 'The Lost Star',
-    description: 'A new and exciting story will be available here soon. Check back later!',
-    ageRange: 'all',
-    coverImageId: 'lost-star-cover',
-    startNodeId: 1,
-    nodes: {
-      1: {
-        id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
-        imageId: 'lost-star-cover',
-        isEnd: true,
-      },
-    },
-  },
-  {
     id: 'lilys-big-surprise',
     title: "Lily's Big Surprise",
     description: 'Lily plans a surprise party for her friend.',
@@ -204,22 +79,6 @@ export const stories: Story[] = [
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
         imageId: 'lilys-big-surprise-cover',
-        isEnd: true,
-      },
-    },
-  },
-  {
-    id: 'pirate-treasure',
-    title: "The Pirate's Treasure",
-    description: "A new and exciting story will be available here soon. Check back later!",
-    ageRange: 'all',
-    coverImageId: 'pirate-cover',
-    startNodeId: 1,
-    nodes: {
-      1: {
-        id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
-        imageId: 'pirate-cover',
         isEnd: true,
       },
     },
@@ -572,8 +431,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
         imageId: 'boos-big-discovery-cover',
-        isEnd: true,
-      },
+        isEnd: true,      },
     },
   },
   {
