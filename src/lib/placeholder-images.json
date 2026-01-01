@@ -53,6 +53,18 @@
       "description": "Cover image for The Little Fox and the Star",
       "imageUrl": "https://i.ibb.co/27MvrFnq/Whats-App-Image-2025-12-31-at-1-28-12-PM.jpg",
       "imageHint": "fox star"
+    },
+    {
+      "id": "the-honest-woodcutter-cover",
+      "description": "Cover image for The Honest Woodcutter",
+      "imageUrl": "https://i.ibb.co/TxpgMnHB/Whats-App-Image-2025-12-31-at-1-33-53-PM.jpg",
+      "imageHint": "honest woodcutter"
+    },
+    {
+      "id": "turtle-ninjas-unite-cover",
+      "description": "Cover image for Turtle Ninjas Unite",
+      "imageUrl": "https://i.ibb.co/pvFSHMGY/Whats-App-Image-2025-12-31-at-1-34-21-PM.jpg",
+      "imageHint": "turtle ninjas"
     }
   ]
 }
