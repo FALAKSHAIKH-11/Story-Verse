@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "ebrars-tea-garden-adventure-cover",
+      "description": "Cover image for Ebrar's Tea Garden Adventure",
+      "imageUrl": "https://i.ibb.co/RkLxhx3C/Whats-App-Image-2025-12-31-at-1-34-57-PM.jpg",
+      "imageHint": "tea garden"
+    }
+  ]
 }
