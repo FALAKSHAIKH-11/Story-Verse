@@ -167,6 +167,18 @@
       "description": "Cover image for The Magic New Year Clock",
       "imageUrl": "https://i.ibb.co/XkMLjGC9/Whats-App-Image-2025-12-31-at-9-54-04-PM.jpg",
       "imageHint": "magic clock"
+    },
+    {
+      "id": "boos-big-discovery-cover",
+      "description": "Cover image for Boo's Big Discovery",
+      "imageUrl": "https://i.ibb.co/NnTsk5x0/Whats-App-Image-2025-12-31-at-10-48-00-PM.jpg",
+      "imageHint": "ghost discovery"
+    },
+    {
+      "id": "peter-pan-sunken-city-cover",
+      "description": "Cover image for Peter Pan and the Sunken City",
+      "imageUrl": "https://i.ibb.co/QFWp35F3/Whats-App-Image-2025-12-31-at-10-50-22-PM.jpg",
+      "imageHint": "peter pan"
     }
   ]
 }
