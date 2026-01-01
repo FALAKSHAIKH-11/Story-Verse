@@ -197,6 +197,18 @@
       "description": "Cover image for Tommy's Rainbow Journey",
       "imageUrl": "https://i.ibb.co/tPPXmzG8/Whats-App-Image-2026-01-01-at-1-09-53-PM.jpg",
       "imageHint": "rainbow journey"
+    },
+    {
+      "id": "tiny-steps-big-fun-cover",
+      "description": "Cover image for Tiny Steps, Big Fun",
+      "imageUrl": "https://i.ibb.co/spDYDfVh/Whats-App-Image-2026-01-01-at-1-10-17-PM.jpg",
+      "imageHint": "tiny steps"
+    },
+    {
+      "id": "yanas-sweet-sleep-cover",
+      "description": "Cover image for Yana's Sweet Sleep",
+      "imageUrl": "https://i.ibb.co/rGvZmHDn/Whats-App-Image-2026-01-01-at-1-10-37-PM.jpg",
+      "imageHint": "sweet sleep"
     }
   ]
 }
