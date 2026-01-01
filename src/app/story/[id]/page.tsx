@@ -60,7 +60,7 @@ export default function StoryPage() {
           <div className="w-10"></div>
         </header>
 
-        <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl shadow-lg mb-4">
+        <div className="relative aspect-video w-full overflow-hidden rounded-2xl shadow-lg mb-4">
           {image && (
             <Image
               src={image.imageUrl}
@@ -71,20 +71,12 @@ export default function StoryPage() {
               priority
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-20 w-20 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 hover:text-white"
-          >
-            <CirclePlay className="h-12 w-12" />
-          </Button>
         </div>
 
         <div className="bg-card p-6 rounded-2xl shadow-lg">
           <div className="flex justify-between items-start mb-4">
             <div>
-              <p className="text-sm text-muted-foreground">4 days ago</p>
+              <p className="text-sm text-muted-foreground">3 days ago</p>
             </div>
             <Button variant="ghost" size="icon" className="rounded-full -mr-2 -mt-2">
               <MoreHorizontal className="h-5 w-5" />
@@ -108,7 +100,6 @@ export default function StoryPage() {
           </div>
 
           <div>
-            <h3 className="text-md font-semibold mb-2">Tags</h3>
             <div className="flex flex-wrap gap-2">
               {story.tags?.map((tag) => (
                 <Badge key={tag} variant="outline" className="px-3 py-1">
@@ -121,11 +112,6 @@ export default function StoryPage() {
             </div>
           </div>
         </div>
-
-        <Button size="lg" className="w-full mt-6 h-14 text-lg">
-          Start Reading
-          <ArrowRight className="ml-2 h-5 w-5" />
-        </Button>
       </div>
     </div>
   );
