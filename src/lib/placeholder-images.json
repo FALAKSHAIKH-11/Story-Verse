@@ -137,6 +137,18 @@
       "description": "Cover image for The Little Red Detective",
       "imageUrl": "https://i.ibb.co/nNv2Ghy5/Whats-App-Image-2025-12-31-at-9-56-17-PM.jpg",
       "imageHint": "red detective"
+    },
+    {
+      "id": "pistachio-and-sugars-adventure-cover",
+      "description": "Cover image for Pistachio and Sugar's Adventure",
+      "imageUrl": "https://i.ibb.co/4RTLLfps/Whats-App-Image-2025-12-31-at-9-55-22-PM.jpg",
+      "imageHint": "pistachio sugar"
+    },
+    {
+      "id": "leo-and-bolt-cover",
+      "description": "Cover image for Leo and Bolt's Big Idea",
+      "imageUrl": "https://i.ibb.co/NdHDdNK1/Whats-App-Image-2025-12-31-at-9-54-43-PM.jpg",
+      "imageHint": "robot race"
     }
   ]
 }
