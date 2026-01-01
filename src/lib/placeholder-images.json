@@ -223,21 +223,21 @@
       "imageHint": "park adventure"
     },
     {
-      "id": "lilys-big-surprise-cover",
-      "description": "Cover image for Lily's Big Surprise",
-      "imageUrl": "https://i.ibb.co/twngbgkG/Whats-App-Image-2026-01-01-at-1-24-58-PM.jpg",
-      "imageHint": "surprise party"
-    },
-    {
       "id": "leos-kind-race-cover",
       "description": "Cover image for Leo's Kind Race",
       "imageUrl": "https://i.ibb.co/WWVw6V0n/Whats-App-Image-2026-01-01-at-1-22-10-PM.jpg",
       "imageHint": "kind race"
     },
     {
+      "id": "lilys-big-surprise-cover",
+      "description": "Cover image for Lily's Big Surprise",
+      "imageUrl": "https://i.ibb.co/twngbgkG/Whats-App-Image-2026-01-01-at-1-24-58-PM.jpg",
+      "imageHint": "surprise party"
+    },
+    {
       "id": "lunas-time-lantern-cover",
       "description": "Cover image for Luna's Time Lantern",
-      "imageUrl": "https://images.unsplash.com/photo-1714999496658-7accf1cd6be9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0aW1lJTIwbGFudGVybnxlbnwwfHx8fDE3NjcyNTQ0Nzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://i.ibb.co/hRMtbWWh/Whats-App-Image-2026-01-01-at-1-32-13-PM.jpg",
       "imageHint": "time lantern"
     }
   ]
