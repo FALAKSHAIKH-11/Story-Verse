@@ -30,6 +30,8 @@ export type Story = {
   description: string;
   ageRange: string;
   coverImageId: ImagePlaceholder['id'];
+  characters: string[];
+  tags: string[];
   nodes: Record<number, StoryNode>;
   startNodeId: number;
 };
@@ -41,6 +43,8 @@ export const stories: Story[] = [
     description: 'Pilot a spaceship, explore alien planets, and make new friends.',
     ageRange: '6-8',
     coverImageId: 'ebrars-tea-garden-adventure-cover',
+    characters: ['Ebrar', 'Zorp'],
+    tags: ['Sci-Fi', 'Adventure'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -57,6 +61,8 @@ export const stories: Story[] = [
     description: 'Uncover the secrets of an enchanted forest and its quirky inhabitants.',
     ageRange: '4-6',
     coverImageId: 'enchanted-forest-cover',
+    characters: ['Liam', 'Willow'],
+    tags: ['Fantasy', 'Magic'],
     startNodeId: 1,
     nodes: {
        1: {
@@ -67,12 +73,14 @@ export const stories: Story[] = [
       },
     },
   },
-  {
+    {
     id: 'lilys-big-surprise',
     title: "Lily's Big Surprise",
     description: 'Lily plans a surprise party for her friend.',
     ageRange: '4-6',
     coverImageId: 'lilys-big-surprise-cover',
+    characters: ['Lily', 'Leo'],
+    tags: ['Friendship', 'Party'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -89,6 +97,8 @@ export const stories: Story[] = [
     description: "A new and exciting story will be available here soon. Check back later!",
     ageRange: 'all',
     coverImageId: 'island-of-lost-light-cover',
+    characters: ['Aria', 'Sparkle'],
+    tags: ['Adventure', 'Mystery'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -105,6 +115,8 @@ export const stories: Story[] = [
     description: 'Journey through a land of letters to solve a word puzzle.',
     ageRange: '4-6',
     coverImageId: 'alphabet-adventure-cover',
+    characters: ['Alex', 'Owl'],
+    tags: ['Educational', 'Puzzle'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -126,9 +138,11 @@ export const stories: Story[] = [
     {
     id: 'ruby-red-adventure',
     title: 'Ruby Red Adventure',
-    description: 'A pair of magical shoes leads to an unexpected journey.',
-    ageRange: '5-8',
+    description: 'Elif discovers the vibrant color red on a magical adventure.',
+    ageRange: '4',
     coverImageId: 'ruby-red-adventure-cover',
+    characters: ['Elif', 'Pip'],
+    tags: ['3D Animated Movie', 'Magic'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -153,6 +167,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'fishing-friends-cover',
+    characters: ['Finn', 'Sam'],
+    tags: ['Friendship', 'Outdoors'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -169,6 +185,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'daisy-and-the-giant-cover',
+    characters: ['Daisy', 'Grumble'],
+    tags: ['Fantasy', 'Friendship'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -185,6 +203,8 @@ export const stories: Story[] = [
     description: 'Learn the courage to stand up for a new friend.',
     ageRange: '6-8',
     coverImageId: 'a-brave-stand-cover',
+    characters: ['You', 'Alex'],
+    tags: ['Life Lesson', 'Friendship'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -216,6 +236,8 @@ export const stories: Story[] = [
     description: "Boni the bear finds a giant apple and learns to share with his friends.",
     ageRange: '3-5',
     coverImageId: 'bonis-big-apple-cover',
+    characters: ['Boni', 'Fox', 'Squirrel'],
+    tags: ['Sharing', 'Animals'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -249,6 +271,8 @@ export const stories: Story[] = [
     description: 'A new story about kindness is coming soon.',
     ageRange: 'all',
     coverImageId: 'kind-bus-riders-cover',
+    characters: ['Milly', 'Bus Driver'],
+    tags: ['Kindness', 'Community'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -265,6 +289,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'fox-star-cover',
+    characters: ['Ferdinand', 'Twinkle'],
+    tags: ['Wishes', 'Night Sky'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -281,6 +307,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'tommys-rainbow-journey-cover',
+    characters: ['Tommy', 'Rainbow Spirit'],
+    tags: ['Colors', 'Adventure'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -297,6 +325,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'lunas-time-lantern-cover',
+    characters: ['Luna', 'Guardian of Time'],
+    tags: ['Magic', 'Time Travel'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -313,6 +343,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'the-little-red-detective-cover',
+    characters: ['Rosie', 'Barnaby'],
+    tags: ['Mystery', 'Detective'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -329,6 +361,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'leo-and-bolt-cover',
+    characters: ['Leo', 'Bolt'],
+    tags: ['Robots', 'Invention'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -345,6 +379,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'peter-pan-sunken-city-cover',
+    characters: ['Peter Pan', 'Tinkerbell'],
+    tags: ['Fantasy', 'Adventure'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -361,6 +397,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'rios-mountain-journey-cover',
+    characters: ['Rio', 'Kaya'],
+    tags: ['Nature', 'Courage'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -377,6 +415,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'greece-ege-park-adventure-cover',
+    characters: ['Greece', 'Ege'],
+    tags: ['Friendship', 'Playtime'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -393,6 +433,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'pistachio-and-sugars-adventure-cover',
+    characters: ['Pistachio', 'Sugar'],
+    tags: ['Animals', 'Adventure'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -409,6 +451,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'sparkle-and-the-midnight-mango-cover',
+    characters: ['Sparkle', 'Mango'],
+    tags: ['Magic', 'Fruit'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -425,6 +469,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'boos-big-discovery-cover',
+    characters: ['Boo', 'Whisper'],
+    tags: ['Ghost', 'Mystery'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -440,6 +486,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'the-magic-new-year-clock-cover',
+    characters: ['Tilly', 'Father Time'],
+    tags: ['New Year', 'Magic'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -456,6 +504,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'leos-lost-ball-cover',
+    characters: ['Leo', 'Squeaky'],
+    tags: ['Toys', 'Problem Solving'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -472,6 +522,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'the-dance-dreamers-cover',
+    characters: ['Mia', 'Chloe'],
+    tags: ['Dancing', 'Dreams'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -488,6 +540,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'leos-kind-race-cover',
+    characters: ['Leo', 'Zara'],
+    tags: ['Competition', 'Kindness'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -504,6 +558,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'the-shadow-cover',
+    characters: ['Leo', 'Shadow'],
+    tags: ['Fear', 'Courage'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -520,6 +576,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'clever-girl-fox-cover',
+    characters: ['Lily', 'Foxy'],
+    tags: ['Wit', 'Animals'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -536,6 +594,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'clouds-colourful-feelings-cover',
+    characters: ['Cirrus', 'Cumulus'],
+    tags: ['Emotions', 'Weather'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -552,6 +612,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'the-cloud-catcher-cover',
+    characters: ['Nina', 'Fluffy'],
+    tags: ['Imagination', 'Sky'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -568,6 +630,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'yanas-sweet-sleep-cover',
+    characters: ['Yana', 'Dream Sheep'],
+    tags: ['Bedtime', 'Dreams'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -584,6 +648,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'new-year-wish-cover',
+    characters: ['Ayla', 'Star'],
+    tags: ['New Year', 'Wishes'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -600,6 +666,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'jahandars-flying-dreams-cover',
+    characters: ['Jahandar', 'Eagle'],
+    tags: ['Dreams', 'Flying'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -616,6 +684,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'rapunzels-magical-escape-cover',
+    characters: ['Rapunzel', 'Flynn'],
+    tags: ['Fairy Tale', 'Adventure'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -632,6 +702,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'the-crystal-bond-cover',
+    characters: ['Elara', 'Zane'],
+    tags: ['Magic', 'Friendship'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -648,6 +720,8 @@ export const stories: Story[] = [
     description: 'A story about a kind lion.',
     ageRange: 'all',
     coverImageId: 'lion-king-kindness-cover',
+    characters: ['Simba', 'Zazu'],
+    tags: ['Kindness', 'Animals'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -664,6 +738,8 @@ export const stories: Story[] = [
     description: "A new adventure is on its way.",
     ageRange: 'all',
     coverImageId: 'bunnys-forest-friends-cover',
+    characters: ['Benjamin', 'Hazel'],
+    tags: ['Animals', 'Forest'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -680,6 +756,8 @@ export const stories: Story[] = [
     description: "A new adventure is on its way.",
     ageRange: 'all',
     coverImageId: 'tiny-steps-big-fun-cover',
+    characters: ['Pippin'],
+    tags: ['Learning', 'Play'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -696,6 +774,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'the-whispering-woods-cover',
+    characters: ['Rowan', 'Sprite'],
+    tags: ['Mystery', 'Forest'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -712,6 +792,8 @@ export const stories: Story[] = [
     description: 'A classic tale about the rewards of honesty.',
     ageRange: '5-7',
     coverImageId: 'the-honest-woodcutter-cover',
+    characters: ['Woodcutter', 'Mercury'],
+    tags: ['Honesty', 'Fable'],
     startNodeId: 1,
     nodes: {
       1: {
@@ -728,6 +810,8 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'turtle-ninjas-unite-cover',
+    characters: ['Leo', 'Raph', 'Mikey', 'Donnie'],
+    tags: ['Action', 'Teamwork'],
     startNodeId: 1,
     nodes: {
       1: {

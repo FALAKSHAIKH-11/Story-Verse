@@ -75,7 +75,7 @@ function HeaderActions() {
 export function Header() {
   const pathname = usePathname();
 
-  if (pathname === '/') {
+  if (pathname === '/' || pathname.startsWith('/story/')) {
     return null;
   }
 
