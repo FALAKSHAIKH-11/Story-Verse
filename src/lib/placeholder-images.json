@@ -225,8 +225,14 @@
     {
       "id": "lilys-big-surprise-cover",
       "description": "Cover image for Lily's Big Surprise",
-      "imageUrl": "https://i.ibb.co/yWpLd4N/Whats-App-Image-2026-01-01-at-1-17-18-PM.jpg",
+      "imageUrl": "https://i.ibb.co/twngbgkG/Whats-App-Image-2026-01-01-at-1-24-58-PM.jpg",
       "imageHint": "surprise party"
+    },
+    {
+      "id": "leos-kind-race-cover",
+      "description": "Cover image for Leo's Kind Race",
+      "imageUrl": "https://i.ibb.co/WWVw6V0n/Whats-App-Image-2026-01-01-at-1-22-10-PM.jpg",
+      "imageHint": "kind race"
     }
   ]
 }
