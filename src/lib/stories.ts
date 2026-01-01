@@ -265,17 +265,17 @@ export const stories: Story[] = [
     },
   },
     {
-    id: 'little-red-riding-hood',
-    title: 'Little Red Riding Hood',
+    id: 'ruby-red-adventure',
+    title: 'Ruby Red Adventure',
     description: 'A pair of magical shoes leads to an unexpected journey.',
     ageRange: '5-8',
-    coverImageId: 'little-red-riding-hood-cover',
+    coverImageId: 'ruby-red-adventure-cover',
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
         text: 'In a dusty attic, you discover a pair of sparkling ruby red shoes. You try them on, and suddenly, you are whisked away to a magical forest!',
-        imageId: 'little-red-riding-hood-cover',
+        imageId: 'ruby-red-adventure-cover',
         choices: [
           { text: 'Explore the forest', nextNodeId: 2 },
         ],

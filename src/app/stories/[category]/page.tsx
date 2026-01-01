@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useParams } from 'next/navigation';
@@ -11,7 +12,7 @@ import { ArrowLeft } from 'lucide-react';
 const categories: Record<string, { title: string; storyIds: string[] }> = {
     'explore-and-imagine': {
         title: 'Explore & Imagine',
-        storyIds: ['alphabet-adventure', 'little-red-riding-hood', 'space-quest', 'magic-forest', 'lion-king-kindness'],
+        storyIds: ['alphabet-adventure', 'ruby-red-adventure', 'space-quest', 'magic-forest', 'lion-king-kindness'],
     },
     'wonder-and-whimsy': {
         title: 'Wonder & Whimsy',
