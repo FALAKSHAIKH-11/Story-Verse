@@ -59,8 +59,8 @@ export const stories: Story[] = [
   },
   {
     id: 'magic-forest',
-    title: 'The Enchanted Forest',
-    description: 'Uncover the secrets of an enchanted forest and its quirky inhabitants.',
+    title: 'Digital Enchantment',
+    description: 'Uncover the secrets of a digital enchantment and its quirky inhabitants.',
     ageRange: '4-6',
     coverImageId: 'enchanted-forest-cover',
     characters: ['Liam', 'Willow'],
@@ -829,3 +829,5 @@ export const stories: Story[] = [
 export const getStoryById = (id: string): Story | undefined => {
   return stories.find((story) => story.id === id);
 };
+
+    
