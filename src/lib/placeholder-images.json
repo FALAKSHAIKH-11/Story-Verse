@@ -101,6 +101,18 @@
       "description": "Cover image for Bunny's Forest Friends",
       "imageUrl": "https://i.ibb.co/S7wYqK3Y/Whats-App-Image-2025-12-31-at-2-07-46-PM.jpg",
       "imageHint": "bunny friends"
+    },
+    {
+      "id": "jahandars-flying-dreams-cover",
+      "description": "Cover image for Jahandar's Flying Dreams",
+      "imageUrl": "https://i.ibb.co/rRCbYndm/Whats-App-Image-2025-12-31-at-9-59-46-PM.jpg",
+      "imageHint": "flying dreams"
+    },
+    {
+      "id": "the-crystal-bond-cover",
+      "description": "Cover image for The Crystal Bond",
+      "imageUrl": "https://i.ibb.co/RGSFyybC/Whats-App-Image-2025-12-31-at-9-59-22-PM.jpg",
+      "imageHint": "crystal bond"
     }
   ]
 }
