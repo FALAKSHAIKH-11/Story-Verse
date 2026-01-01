@@ -65,6 +65,18 @@
       "description": "Cover image for Turtle Ninjas Unite",
       "imageUrl": "https://i.ibb.co/pvFSHMGY/Whats-App-Image-2025-12-31-at-1-34-21-PM.jpg",
       "imageHint": "turtle ninjas"
+    },
+    {
+      "id": "the-dance-dreamers-cover",
+      "description": "Cover image for The Dance Dreamers",
+      "imageUrl": "https://i.ibb.co/svjW5Gz/Whats-App-Image-2025-12-31-at-2-00-42-PM.jpg",
+      "imageHint": "dance dreamers"
+    },
+    {
+      "id": "the-cloud-catcher-cover",
+      "description": "Cover image for The Cloud Catcher",
+      "imageUrl": "https://i.ibb.co/6cMpRzL/Whats-App-Image-2025-12-31-at-2-01-49-PM.jpg",
+      "imageHint": "cloud catcher"
     }
   ]
 }
