@@ -209,6 +209,12 @@
       "description": "Cover image for Yana's Sweet Sleep",
       "imageUrl": "https://i.ibb.co/rGvZmHDn/Whats-App-Image-2026-01-01-at-1-10-37-PM.jpg",
       "imageHint": "sweet sleep"
+    },
+    {
+      "id": "fishing-friends-cover",
+      "description": "Cover image for The Fishing Friends",
+      "imageUrl": "https://i.ibb.co/5hMgqPxT/Whats-App-Image-2026-01-01-at-1-15-48-PM.jpg",
+      "imageHint": "fishing friends"
     }
   ]
 }
