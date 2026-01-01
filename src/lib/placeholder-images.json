@@ -221,6 +221,12 @@
       "description": "Cover image for Greece and Ege's Park Adventure",
       "imageUrl": "https://i.ibb.co/XfNr3LX8/Whats-App-Image-2026-01-01-at-1-17-18-PM.jpg",
       "imageHint": "park adventure"
+    },
+    {
+      "id": "lilys-big-surprise-cover",
+      "description": "Cover image for Lily's Big Surprise",
+      "imageUrl": "https://i.ibb.co/yWpLd4N/Whats-App-Image-2026-01-01-at-1-17-18-PM.jpg",
+      "imageHint": "surprise party"
     }
   ]
 }

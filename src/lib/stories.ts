@@ -193,17 +193,17 @@ export const stories: Story[] = [
     },
   },
   {
-    id: 'leo-and-bolts-big-idea',
-    title: "Leo and Bolt's Big Idea",
-    description: 'A new and exciting story will be available here soon. Check back later!',
-    ageRange: 'all',
-    coverImageId: 'leo-and-bolt-cover',
+    id: 'lilys-big-surprise',
+    title: "Lily's Big Surprise",
+    description: 'Lily plans a surprise party for her friend.',
+    ageRange: '4-6',
+    coverImageId: 'lilys-big-surprise-cover',
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
-        imageId: 'leo-and-bolt-cover',
+        imageId: 'lilys-big-surprise-cover',
         isEnd: true,
       },
     },
@@ -885,19 +885,3 @@ export const stories: Story[] = [
 export const getStoryById = (id: string): Story | undefined => {
   return stories.find((story) => story.id === id);
 };
-
-    
-    
-    
-
-
-    
-
-    
-    
-
-
-
-
-
-
