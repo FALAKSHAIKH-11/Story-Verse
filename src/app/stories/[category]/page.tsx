@@ -7,7 +7,8 @@ import { stories } from '@/lib/stories';
 import { StoryCard } from '@/components/features/story-card';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Hourglass } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
 
 const categories: Record<string, { title: string; storyIds: string[] }> = {
     'explore-and-imagine': {
@@ -44,6 +45,15 @@ const categories: Record<string, { title: string; storyIds: string[] }> = {
     },
 };
 
+const ComingSoonCard = () => (
+    <Card className="h-full">
+        <CardContent className="flex flex-col items-center justify-center h-full aspect-video bg-muted/50 rounded-2xl">
+            <Hourglass className="w-10 h-10 text-muted-foreground mb-2" />
+            <p className="text-sm font-semibold text-muted-foreground">Coming Soon</p>
+        </CardContent>
+    </Card>
+)
+
 export default function CategoryPage() {
     const params = useParams();
     const { category: categoryId } = params;
@@ -79,6 +89,7 @@ export default function CategoryPage() {
                 {allStories.map(story => (
                     <StoryCard key={story.id} story={story} />
                 ))}
+                <ComingSoonCard />
             </div>
         </div>
     );
