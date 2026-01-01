@@ -89,6 +89,18 @@
       "description": "Cover image for Sparkle and the Midnight Mango",
       "imageUrl": "https://i.ibb.co/JwWpmJBd/Whats-App-Image-2025-12-31-at-2-05-09-PM.jpg",
       "imageHint": "midnight mango"
+    },
+    {
+      "id": "bonis-big-apple-cover",
+      "description": "Cover image for Boni's Big Apple",
+      "imageUrl": "https://i.ibb.co/HfKHfqfh/Whats-App-Image-2025-12-31-at-2-07-24-PM.jpg",
+      "imageHint": "bear apple"
+    },
+    {
+      "id": "bunnys-forest-friends-cover",
+      "description": "Cover image for Bunny's Forest Friends",
+      "imageUrl": "https://i.ibb.co/S7wYqK3Y/Whats-App-Image-2025-12-31-at-2-07-46-PM.jpg",
+      "imageHint": "bunny friends"
     }
   ]
 }
