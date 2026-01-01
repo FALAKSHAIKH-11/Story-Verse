@@ -41,6 +41,18 @@
       "description": "Cover image for Rapunzel's Magical Escape",
       "imageUrl": "https://i.ibb.co/0p09jmFV/Whats-App-Image-2025-12-31-at-10-00-25-PM.jpg",
       "imageHint": "rapunzel escape"
+    },
+    {
+      "id": "lion-king-kindness-cover",
+      "description": "Cover image for The Lion King's Kindness",
+      "imageUrl": "https://i.ibb.co/ccnh0yR2/Whats-App-Image-2025-12-31-at-1-28-53-PM.jpg",
+      "imageHint": "lion king"
+    },
+    {
+      "id": "fox-star-cover",
+      "description": "Cover image for The Little Fox and the Star",
+      "imageUrl": "https://i.ibb.co/27MvrFnq/Whats-App-Image-2025-12-31-at-1-28-12-PM.jpg",
+      "imageHint": "fox star"
     }
   ]
 }
