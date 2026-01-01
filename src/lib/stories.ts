@@ -433,17 +433,17 @@ export const stories: Story[] = [
     },
   },
   {
-    id: 'the-sleepless-child-and-the-dream-train',
-    title: 'The Sleepless Child and the Dream Train',
+    id: 'lunas-time-lantern',
+    title: "Luna's Time Lantern",
     description: 'A new adventure is on its way.',
     ageRange: 'all',
-    coverImageId: 'the-sleepless-child-cover',
+    coverImageId: 'lunas-time-lantern-cover',
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
-        imageId: 'the-sleepless-child-cover',
+        imageId: 'lunas-time-lantern-cover',
         isEnd: true,
       },
     },

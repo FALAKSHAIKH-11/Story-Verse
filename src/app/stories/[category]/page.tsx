@@ -23,7 +23,7 @@ const categories: Record<string, { title: string; storyIds: string[] }> = {
     },
     'growing-and-changing': {
         title: 'Growing and Changing',
-        storyIds: ['the-kind-bus-riders', 'the-little-fox-and-the-star', 'tommys-rainbow-journey', 'the-sleepless-child-and-the-dream-train', 'tiny-steps-big-fun'],
+        storyIds: ['the-kind-bus-riders', 'the-little-fox-and-the-star', 'tommys-rainbow-journey', 'lunas-time-lantern', 'tiny-steps-big-fun'],
     },
     'new-challenges': {
         title: 'New Challenges',
