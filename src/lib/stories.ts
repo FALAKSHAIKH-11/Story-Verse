@@ -41,18 +41,32 @@ export const stories: Story[] = [
   {
     id: 'space-quest',
     title: "Ebrar's Tea Garden Adventure",
-    description: 'Pilot a spaceship, explore alien planets, and make new friends.',
-    ageRange: '6-8',
+    description: "Join Ebrar on a magical adventure in her grandpa's tea garden with a new firefly friend.",
+    ageRange: '4-6',
     coverImageId: 'ebrars-tea-garden-adventure-cover',
-    characters: ['Ebrar', 'Zorp'],
-    tags: ['Sci-Fi', 'Adventure'],
+    characters: ['Ebrar', 'Grandpa Mustafa', 'Luna the firefly'],
+    tags: ['Adventure', 'Family', 'Magic'],
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
+        text: "Ebrar was visiting her Grandpa Mustafa's beautiful tea garden. As the sun went down, the garden became quiet. Suddenly, she saw a tiny, twinkling light dancing near the tea bushes.",
         imageId: 'ebrars-tea-garden-adventure-cover',
-        videoUrl: 'https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+        choices: [
+          { text: 'Follow the little light!', nextNodeId: 2 },
+          { text: 'Call out for Grandpa Mustafa.', nextNodeId: 3 },
+        ],
+      },
+      2: {
+        id: 2,
+        text: "Ebrar quietly followed the light. It led her to a sparkling firefly! 'Hello,' buzzed the firefly, 'I'm Luna.' Luna zipped around a big bush, revealing a hidden path to a part of the garden filled with flowers that glowed in the dark. It was magical!",
+        imageId: 'ebrars-tea-garden-adventure-cover',
+        isEnd: true,
+      },
+      3: {
+        id: 3,
+        text: "'Grandpa!' Ebrar called. Grandpa Mustafa came over with a warm smile. 'Ah, you've seen our little garden helper,' he said, pointing to the twinkling light. It was a friendly firefly named Luna! Grandpa told Ebrar that the fireflies help make the tea sweet. Together, they watched Luna dance among the leaves.",
+        imageId: 'ebrars-tea-garden-adventure-cover',
         isEnd: true,
       },
     },
