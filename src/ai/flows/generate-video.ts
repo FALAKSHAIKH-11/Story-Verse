@@ -14,7 +14,6 @@ import { z, MediaPart } from 'genkit';
 
 const GenerateVideoInputSchema = z.object({
   prompt: z.string().describe('A descriptive prompt for the video content.'),
-  durationSeconds: z.number().optional().default(5).describe('The duration of the video in seconds (5-8).'),
   aspectRatio: z.enum(['16:9', '9:16']).optional().default('16:9').describe('The aspect ratio of the video.'),
 });
 export type GenerateVideoInput = z.infer<typeof GenerateVideoInputSchema>;
@@ -49,10 +48,9 @@ const generateVideoFlow = ai.defineFlow(
   },
   async (input) => {
     let { operation } = await ai.generate({
-        model: googleAI.model('veo-2.0-generate-001'),
+        model: googleAI.model('veo-3.0-generate-preview'),
         prompt: input.prompt,
         config: {
-            durationSeconds: input.durationSeconds,
             aspectRatio: input.aspectRatio,
         },
     });
