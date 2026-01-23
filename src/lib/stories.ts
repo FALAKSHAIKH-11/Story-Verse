@@ -843,5 +843,3 @@ export const stories: Story[] = [
 export const getStoryById = (id: string): Story | undefined => {
   return stories.find((story) => story.id === id);
 };
-
-    

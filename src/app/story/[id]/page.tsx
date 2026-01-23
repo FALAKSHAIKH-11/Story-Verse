@@ -10,9 +10,16 @@ import { Button } from '@/components/ui/button';
 import {
   ArrowRight,
   ChevronLeft,
+  LoaderCircle,
   MoreHorizontal,
+  Sparkles,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { generateVideoAction } from '@/app/actions';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+
+
+export const maxDuration = 120; // 2 minutes
 
 export default function StoryPage() {
   const params = useParams();
@@ -20,6 +27,10 @@ export default function StoryPage() {
   const { id } = params;
   const [story, setStory] = useState<Story | null>(null);
   const [currentNode, setCurrentNode] = useState<StoryNode | null>(null);
+  const [isGeneratingVideo, setIsGeneratingVideo] = useState(false);
+  const [generatedVideoUrl, setGeneratedVideoUrl] = useState<string | null>(null);
+  const [videoError, setVideoError] = useState<string | null>(null);
+
 
   useEffect(() => {
     if (typeof id === 'string') {
@@ -31,6 +42,21 @@ export default function StoryPage() {
     }
   }, [id]);
 
+  const handleGenerateVideo = async () => {
+    setIsGeneratingVideo(true);
+    setVideoError(null);
+    const result = await generateVideoAction({
+        prompt: `A beautiful animated video of a young girl named Ebrar exploring her grandpa's magical tea garden at sunset. A tiny, twinkling firefly named Luna dances around her, leading her down a hidden path to a part of the garden with flowers that glow in the dark. The style should be whimsical and enchanting, like a fairy tale.`,
+        aspectRatio: '16:9'
+    });
+    if (result.success) {
+        setGeneratedVideoUrl(result.data.videoDataUri);
+    } else {
+        setVideoError(result.error);
+    }
+    setIsGeneratingVideo(false);
+}
+
   if (!story || !currentNode) {
     return (
       <div className="flex justify-center items-center h-screen">
@@ -40,6 +66,7 @@ export default function StoryPage() {
   }
 
   const image = PlaceHolderImages.find((img) => img.id === currentNode.imageId);
+  const finalVideoUrl = generatedVideoUrl || currentNode.videoUrl;
 
   return (
     <div className="bg-muted/30 min-h-screen">
@@ -61,13 +88,30 @@ export default function StoryPage() {
         </header>
 
         <div className="relative aspect-video w-full overflow-hidden rounded-2xl shadow-lg mb-4">
-          {currentNode.videoUrl ? (
+           {finalVideoUrl ? (
             <video
-              src={currentNode.videoUrl}
+              src={finalVideoUrl}
               controls
+              autoPlay
               className="w-full h-full object-cover"
             />
-          ) : image && (
+          ) : story.id === 'space-quest' ? ( 
+             <div className="w-full h-full bg-secondary/30 flex flex-col items-center justify-center rounded-2xl p-4 text-center">
+                <Button onClick={handleGenerateVideo} disabled={isGeneratingVideo} size="lg">
+                    {isGeneratingVideo ? (
+                        <>
+                            <LoaderCircle className="animate-spin mr-2" />
+                            Brewing up your video... (this can take a minute)
+                        </>
+                    ) : (
+                        <>
+                            <Sparkles className="mr-2 h-5 w-5" />
+                            Create Animated Video
+                        </>
+                    )}
+                </Button>
+            </div>
+          ) : image ? (
             <Image
               src={image.imageUrl}
               alt={story.title}
@@ -76,8 +120,15 @@ export default function StoryPage() {
               className="object-cover"
               priority
             />
-          )}
+          ) : null}
         </div>
+
+        {videoError && (
+          <Alert variant="destructive" className="mb-4">
+            <AlertTitle>Video Generation Failed</AlertTitle>
+            <AlertDescription>{videoError}</AlertDescription>
+          </Alert>
+        )}
 
         <div className="bg-card p-6 rounded-2xl shadow-lg">
           <div className="flex justify-between items-start mb-4">

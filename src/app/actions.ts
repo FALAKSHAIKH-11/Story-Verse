@@ -14,6 +14,7 @@ import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { collection, serverTimestamp } from 'firebase/firestore';
 import { getFirestore } from 'firebase/firestore';
 import { initializeFirebase } from '@/firebase';
+import { generateVideo, type GenerateVideoInput, type GenerateVideoOutput } from '@/ai/flows/generate-video';
 
 export async function getPersonalizedRecommendations(
   input: PersonalizedStoryRecommendationsInput
@@ -24,7 +25,7 @@ export async function getPersonalizedRecommendations(
   } catch (e) {
     console.error(e);
     // It's better to return a generic error message to the client
-    return { success: false, error: "Sorry, we couldn't get recommendations at this time. Please try again later." };
+    return { success: false; error: "Sorry, we couldn't get recommendations at this time. Please try again later." };
   }
 }
 
@@ -57,4 +58,14 @@ export async function generateStoryAction(
   }
 }
 
-    
+export async function generateVideoAction(
+  input: GenerateVideoInput
+): Promise<{ success: true; data: GenerateVideoOutput } | { success: false; error: string }> {
+  try {
+    const videoOutput = await generateVideo(input);
+    return { success: true, data: videoOutput };
+  } catch (e: any) {
+    console.error(e);
+    return { success: false, error: e.message || "Sorry, we couldn't generate a video at this time. Please try again later." };
+  }
+}
