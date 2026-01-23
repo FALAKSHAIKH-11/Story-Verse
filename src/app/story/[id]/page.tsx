@@ -43,10 +43,16 @@ export default function StoryPage() {
   }, [id]);
 
   const handleGenerateVideo = async () => {
+    if (!story) return;
+
     setIsGeneratingVideo(true);
     setVideoError(null);
+
+    const storyContent = Object.values(story.nodes).map(node => node.text).join(' ');
+    const videoPrompt = `Create a beautiful animated summary video for the story "${story.title}". The story is about: ${story.description}. Main characters are: ${story.characters.join(', ')}. The full story is: "${storyContent}". The visual style should be whimsical, enchanting, and like a fairy tale.`;
+
     const result = await generateVideoAction({
-        prompt: `A beautiful animated video of a young girl named Ebrar exploring her grandpa's magical tea garden at sunset. A tiny, twinkling firefly named Luna dances around her, leading her down a hidden path to a part of the garden with flowers that glow in the dark. The style should be whimsical and enchanting, like a fairy tale.`,
+        prompt: videoPrompt,
         aspectRatio: '16:9'
     });
     if (result.success) {
@@ -95,7 +101,7 @@ export default function StoryPage() {
               autoPlay
               className="w-full h-full object-cover"
             />
-          ) : story.id === 'space-quest' ? ( 
+          ) : ( 
              <div className="w-full h-full bg-secondary/30 flex flex-col items-center justify-center rounded-2xl p-4 text-center">
                 <Button onClick={handleGenerateVideo} disabled={isGeneratingVideo} size="lg">
                     {isGeneratingVideo ? (
@@ -111,16 +117,7 @@ export default function StoryPage() {
                     )}
                 </Button>
             </div>
-          ) : image ? (
-            <Image
-              src={image.imageUrl}
-              alt={story.title}
-              data-ai-hint={image.imageHint}
-              fill
-              className="object-cover"
-              priority
-            />
-          ) : null}
+          ) }
         </div>
 
         {videoError && (
