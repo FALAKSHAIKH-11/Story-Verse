@@ -52,6 +52,7 @@ export const stories: Story[] = [
         id: 1,
         text: "Ebrar was visiting her Grandpa Mustafa's beautiful tea garden. As the sun went down, the garden became quiet. Suddenly, she saw a tiny, twinkling light dancing near the tea bushes.",
         imageId: 'ebrars-tea-garden-adventure-cover',
+        videoUrl: 'https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
         choices: [
           { text: 'Follow the little light!', nextNodeId: 2 },
           { text: 'Call out for Grandpa Mustafa.', nextNodeId: 3 },
