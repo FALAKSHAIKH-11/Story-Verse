@@ -41,7 +41,7 @@ export const stories: Story[] = [
   {
     id: 'space-quest',
     title: "Ebrar's Tea Garden Adventure",
-    description: "Join Ebrar on a magical adventure in his grandpa's tea garden with a new firefly friend.",
+    description: "ebrar's amazing adventure in the tea gardens of turkey, discovering courage",
     ageRange: '4-6',
     coverImageId: 'ebrars-tea-garden-adventure-cover',
     characters: ['Ebrar', 'Grandpa Mustafa', 'Luna the firefly'],
