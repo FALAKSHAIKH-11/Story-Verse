@@ -41,7 +41,7 @@ export const stories: Story[] = [
   {
     id: 'space-quest',
     title: "Ebrar's Tea Garden Adventure",
-    description: "Join Ebrar on a magical adventure in her grandpa's tea garden with a new firefly friend.",
+    description: "Join Ebrar on a magical adventure in his grandpa's tea garden with a new firefly friend.",
     ageRange: '4-6',
     coverImageId: 'ebrars-tea-garden-adventure-cover',
     characters: ['Ebrar', 'Grandpa Mustafa', 'Luna the firefly'],
@@ -50,22 +50,7 @@ export const stories: Story[] = [
     nodes: {
       1: {
         id: 1,
-        text: "Ebrar was visiting her Grandpa Mustafa's beautiful tea garden. As the sun went down, the garden became quiet. Suddenly, she saw a tiny, twinkling light dancing near the tea bushes.",
-        imageId: 'ebrars-tea-garden-adventure-cover',
-        choices: [
-          { text: 'Follow the little light!', nextNodeId: 2 },
-          { text: 'Call out for Grandpa Mustafa.', nextNodeId: 3 },
-        ],
-      },
-      2: {
-        id: 2,
-        text: "Ebrar quietly followed the light. It led her to a sparkling firefly! 'Hello,' buzzed the firefly, 'I'm Luna.' Luna zipped around a big bush, revealing a hidden path to a part of the garden filled with flowers that glowed in the dark. It was magical!",
-        imageId: 'ebrars-tea-garden-adventure-cover',
-        isEnd: true,
-      },
-      3: {
-        id: 3,
-        text: "'Grandpa!' Ebrar called. Grandpa Mustafa came over with a warm smile. 'Ah, you've seen our little garden helper,' he said, pointing to the twinkling light. It was a friendly firefly named Luna! Grandpa told Ebrar that the fireflies help make the tea sweet. Together, they watched Luna dance among the leaves.",
+        text: "Ebrar, a young boy, was visiting his Grandpa Mustafa's beautiful tea garden. As the sun went down, the garden became quiet. Suddenly, he saw a tiny, twinkling light dancing near the tea bushes. Curious, he decided to follow it.\n\nThe light led him to a sparkling firefly. 'Hello,' buzzed the firefly, 'I'm Luna.' Just then, Grandpa Mustafa came over with a warm smile. 'Ah, you've met our little garden helper,' he said, explaining that the fireflies help make the tea sweet.\n\nLuna zipped around a big bush, revealing a hidden path to a part of the garden filled with flowers that glowed in the dark. Ebrar watched in wonder as Luna danced among the magical, glowing flowers.",
         imageId: 'ebrars-tea-garden-adventure-cover',
         isEnd: true,
       },

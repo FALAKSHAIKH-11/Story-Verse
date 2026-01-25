@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
@@ -8,7 +9,6 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import {
   ChevronLeft,
-  MoreHorizontal,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
@@ -81,43 +81,33 @@ export default function StoryPage() {
         </div>
 
         <div className="bg-card p-6 rounded-2xl shadow-lg mb-8">
-          <div className="flex justify-between items-start mb-4">
-            <div>
-              <p className="text-sm text-muted-foreground">3 days ago</p>
+            <h2 className="text-3xl font-bold font-headline mb-4 text-center">
+                {story.title}
+            </h2>
+            <p className="text-lg leading-relaxed whitespace-pre-line mb-6">
+                {currentNode.text}
+            </p>
+            <div className="border-t pt-4">
+                <h3 className="text-md font-semibold mb-2">Characters</h3>
+                <div className="flex flex-wrap gap-2 mb-4">
+                    {story.characters?.map((char) => (
+                    <Badge key={char} variant="secondary" className="px-3 py-1">
+                        {char}
+                    </Badge>
+                    ))}
+                </div>
+                <h3 className="text-md font-semibold mb-2">Tags</h3>
+                <div className="flex flex-wrap gap-2">
+                    {story.tags?.map((tag) => (
+                    <Badge key={tag} variant="outline" className="px-3 py-1">
+                        {tag}
+                    </Badge>
+                    ))}
+                    <Badge variant="outline" className="px-3 py-1">
+                    Age: {story.ageRange}
+                    </Badge>
+                </div>
             </div>
-            <Button variant="ghost" size="icon" className="rounded-full -mr-2 -mt-2">
-              <MoreHorizontal className="h-5 w-5" />
-            </Button>
-          </div>
-
-          <h2 className="text-2xl font-bold font-headline mb-2">
-            {story.title}
-          </h2>
-          <p className="text-muted-foreground mb-6">{story.description}</p>
-
-          <div className="mb-6">
-            <h3 className="text-md font-semibold mb-2">Characters</h3>
-            <div className="flex flex-wrap gap-2">
-              {story.characters?.map((char) => (
-                <Badge key={char} variant="secondary" className="px-3 py-1">
-                  {char}
-                </Badge>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <div className="flex flex-wrap gap-2">
-              {story.tags?.map((tag) => (
-                <Badge key={tag} variant="outline" className="px-3 py-1">
-                  {tag}
-                </Badge>
-              ))}
-               <Badge variant="outline" className="px-3 py-1">
-                  Age: {story.ageRange}
-                </Badge>
-            </div>
-          </div>
         </div>
       </div>
     </div>
