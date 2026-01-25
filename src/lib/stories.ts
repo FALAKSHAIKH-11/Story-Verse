@@ -52,6 +52,7 @@ export const stories: Story[] = [
         id: 1,
         text: "Ebrar, a young boy, was visiting his Grandpa Mustafa's beautiful tea garden. As the sun went down, the garden became quiet. Suddenly, he saw a tiny, twinkling light dancing near the tea bushes. Curious, he decided to follow it.\n\nThe light led him to a sparkling firefly. 'Hello,' buzzed the firefly, 'I'm Luna.' Just then, Grandpa Mustafa came over with a warm smile. 'Ah, you've met our little garden helper,' he said, explaining that the fireflies help make the tea sweet.\n\nLuna zipped around a big bush, revealing a hidden path to a part of the garden filled with flowers that glowed in the dark. Ebrar watched in wonder as Luna danced among the magical, glowing flowers.",
         imageId: 'ebrars-tea-garden-adventure-cover',
+        videoUrl: 'https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
         isEnd: true,
       },
     },

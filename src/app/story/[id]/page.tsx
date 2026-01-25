@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
@@ -80,35 +81,37 @@ export default function StoryPage() {
           )}
         </div>
 
-        <div className="bg-card p-6 rounded-2xl shadow-lg mb-8">
-            <h2 className="text-3xl font-bold font-headline mb-4 text-center">
-                {story.title}
-            </h2>
-            <p className="text-lg leading-relaxed whitespace-pre-line mb-6">
-                {currentNode.text}
-            </p>
-            <div className="border-t pt-4">
-                <h3 className="text-md font-semibold mb-2">Characters</h3>
-                <div className="flex flex-wrap gap-2 mb-4">
-                    {story.characters?.map((char) => (
-                    <Badge key={char} variant="secondary" className="px-3 py-1">
-                        {char}
-                    </Badge>
-                    ))}
-                </div>
-                <h3 className="text-md font-semibold mb-2">Tags</h3>
-                <div className="flex flex-wrap gap-2">
-                    {story.tags?.map((tag) => (
-                    <Badge key={tag} variant="outline" className="px-3 py-1">
-                        {tag}
-                    </Badge>
-                    ))}
-                    <Badge variant="outline" className="px-3 py-1">
-                    Age: {story.ageRange}
-                    </Badge>
+        {!currentNode.videoUrl && (
+            <div className="bg-card p-6 rounded-2xl shadow-lg mb-8">
+                <h2 className="text-3xl font-bold font-headline mb-4 text-center">
+                    {story.title}
+                </h2>
+                <p className="text-lg leading-relaxed whitespace-pre-line mb-6">
+                    {currentNode.text}
+                </p>
+                <div className="border-t pt-4">
+                    <h3 className="text-md font-semibold mb-2">Characters</h3>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                        {story.characters?.map((char) => (
+                        <Badge key={char} variant="secondary" className="px-3 py-1">
+                            {char}
+                        </Badge>
+                        ))}
+                    </div>
+                    <h3 className="text-md font-semibold mb-2">Tags</h3>
+                    <div className="flex flex-wrap gap-2">
+                        {story.tags?.map((tag) => (
+                        <Badge key={tag} variant="outline" className="px-3 py-1">
+                            {tag}
+                        </Badge>
+                        ))}
+                        <Badge variant="outline" className="px-3 py-1">
+                        Age: {story.ageRange}
+                        </Badge>
+                    </div>
                 </div>
             </div>
-        </div>
+        )}
       </div>
     </div>
   );
