@@ -8,7 +8,6 @@ import { getStoryById, type Story, type StoryNode } from '@/lib/stories';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import {
-  ArrowRight,
   ChevronLeft,
   LoaderCircle,
   MoreHorizontal,
@@ -102,21 +101,31 @@ export default function StoryPage() {
               className="w-full h-full object-cover"
             />
           ) : ( 
-             <div className="w-full h-full bg-secondary/30 flex flex-col items-center justify-center rounded-2xl p-4 text-center">
-                <Button onClick={handleGenerateVideo} disabled={isGeneratingVideo} size="lg">
-                    {isGeneratingVideo ? (
-                        <>
-                            <LoaderCircle className="animate-spin mr-2" />
-                            Brewing up your video... (this can take a minute)
-                        </>
-                    ) : (
-                        <>
-                            <Sparkles className="mr-2 h-5 w-5" />
-                            Create Animated Video
-                        </>
-                    )}
-                </Button>
-            </div>
+            <>
+              {image && (
+                <Image
+                  src={image.imageUrl}
+                  alt={story.title}
+                  data-ai-hint={image.imageHint}
+                  fill
+                  className="object-cover"
+                />
+              )}
+              <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center p-4 text-center">
+                {isGeneratingVideo ? (
+                  <div className="text-background text-center">
+                    <LoaderCircle className="animate-spin h-10 w-10 mx-auto mb-4" />
+                    <p className="font-bold text-lg">Brewing up your video...</p>
+                    <p className="text-sm">This can take up to a minute.</p>
+                  </div>
+                ) : (
+                  <Button onClick={handleGenerateVideo} size="lg">
+                    <Sparkles className="mr-2 h-5 w-5" />
+                    Create Animated Video
+                  </Button>
+                )}
+              </div>
+            </>
           ) }
         </div>
 
@@ -127,7 +136,7 @@ export default function StoryPage() {
           </Alert>
         )}
 
-        <div className="bg-card p-6 rounded-2xl shadow-lg">
+        <div className="bg-card p-6 rounded-2xl shadow-lg mb-8">
           <div className="flex justify-between items-start mb-4">
             <div>
               <p className="text-sm text-muted-foreground">3 days ago</p>
@@ -166,10 +175,6 @@ export default function StoryPage() {
             </div>
           </div>
         </div>
-         <Button size="lg" className="w-full mt-6 h-14 text-lg">
-          Start Reading
-          <ArrowRight className="ml-2 h-5 w-5" />
-        </Button>
       </div>
     </div>
   );
