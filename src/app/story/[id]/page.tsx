@@ -101,7 +101,7 @@ export default function StoryPage() {
             isScreenPal && screenPalUrl ? (
                <iframe
                  src={screenPalUrl}
-                 className="w-full h-full"
+                 className="absolute inset-0 w-full h-full"
                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                  allowFullScreen
                ></iframe>
@@ -114,7 +114,7 @@ export default function StoryPage() {
                  muted
                  loop
                  crossOrigin="anonymous"
-                 className="w-full h-full object-cover"
+                 className="absolute inset-0 w-full h-full object-cover"
                >
                  {currentNode.subtitleUrl && (
                    <track
