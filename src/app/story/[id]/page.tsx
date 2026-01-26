@@ -13,7 +13,6 @@ import {
   LoaderCircle,
   PlayCircle,
   AlertTriangle,
-  Captions,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { generateVideoAction } from '@/app/actions';
@@ -30,7 +29,6 @@ export default function StoryPage() {
   const [generatedVideoUri, setGeneratedVideoUri] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [showTranscript, setShowTranscript] = useState(false);
 
 
   useEffect(() => {
@@ -164,29 +162,14 @@ export default function StoryPage() {
                 </>
               )
           )}
+           {videoSrc && (
+             <div className="absolute bottom-0 left-0 right-0 bg-black/60 p-4 text-white text-center pointer-events-none">
+                <p className="text-sm md:text-base leading-relaxed max-h-24 overflow-y-auto">{currentNode.text}</p>
+            </div>
+           )}
         </div>
 
-        <div className="flex justify-end my-4">
-            <Button variant="outline" onClick={() => setShowTranscript(!showTranscript)}>
-                <Captions className="mr-2 h-4 w-4" />
-                {showTranscript ? 'Hide' : 'Show'} Subtitles
-            </Button>
-        </div>
-
-        {showTranscript && (
-            <Card className="mb-8 animate-in fade-in-50 duration-300">
-                <CardHeader>
-                    <CardTitle>Transcript</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <p className="text-muted-foreground whitespace-pre-line">
-                        {currentNode.text}
-                    </p>
-                </CardContent>
-            </Card>
-        )}
-
-        <div className="bg-card p-6 rounded-2xl shadow-lg mb-8">
+        <div className="bg-card p-6 rounded-2xl shadow-lg mt-8 mb-8">
             <h2 className="text-3xl font-bold font-headline mb-4 text-center">
                 {story.title}
             </h2>
