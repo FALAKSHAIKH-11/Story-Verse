@@ -63,12 +63,7 @@ const generateVideoFlow = ai.defineFlow(
     while (!operation.done) {
         // Wait for 5 seconds before checking again.
         await new Promise((resolve) => setTimeout(resolve, 5000));
-        try {
-          operation = await ai.checkOperation(operation);
-        } catch (e) {
-          // Sometimes checkOperation fails transiently
-          console.warn("checkOperation failed, will retry", e);
-        }
+        operation = await ai.checkOperation(operation);
     }
 
     if (operation.error) {
