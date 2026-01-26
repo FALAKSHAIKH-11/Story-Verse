@@ -10,8 +10,13 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import {
   ChevronLeft,
+  LoaderCircle,
+  PlayCircle,
+  AlertTriangle,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { generateVideoAction } from '@/app/actions';
+import { cn } from '@/lib/utils';
 
 
 export default function StoryPage() {
@@ -20,6 +25,10 @@ export default function StoryPage() {
   const { id } = params;
   const [story, setStory] = useState<Story | null>(null);
   const [currentNode, setCurrentNode] = useState<StoryNode | null>(null);
+  const [generatedVideoUri, setGeneratedVideoUri] = useState<string | null>(null);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
 
   useEffect(() => {
     if (typeof id === 'string') {
@@ -31,6 +40,28 @@ export default function StoryPage() {
     }
   }, [id]);
 
+  const handleGenerateVideo = async () => {
+    if (!story) return;
+
+    setIsGenerating(true);
+    setError(null);
+
+    const videoPrompt = story.nodes[story.startNodeId].text;
+
+    const result = await generateVideoAction({
+      prompt: `Create a cinematic, animated video that tells the following story, matching the description and tone: ${videoPrompt}`,
+      aspectRatio: '16:9',
+    });
+
+    if (result.success) {
+      setGeneratedVideoUri(result.data.videoDataUri);
+    } else {
+      setError(result.error);
+    }
+    setIsGenerating(false);
+  };
+
+
   if (!story || !currentNode) {
     return (
       <div className="flex justify-center items-center h-screen">
@@ -40,6 +71,7 @@ export default function StoryPage() {
   }
 
   const image = PlaceHolderImages.find((img) => img.id === currentNode.imageId);
+  const videoSrc = currentNode.videoUrl || generatedVideoUri;
 
   return (
     <div className="bg-muted/30 min-h-screen">
@@ -60,12 +92,15 @@ export default function StoryPage() {
           <div className="w-10"></div>
         </header>
 
-        <div className="relative aspect-video w-full overflow-hidden rounded-2xl shadow-lg mb-4">
-           {currentNode.videoUrl ? (
+        <div className="relative aspect-video w-full overflow-hidden rounded-2xl shadow-lg mb-4 bg-black">
+           {videoSrc ? (
             <video
-              src={currentNode.videoUrl}
+              key={videoSrc}
+              src={videoSrc}
               controls
               autoPlay
+              muted
+              loop
               crossOrigin="anonymous"
               className="w-full h-full object-cover"
             >
@@ -81,13 +116,36 @@ export default function StoryPage() {
               </video>
           ) : (
             image && (
-                <Image
-                  src={image.imageUrl}
-                  alt={story.title}
-                  data-ai-hint={image.imageHint}
-                  fill
-                  className="object-cover"
-                />
+                <>
+                    <Image
+                      src={image.imageUrl}
+                      alt={story.title}
+                      data-ai-hint={image.imageHint}
+                      fill
+                      className={cn("object-cover transition-all", isGenerating ? "blur-sm opacity-30" : "opacity-70")}
+                    />
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/30 text-white p-4">
+                        {isGenerating ? (
+                            <div className="text-center">
+                                <LoaderCircle className="h-12 w-12 animate-spin mx-auto mb-4" />
+                                <p className="font-bold text-lg">Creating your animated story...</p>
+                                <p className="text-sm">This can take a minute or two.</p>
+                            </div>
+                        ) : error ? (
+                             <div className="text-center bg-destructive/80 rounded-lg p-4">
+                                <AlertTriangle className="h-12 w-12 mx-auto mb-4" />
+                                <p className="font-bold text-lg">Video Generation Failed</p>
+                                <p className="text-sm mb-4">{error}</p>
+                                <Button onClick={handleGenerateVideo} variant="secondary">Try Again</Button>
+                            </div>
+                        ) : (
+                            <button onClick={handleGenerateVideo} className="transition-transform hover:scale-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary rounded-full">
+                                <PlayCircle className="h-24 w-24 drop-shadow-lg" />
+                                <span className="sr-only">Generate and Play Video</span>
+                            </button>
+                        )}
+                    </div>
+                </>
               )
           )}
         </div>
