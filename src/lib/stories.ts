@@ -53,6 +53,7 @@ export const stories: Story[] = [
         id: 1,
         text: "One sunny morning, Ebrar arrived at Grandpa Mustafa's tea garden, excited for adventure. Grandpa Mustafa showed Ebrar how to carefully pick the fresh green tea leaves. Suddenly, a tiny glowing firefly named Luna fluttered around Ebrar, inviting him deeper. Ebrar followed Luna through a secret winding path, feeling a little nervous but excited. They arrived at a beautiful clearing with a sparkling waterfall and colourful butterflies, but a small grumpy squirrel was guarding a special rare tea plant. Ebrar remembered Grandpa's kindness, offering the squirrel a delicious berry. The squirrel happily took the berry letting Ebrar admire the rare tea plant. With newfound courage, Ebrar returned to Grandpa Mustafa sharing his amazing discovery. Ebrar learned that kindness and courage always lead to wonderful adventures.",
         imageId: 'ebrars-tea-garden-adventure-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOVOD8n3b2E',
         subtitleUrl: '/subtitles/ebrars-tea-garden-adventure.vtt',
         isEnd: true,
       },

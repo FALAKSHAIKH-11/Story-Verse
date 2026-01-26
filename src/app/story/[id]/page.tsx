@@ -72,6 +72,10 @@ export default function StoryPage() {
 
   const image = PlaceHolderImages.find((img) => img.id === currentNode.imageId);
   const videoSrc = currentNode.videoUrl || generatedVideoUri;
+  
+  const isScreenPal = videoSrc?.includes('screenpal.com');
+  const screenPalId = isScreenPal ? videoSrc?.split('/').pop()?.split('?')[0] : null;
+  const screenPalUrl = screenPalId ? `https://screenpal.com/player/${screenPalId}` : null;
 
   return (
     <div className="bg-muted/30 min-h-screen">
@@ -94,26 +98,35 @@ export default function StoryPage() {
 
         <div className="relative aspect-video w-full overflow-hidden rounded-2xl shadow-lg mb-4 bg-black">
            {videoSrc ? (
-            <video
-              key={videoSrc}
-              src={videoSrc}
-              controls
-              autoPlay
-              muted
-              loop
-              crossOrigin="anonymous"
-              className="w-full h-full object-cover"
-            >
-              {currentNode.subtitleUrl && (
-                <track
-                  src={currentNode.subtitleUrl}
-                  kind="subtitles"
-                  srcLang="en"
-                  label="English"
-                  default
-                />
-              )}
-              </video>
+            isScreenPal && screenPalUrl ? (
+               <iframe
+                 src={screenPalUrl}
+                 className="w-full h-full"
+                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                 allowFullScreen
+               ></iframe>
+            ) : (
+               <video
+                 key={videoSrc}
+                 src={videoSrc}
+                 controls
+                 autoPlay
+                 muted
+                 loop
+                 crossOrigin="anonymous"
+                 className="w-full h-full object-cover"
+               >
+                 {currentNode.subtitleUrl && (
+                   <track
+                     src={currentNode.subtitleUrl}
+                     kind="subtitles"
+                     srcLang="en"
+                     label="English"
+                     default
+                   />
+                 )}
+                 </video>
+            )
           ) : (
             image && (
                 <>
