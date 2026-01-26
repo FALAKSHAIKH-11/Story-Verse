@@ -13,10 +13,12 @@ import {
   LoaderCircle,
   PlayCircle,
   AlertTriangle,
+  Captions,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { generateVideoAction } from '@/app/actions';
 import { cn } from '@/lib/utils';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 
 export default function StoryPage() {
@@ -28,6 +30,7 @@ export default function StoryPage() {
   const [generatedVideoUri, setGeneratedVideoUri] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showTranscript, setShowTranscript] = useState(false);
 
 
   useEffect(() => {
@@ -79,7 +82,7 @@ export default function StoryPage() {
 
   return (
     <div className="bg-muted/30 min-h-screen">
-      <div className="container mx-auto px-4 py-4 max-w-lg">
+      <div className="container mx-auto px-4 py-4 max-w-3xl">
         <header className="flex items-center justify-between mb-4">
           <Button
             variant="ghost"
@@ -96,7 +99,7 @@ export default function StoryPage() {
           <div className="w-10"></div>
         </header>
 
-        <div className="relative aspect-video w-full overflow-hidden rounded-2xl shadow-lg mb-4 bg-black">
+        <div className="relative aspect-video w-full overflow-hidden rounded-2xl shadow-lg bg-black">
            {videoSrc ? (
             isScreenPal && screenPalUrl ? (
                <iframe
@@ -162,6 +165,26 @@ export default function StoryPage() {
               )
           )}
         </div>
+
+        <div className="flex justify-end my-4">
+            <Button variant="outline" onClick={() => setShowTranscript(!showTranscript)}>
+                <Captions className="mr-2 h-4 w-4" />
+                {showTranscript ? 'Hide' : 'Show'} Subtitles
+            </Button>
+        </div>
+
+        {showTranscript && (
+            <Card className="mb-8 animate-in fade-in-50 duration-300">
+                <CardHeader>
+                    <CardTitle>Transcript</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-muted-foreground whitespace-pre-line">
+                        {currentNode.text}
+                    </p>
+                </CardContent>
+            </Card>
+        )}
 
         <div className="bg-card p-6 rounded-2xl shadow-lg mb-8">
             <h2 className="text-3xl font-bold font-headline mb-4 text-center">
