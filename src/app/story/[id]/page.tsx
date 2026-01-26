@@ -86,6 +86,9 @@ export default function StoryPage() {
                 {story.title}
             </h2>
             <p className="text-muted-foreground text-center mb-4">{story.description}</p>
+             <p className="text-lg leading-relaxed whitespace-pre-line my-4">
+              {currentNode.text}
+            </p>
             <div className="border-t pt-4">
                 <h3 className="text-md font-semibold mb-2">Characters</h3>
                 <div className="flex flex-wrap gap-2 mb-4">

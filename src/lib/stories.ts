@@ -44,13 +44,13 @@ export const stories: Story[] = [
     description: "ebrar's amazing adventure in the tea gardens of turkey, discovering courage",
     ageRange: '4-6',
     coverImageId: 'ebrars-tea-garden-adventure-cover',
-    characters: ['Ebrar', 'Grandpa Mustafa', 'Luna the firefly'],
+    characters: ['Ebrar', 'Grandpa Mustafa', 'Luna the firefly', 'Grumpy Squirrel'],
     tags: ['Adventure', 'Family', 'Magic'],
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
-        text: "Ebrar, a young boy, was visiting his Grandpa Mustafa's beautiful tea garden. As the sun went down, the garden became quiet. Suddenly, he saw a tiny, twinkling light dancing near the tea bushes. Curious, he decided to follow it.\n\nThe light led him to a sparkling firefly. 'Hello,' buzzed the firefly, 'I'm Luna.' Just then, Grandpa Mustafa came over with a warm smile. 'Ah, you've met our little garden helper,' he said, explaining that the fireflies help make the tea sweet.\n\nLuna zipped around a big bush, revealing a hidden path to a part of the garden filled with flowers that glowed in the dark. Ebrar watched in wonder as Luna danced among the magical, glowing flowers.",
+        text: "One sunny morning, Ebrar arrived at Grandpa Mustafa's tea garden, excited for adventure. Grandpa Mustafa showed Ebrar how to carefully pick the fresh green tea leaves. Suddenly, a tiny glowing firefly named Luna fluttered around Ebrar, inviting him deeper. Ebrar followed Luna through a secret winding path, feeling a little nervous but excited. They arrived at a beautiful clearing with a sparkling waterfall and colourful butterflies, but a small grumpy squirrel was guarding a special rare tea plant. Ebrar remembered grandpa's kindness, offering the squirrel a delicious berry. The squirrel happily took the berry letting Ebrar admire the rare tea plant. With newfound courage, Ebrar returned to Grandpa Mustafa sharing his amazing discovery. Ebrar learned that kindness and courage always lead to wonderful adventures.",
         imageId: 'ebrars-tea-garden-adventure-cover',
         videoUrl: 'https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
         isEnd: true,
