@@ -162,11 +162,6 @@ export default function StoryPage() {
                 </>
               )
           )}
-           {videoSrc && (
-             <div className="absolute bottom-0 left-0 right-0 bg-black/60 p-4 text-white text-center pointer-events-none">
-                <p className="text-sm md:text-base leading-relaxed max-h-24 overflow-y-auto">{currentNode.text}</p>
-            </div>
-           )}
         </div>
 
         <div className="bg-card p-6 rounded-2xl shadow-lg mt-8 mb-8">
