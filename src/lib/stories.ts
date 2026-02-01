@@ -492,6 +492,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
         imageId: 'boos-big-discovery-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOnVDHn3zpI',
         isEnd: true,      },
     },
   },
