@@ -156,6 +156,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'In a dusty attic, you discover a pair of sparkling ruby red shoes. You try them on, and suddenly, you are whisked away to a magical forest!',
         imageId: 'ruby-red-adventure-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOnVD1n3zBV',
         choices: [
           { text: 'Explore the forest', nextNodeId: 2 },
         ],
