@@ -327,6 +327,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
         imageId: 'tommys-rainbow-journey-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOnVDbn3zBN',
         isEnd: true,
       },
     },
