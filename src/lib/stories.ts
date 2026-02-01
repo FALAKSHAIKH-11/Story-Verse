@@ -248,6 +248,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'One sunny morning, Boni the bear found a huge, red apple. It was the biggest apple he had ever seen! "All for me!" he thought happily. But the apple was too big to carry.',
         imageId: 'bonis-big-apple-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOnVoMn3zz7',
         choices: [
           { text: 'Try to roll the apple home', nextNodeId: 2 },
           { text: 'Ask his friends for help', nextNodeId: 3 },
