@@ -564,6 +564,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
         imageId: 'leos-kind-race-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOnVDkn3zkm',
         isEnd: true,
       },
     },
