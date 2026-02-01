@@ -474,6 +474,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
         imageId: 'sparkle-and-the-midnight-mango-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOnVDKn3zpt',
         isEnd: true,
       },
     },
