@@ -129,6 +129,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'You find a colorful land where letters are alive! A wise owl tells you that to open the magic gate, you must find the letters C, A, and T.',
         imageId: 'alphabet-adventure-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOnVDen3zAd',
         choices: [
           { text: 'Look for the letter C', nextNodeId: 2 },
         ],
@@ -834,3 +835,5 @@ export const stories: Story[] = [
 export const getStoryById = (id: string): Story | undefined => {
   return stories.find((story) => story.id === id);
 };
+
+    
