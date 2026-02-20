@@ -822,6 +822,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
         imageId: 'the-honest-woodcutter-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOnY2Hn0Bbn',
         isEnd: true,
       },
     },
