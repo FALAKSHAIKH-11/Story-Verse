@@ -456,6 +456,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
         imageId: 'pistachio-and-sugars-adventure-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOnrjKn0k16',
         isEnd: true,
       },
     },
