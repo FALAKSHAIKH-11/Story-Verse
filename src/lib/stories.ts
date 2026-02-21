@@ -390,7 +390,7 @@ export const stories: Story[] = [
   },
   {
     id: 'peter-pan-sunken-city',
-    title: 'Peter Pan and the Sunken City',
+    title: 'Peter Pan and the Lost Treasure',
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'peter-pan-sunken-city-cover',
