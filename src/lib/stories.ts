@@ -455,7 +455,7 @@ export const stories: Story[] = [
     nodes: {
       1: {
         id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
+        text: 'In a cozy kitchen, two curious pets named Pistachio and Sugar discover a map that leads to a legendary Treat Forest. They set off on a journey, encountering helpful forest friends and overcoming gentle obstacles. Along the way, they learn that friendship and teamwork make every adventure sweeter.',
         imageId: 'pistachio-and-sugars-adventure-cover',
         videoUrl: 'https://go.screenpal.com/watch/cOnrjKn0k16',
         isEnd: true,
@@ -549,7 +549,7 @@ export const stories: Story[] = [
     nodes: {
       1: {
         id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
+        text: 'Mia and Chloe have always dreamed of dancing on the big stage. Through practice and perseverance, they discover that their movements can tell a beautiful story of friendship and hope.',
         imageId: 'the-dance-dreamers-cover',
         videoUrl: 'https://go.screenpal.com/watch/cOnrjXn0keG',
         isEnd: true,
@@ -641,7 +641,7 @@ export const stories: Story[] = [
     nodes: {
       1: {
         id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
+        text: 'Nina, a young girl with a vivid imagination, discovers she has the ability to shape the clouds in the sky. She uses her gift to tell wonderful stories to the children in her village.',
         imageId: 'the-cloud-catcher-cover',
         videoUrl: 'https://go.screenpal.com/watch/cOnrjAn0khr',
         isEnd: true,
@@ -697,7 +697,7 @@ export const stories: Story[] = [
     nodes: {
       1: {
         id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
+        text: 'Jahandar, a young adventurer with dreams of flying, enters the annual Grand Race across the kingdom. With his trusty companion, Eagle, he navigates challenging terrains and learns the true meaning of sportsmanship.',
         imageId: 'jahandars-flying-dreams-cover',
         videoUrl: 'https://go.screenpal.com/watch/cOnrjbn0kfj',
         isEnd: true,
@@ -716,7 +716,7 @@ export const stories: Story[] = [
     nodes: {
       1: {
         id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
+        text: 'Rapunzel, with her magical long hair, plans a daring and magical escape from her tower with the help of the charming Flynn. Together, they embark on a journey of discovery and freedom.',
         imageId: 'rapunzels-magical-escape-cover',
         videoUrl: 'https://go.screenpal.com/watch/cOnrj3n0kfw',
         isEnd: true,
