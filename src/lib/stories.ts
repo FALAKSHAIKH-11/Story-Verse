@@ -695,6 +695,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
         imageId: 'jahandars-flying-dreams-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOnrjbn0kfj',
         isEnd: true,
       },
     },
