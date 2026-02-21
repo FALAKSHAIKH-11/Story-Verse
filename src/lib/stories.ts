@@ -426,7 +426,7 @@ export const stories: Story[] = [
   },
   {
     id: 'greece-and-eges-park-adventure',
-    title: "Greece and Ege's Park Adventure",
+    title: "Dino Park Adventure",
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'greece-ege-park-adventure-cover',
