@@ -1,4 +1,3 @@
-
 import type { ImagePlaceholder } from './placeholder-images';
 import { PlaceHolderImages } from './placeholder-images';
 
@@ -628,7 +627,7 @@ export const stories: Story[] = [
   },
   {
     id: 'the-cloud-catcher',
-    title: 'The Cloud Catcher',
+    title: 'The Cloud Tailor',
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'the-cloud-catcher-cover',
@@ -799,7 +798,7 @@ export const stories: Story[] = [
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'the-whispering-woods-cover',
-    characters: ['Rowan', 'Sprite'],
+    characters: Rowan, 'Sprite'],
     tags: ['Mystery', 'Forest'],
     startNodeId: 1,
     nodes: {
