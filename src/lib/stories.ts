@@ -589,6 +589,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
         imageId: 'the-shadow-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOnrQXn0kit',
         isEnd: true,
       },
     },
