@@ -702,7 +702,7 @@ export const stories: Story[] = [
   },
   {
     id: 'rapunzels-magical-escape',
-    title: "Rapunzel's Great Escape",
+    title: "Rapunzel's Magical Great Escape",
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'rapunzels-magical-escape-cover',
