@@ -207,7 +207,7 @@ export const stories: Story[] = [
   },
   {
     id: 'a-brave-stand',
-    title: 'A Brave Stand',
+    title: 'A Gentle Breeze',
     description: 'Learn the courage to stand up for a new friend.',
     ageRange: '6-8',
     coverImageId: 'a-brave-stand-cover',
