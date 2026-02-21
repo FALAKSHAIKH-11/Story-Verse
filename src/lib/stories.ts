@@ -683,7 +683,7 @@ export const stories: Story[] = [
   },
   {
     id: 'jahandars-flying-dreams',
-    title: "Jahandar's Flying Dreams",
+    title: "Jahandar's Grand Race",
     description: 'A new adventure is on its way.',
     ageRange: 'all',
     coverImageId: 'jahandars-flying-dreams-cover',
