@@ -402,6 +402,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'A new and exciting story will be available here soon. Check back later!',
         imageId: 'peter-pan-sunken-city-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOnrj9n0k1C',
         isEnd: true,
       },
     },
