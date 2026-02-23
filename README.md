@@ -1,5 +1,27 @@
 # STORY VERSE
 
-This is an interactive storytelling app for children, created with Next.js and Firebase Studio.
+STORY VERSE is an interactive, AI-driven storytelling app designed to spark imagination and promote learning for children.
 
-To get started, run `npm run dev` and open your browser to `http://localhost:9002`.
+## Key Features
+
+- **Interactive Story Library**: Explore a wide range of curated stories categorized by themes like "Explore & Imagine," "Making Friends," and "Facing Fears."
+- **AI Story Generation**: Create custom adventures! Pick your own plot points, moral lessons, visual styles, and target age to generate a unique 3-5 paragraph story.
+- **AI Video Generation**: Bring stories to life with short animated videos generated from text prompts using advanced AI models.
+- **Character Customization**: Design your own hero! Use the Customizer to choose outfits and accessories that represent you in the story universe.
+- **Personalized Recommendations**: Get tailored story suggestions based on the reader's age, preferences, and reading level.
+- **Personal Library**: Sign up to save your generated stories and build your own collection of magical adventures.
+- **Multi-Language Support**: Generate and read stories in multiple languages, including English, Spanish, French, German, Italian, and Japanese.
+
+## Getting Started
+
+1.  **Run the App**: `npm run dev` and open `http://localhost:9002`.
+2.  **Explore**: Start by browsing the home page categories.
+3.  **Create**: Go to "Create Story" to let the AI write a brand new adventure for you.
+4.  **Personalize**: Visit the character studio via your profile to customize your hero.
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Styling**: Tailwind CSS & ShadCN UI
+- **Backend & Auth**: Firebase (Firestore, Authentication)
+- **AI**: Google Genkit (Gemini & Veo models)
