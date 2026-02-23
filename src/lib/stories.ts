@@ -1,4 +1,3 @@
-
 import type { ImagePlaceholder } from './placeholder-images';
 import { PlaceHolderImages } from './placeholder-images';
 
@@ -17,8 +16,8 @@ export type StoryNode = {
   id: number;
   text: string;
   imageId: ImagePlaceholder['id'];
-  videoUrl?: string; // Added to support video
-  subtitleUrl?: string; // Added to support subtitles
+  videoUrl?: string;
+  subtitleUrl?: string;
   narration?: string;
   choices?: StoryChoice[];
   minigame?: MiniGame;
@@ -98,7 +97,7 @@ export const stories: Story[] = [
   {
     id: 'unicorn-quest',
     title: "The Island of Lost Light",
-    description: "A new and exciting story will be available here soon. Check back later!",
+    description: "A mysterious island filled with secrets and glowing wonders.",
     ageRange: 'all',
     coverImageId: 'island-of-lost-light-cover',
     characters: ['Aria', 'Sparkle'],
@@ -163,7 +162,7 @@ export const stories: Story[] = [
       2: {
         id: 2,
         text: 'You meet a friendly lion who has lost his courage. He asks for your help to find the Wizard of the Woods.',
-        imageId: 'forest-cover',
+        imageId: 'ruby-red-adventure-cover',
         isEnd: true,
       },
     },
@@ -171,7 +170,7 @@ export const stories: Story[] = [
   {
     id: 'the-fishing-friends',
     title: 'The Fishing Friends',
-    description: 'A new adventure is on its way.',
+    description: 'Two best friends spend a day by the lake and discover something magical.',
     ageRange: 'all',
     coverImageId: 'fishing-friends-cover',
     characters: ['Finn', 'Sam'],
@@ -190,7 +189,7 @@ export const stories: Story[] = [
   {
     id: 'daisy-and-the-giant',
     title: 'Daisy and the Giant',
-    description: 'A new adventure is on its way.',
+    description: 'A brave girl meets a gentle giant in the mountains.',
     ageRange: 'all',
     coverImageId: 'daisy-and-the-giant-cover',
     characters: ['Daisy', 'Grumble'],
@@ -277,7 +276,7 @@ export const stories: Story[] = [
   {
     id: 'the-kind-bus-riders',
     title: 'The Kind Bus Riders',
-    description: 'A new story about kindness is coming soon.',
+    description: 'A story about everyday kindness in the city.',
     ageRange: 'all',
     coverImageId: 'kind-bus-riders-cover',
     characters: ['Milly', 'Bus Driver'],
@@ -296,7 +295,7 @@ export const stories: Story[] = [
   {
     id: 'the-little-fox-and-the-star',
     title: 'The Little Fox and the Star',
-    description: 'A new adventure is on its way.',
+    description: 'Ferdinand the fox wishes on a falling star.',
     ageRange: 'all',
     coverImageId: 'fox-star-cover',
     characters: ['Ferdinand', 'Twinkle'],
@@ -315,7 +314,7 @@ export const stories: Story[] = [
   {
     id: 'tommys-rainbow-journey',
     title: 'Tommy\'s Rainbow Journey',
-    description: 'A new adventure is on its way.',
+    description: 'Tommy travels to the end of a rainbow to find its secret.',
     ageRange: 'all',
     coverImageId: 'tommys-rainbow-journey-cover',
     characters: ['Tommy', 'Rainbow Spirit'],
@@ -334,7 +333,7 @@ export const stories: Story[] = [
   {
     id: 'lunas-time-lantern',
     title: "Luna's Time Lantern",
-    description: 'A new adventure is on its way.',
+    description: 'Luna finds an ancient lantern that can slow down time.',
     ageRange: 'all',
     coverImageId: 'lunas-time-lantern-cover',
     characters: ['Luna', 'Guardian of Time'],
@@ -353,7 +352,7 @@ export const stories: Story[] = [
   {
     id: 'the-little-red-detective',
     title: 'The Little Red Detective',
-    description: 'A new adventure is on its way.',
+    description: 'Rosie solves the mystery of the missing garden gnomes.',
     ageRange: 'all',
     coverImageId: 'the-little-red-detective-cover',
     characters: ['Rosie', 'Barnaby'],
@@ -372,7 +371,7 @@ export const stories: Story[] = [
   {
     id: 'leo-and-bolt',
     title: "Leo and Bolt's Big Idea",
-    description: 'A new adventure is on its way.',
+    description: 'A boy and his robot build a machine that cleans the park.',
     ageRange: 'all',
     coverImageId: 'leo-and-bolt-cover',
     characters: ['Leo', 'Bolt'],
@@ -391,7 +390,7 @@ export const stories: Story[] = [
   {
     id: 'peter-pan-sunken-city',
     title: 'Peter Pan and the Lost Treasure',
-    description: 'A new adventure is on its way.',
+    description: 'Peter Pan and Tinkerbell search for treasure in a sunken city.',
     ageRange: 'all',
     coverImageId: 'peter-pan-sunken-city-cover',
     characters: ['Peter Pan', 'Tinkerbell'],
@@ -410,7 +409,7 @@ export const stories: Story[] = [
   {
     id: 'rios-mountain-journey',
     title: "Rio's Mountain Journey",
-    description: 'A new adventure is on its way.',
+    description: 'Rio climbs the tallest peak to see the world from above.',
     ageRange: 'all',
     coverImageId: 'rios-mountain-journey-cover',
     characters: ['Rio', 'Kaya'],
@@ -428,7 +427,7 @@ export const stories: Story[] = [
   {
     id: 'greece-and-eges-park-adventure',
     title: "Dino Park Adventure",
-    description: 'A new adventure is on its way.',
+    description: 'Two friends discover a park where dinosaurs still roam.',
     ageRange: 'all',
     coverImageId: 'greece-ege-park-adventure-cover',
     characters: ['Greece', 'Ege'],
@@ -446,7 +445,7 @@ export const stories: Story[] = [
   {
     id: 'pistachio-and-sugars-adventure',
     title: "Pistachio and Sugar's Adventure",
-    description: 'A new adventure is on its way.',
+    description: 'Two curious pets set off on a journey to the Treat Forest.',
     ageRange: 'all',
     coverImageId: 'pistachio-and-sugars-adventure-cover',
     characters: ['Pistachio', 'Sugar'],
@@ -465,7 +464,7 @@ export const stories: Story[] = [
   {
     id: 'sparkle-and-the-midnight-mango',
     title: 'Sparkle and the Midnight Mango',
-    description: 'A new adventure is on its way.',
+    description: 'Sparkle the unicorn searches for the rare midnight mango.',
     ageRange: 'all',
     coverImageId: 'sparkle-and-the-midnight-mango-cover',
     characters: ['Sparkle', 'Mango'],
@@ -484,7 +483,7 @@ export const stories: Story[] = [
   {
     id: 'boos-big-discovery',
     title: "Boo's Big Discovery",
-    description: 'A new adventure is on its way.',
+    description: 'A friendly ghost finds a secret room in the old mansion.',
     ageRange: 'all',
     coverImageId: 'boos-big-discovery-cover',
     characters: ['Boo', 'Whisper'],
@@ -502,7 +501,7 @@ export const stories: Story[] = [
   {
     id: 'the-magic-new-year-clock',
     title: 'The Magic New Year Clock',
-    description: 'A new adventure is on its way.',
+    description: 'Tilly helps Father Time fix the New Year clock.',
     ageRange: 'all',
     coverImageId: 'the-magic-new-year-clock-cover',
     characters: ['Tilly', 'Father Time'],
@@ -521,7 +520,7 @@ export const stories: Story[] = [
   {
     id: 'leos-lost-ball',
     title: "Leo's Lost Ball",
-    description: 'A new adventure is on its way.',
+    description: 'Leo and his puppy search high and low for a missing ball.',
     ageRange: 'all',
     coverImageId: 'leos-lost-ball-cover',
     characters: ['Leo', 'Squeaky'],
@@ -540,7 +539,7 @@ export const stories: Story[] = [
   {
     id: 'the-dance-dreamers',
     title: 'The Dance Dreamers',
-    description: 'A new adventure is on its way.',
+    description: 'Two sisters practice hard to perform in the village festival.',
     ageRange: 'all',
     coverImageId: 'the-dance-dreamers-cover',
     characters: ['Mia', 'Chloe'],
@@ -559,7 +558,7 @@ export const stories: Story[] = [
   {
     id: 'leos-kind-race',
     title: "Leo's Kind Race",
-    description: 'A new adventure is on its way.',
+    description: 'Leo learns that helping others is more important than winning.',
     ageRange: 'all',
     coverImageId: 'leos-kind-race-cover',
     characters: ['Leo', 'Zara'],
@@ -578,7 +577,7 @@ export const stories: Story[] = [
   {
     id: 'the-shadow',
     title: 'The Shadow',
-    description: 'A new adventure is on its way.',
+    description: 'A story about overcoming fear of the dark.',
     ageRange: 'all',
     coverImageId: 'the-shadow-cover',
     characters: ['Leo', 'Shadow'],
@@ -597,7 +596,7 @@ export const stories: Story[] = [
   {
     id: 'the-clever-girl-and-the-fox',
     title: 'The Clever Girl and the Fox',
-    description: 'A new adventure is on its way.',
+    description: 'Lily uses her wit to outsmart a tricky fox.',
     ageRange: 'all',
     coverImageId: 'clever-girl-fox-cover',
     characters: ['Lily', 'Foxy'],
@@ -615,7 +614,7 @@ export const stories: Story[] = [
   {
     id: 'clouds-colourful-feelings',
     title: "Cloud's Colourful Feelings",
-    description: 'A new adventure is on its way.',
+    description: 'Two clouds learn to express their emotions through colors.',
     ageRange: 'all',
     coverImageId: 'clouds-colourful-feelings-cover',
     characters: ['Cirrus', 'Cumulus'],
@@ -633,7 +632,7 @@ export const stories: Story[] = [
   {
     id: 'the-cloud-catcher',
     title: 'The Cloud Tailor',
-    description: 'A new adventure is on its way.',
+    description: 'Nina shapes the clouds to tell wonderful stories.',
     ageRange: 'all',
     coverImageId: 'the-cloud-catcher-cover',
     characters: ['Nina', 'Fluffy'],
@@ -652,7 +651,7 @@ export const stories: Story[] = [
   {
     id: 'yanas-sweet-sleep',
     title: "Yana's Sweet Sleep",
-    description: 'A new adventure is on its way.',
+    description: 'Yana travels to the land of dreams with the help of the Dream Sheep.',
     ageRange: 'all',
     coverImageId: 'yanas-sweet-sleep-cover',
     characters: ['Yana', 'Dream Sheep'],
@@ -670,7 +669,7 @@ export const stories: Story[] = [
   {
     id: 'a-new-years-wish',
     title: "A New Year's Wish",
-    description: 'A new adventure is on its way.',
+    description: 'Ayla makes a wish on the first star of the New Year.',
     ageRange: 'all',
     coverImageId: 'new-year-wish-cover',
     characters: ['Ayla', 'Star'],
@@ -689,7 +688,7 @@ export const stories: Story[] = [
   {
     id: 'jahandars-flying-dreams',
     title: "Jahandar's Grand Race",
-    description: 'A new adventure is on its way.',
+    description: 'Jahandar enters the annual Grand Race across the kingdom.',
     ageRange: 'all',
     coverImageId: 'jahandars-flying-dreams-cover',
     characters: ['Jahandar', 'Eagle'],
@@ -708,7 +707,7 @@ export const stories: Story[] = [
   {
     id: 'rapunzels-magical-escape',
     title: "Rapunzel's Magical Great Escape",
-    description: 'A new adventure is on its way.',
+    description: 'Rapunzel plans a daring escape from her tower.',
     ageRange: 'all',
     coverImageId: 'rapunzels-magical-escape-cover',
     characters: ['Rapunzel', 'Flynn'],
@@ -727,7 +726,7 @@ export const stories: Story[] = [
   {
     id: 'the-crystal-bond',
     title: 'The Crystal Bond',
-    description: 'A new adventure is on its way.',
+    description: 'Elara and Zane find a bond through a magical crystal.',
     ageRange: 'all',
     coverImageId: 'the-crystal-bond-cover',
     characters: ['Elara', 'Zane'],
@@ -746,7 +745,7 @@ export const stories: Story[] = [
   {
     id: 'lion-king-kindness',
     title: "The Lion King's Kindness",
-    description: 'A story about a kind lion.',
+    description: 'A story about a kind lion king who rules his land with grace.',
     ageRange: 'all',
     coverImageId: 'lion-king-kindness-cover',
     characters: ['Simba', 'Zazu'],
@@ -764,7 +763,7 @@ export const stories: Story[] = [
   {
     id: 'bunnys-forest-friends',
     title: "Bunny's Forest Friends",
-    description: "A new adventure is on its way.",
+    description: "Benjamin the bunny explores the woods and makes new friends.",
     ageRange: 'all',
     coverImageId: 'bunnys-forest-friends-cover',
     characters: ['Benjamin', 'Hazel'],
@@ -782,7 +781,7 @@ export const stories: Story[] = [
   {
     id: 'tiny-steps-big-fun',
     title: "Tiny Steps, Big Fun",
-    description: "A new adventure is on its way.",
+    description: "Pippin learns to explore the world with curiosity and joy.",
     ageRange: 'all',
     coverImageId: 'tiny-steps-big-fun-cover',
     characters: ['Pippin'],
@@ -801,7 +800,7 @@ export const stories: Story[] = [
   {
     id: 'the-whispering-woods',
     title: 'The Whispering Woods',
-    description: 'A new adventure is on its way.',
+    description: 'Rowan explores the mysterious Whispering Woods.',
     ageRange: 'all',
     coverImageId: 'the-whispering-woods-cover',
     characters: ['Rowan', 'Sprite'],
@@ -839,7 +838,7 @@ export const stories: Story[] = [
     {
     id: 'turtle-ninjas-unite',
     title: 'Turtle Ninjas Unite',
-    description: 'A new adventure is on its way.',
+    description: 'Four turtle ninjas work together to protect their home.',
     ageRange: 'all',
     coverImageId: 'turtle-ninjas-unite-cover',
     characters: ['Leo', 'Raph', 'Mikey', 'Donnie'],
