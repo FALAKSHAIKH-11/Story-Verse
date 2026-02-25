@@ -154,7 +154,7 @@ export default function CreateStoryPage() {
 
   if (story) {
     return (
-        <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 py-8 pt-24 sm:px-6 lg:px-8">
             <Card className="animate-in fade-in duration-500">
                 <CardHeader>
                 <CardTitle className="font-headline tracking-wide text-3xl">
@@ -188,7 +188,7 @@ export default function CreateStoryPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    <div className="container mx-auto px-4 py-8 pt-24 sm:px-6 lg:px-8">
       <div className="text-left mb-8">
         <h1 className="text-4xl md:text-5xl font-bold font-headline text-foreground tracking-tight">
           Create a <span className="text-accent">custom</span> story
@@ -292,5 +292,3 @@ export default function CreateStoryPage() {
     </div>
   );
 }
-
-    

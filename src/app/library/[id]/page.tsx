@@ -1,7 +1,8 @@
+
 'use client';
 
 import { doc } from 'firebase/firestore';
-import { useDoc, useFirestore, useUser } from '@/firebase';
+import { useDoc, useFirestore, useUser, useMemoFirebase } from '@/firebase';
 import { LoaderCircle } from 'lucide-react';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -61,7 +62,7 @@ export default function UserStoryPage() {
     const imageUrl = `https://picsum.photos/seed/${story.title.replace(/\s/g, '-')}/${story.aspectRatio === '16:9' ? 800 : 450}/${story.aspectRatio === '16:9' ? 450 : 800}`;
 
     return (
-        <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 py-8 pt-24 sm:px-6 lg:px-8">
             <Card>
                 <CardHeader>
                     <CardTitle className="font-headline tracking-wide text-3xl">
@@ -92,4 +93,3 @@ export default function UserStoryPage() {
         </div>
     );
 }
-    

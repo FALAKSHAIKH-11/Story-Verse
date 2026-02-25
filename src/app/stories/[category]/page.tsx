@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useParams } from 'next/navigation';
@@ -54,7 +53,7 @@ export default function CategoryPage() {
 
     if (!category) {
         return (
-            <div className="container mx-auto px-4 py-8 text-center">
+            <div className="container mx-auto px-4 py-8 pt-24 text-center">
                 <h1 className="text-2xl font-bold">Category not found</h1>
                 <Button asChild variant="link" className="mt-4">
                     <Link href="/stories">Back to stories</Link>
@@ -64,7 +63,7 @@ export default function CategoryPage() {
     }
 
     return (
-        <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 py-8 pt-24 sm:px-6 lg:px-8">
              <div className="flex items-center mb-8">
                 <Button asChild variant="ghost" size="icon">
                     <Link href="/stories">

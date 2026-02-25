@@ -1,3 +1,4 @@
+
 "use client";
 
 import { CharacterCustomizer } from "@/components/features/character-customizer";
@@ -26,7 +27,7 @@ export default function CustomizePage() {
     }
 
   return (
-    <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
+    <div className="container mx-auto px-4 py-12 pt-24 sm:px-6 lg:px-8">
        <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-bold font-headline text-foreground tracking-tight">
           Create Your Hero
