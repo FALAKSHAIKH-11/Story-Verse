@@ -6,7 +6,7 @@ import { useUser, useFirestore, setDocumentNonBlocking } from "@/firebase";
 import { doc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   CharacterBody, 
   KnightOutfit, 
@@ -27,8 +27,7 @@ import {
   Cloud, 
   Castle, 
   Telescope,
-  Smile,
-  Move
+  Smile
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
