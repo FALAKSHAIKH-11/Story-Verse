@@ -44,12 +44,66 @@ import { generateHeroPortraitAction } from "@/app/actions";
 import Image from "next/image";
 
 const personalities = [
-  { id: 'brave', label: 'Brave', icon: Shield, emoji: '⚔️', tagline: "My sword is my shield, my heart is my compass." },
-  { id: 'funny', label: 'Funny', icon: Smile, emoji: '😄', tagline: "A laugh is the best way to win any battle!" },
-  { id: 'smart', label: 'Smart', icon: Brain, emoji: '🧠', tagline: "A clever mind solves what a sword cannot." },
-  { id: 'kind', label: 'Kind', icon: Star, emoji: '💛', tagline: "Kindness is the strongest magic of all." },
-  { id: 'mysterious', label: 'Mysterious', icon: Telescope, emoji: '🌙', tagline: "The moon knows secrets the sun cannot see." },
-  { id: 'rebel', label: 'Rebel', icon: Flame, emoji: '🔥', tagline: "Rules were meant to be rewritten!" },
+  { 
+    id: 'brave', 
+    label: 'Brave', 
+    icon: Shield, 
+    emoji: '⚔️', 
+    tagline: "My sword is my shield, my heart is my compass.",
+    themeColor: "from-orange-500/10 to-amber-500/5",
+    accentColor: "border-orange-500/30",
+    glowColor: "shadow-orange-500/20"
+  },
+  { 
+    id: 'funny', 
+    label: 'Funny', 
+    icon: Smile, 
+    emoji: '😄', 
+    tagline: "A laugh is the best way to win any battle!",
+    themeColor: "from-yellow-400/10 to-pink-400/5",
+    accentColor: "border-yellow-400/30",
+    glowColor: "shadow-yellow-400/20"
+  },
+  { 
+    id: 'smart', 
+    label: 'Smart', 
+    icon: Brain, 
+    emoji: '🧠', 
+    tagline: "A clever mind solves what a sword cannot.",
+    themeColor: "from-blue-500/10 to-cyan-500/5",
+    accentColor: "border-blue-500/30",
+    glowColor: "shadow-blue-500/20"
+  },
+  { 
+    id: 'kind', 
+    label: 'Kind', 
+    icon: Star, 
+    emoji: '💛', 
+    tagline: "Kindness is the strongest magic of all.",
+    themeColor: "from-yellow-300/10 to-teal-300/5",
+    accentColor: "border-yellow-300/30",
+    glowColor: "shadow-yellow-300/20"
+  },
+  { 
+    id: 'mysterious', 
+    label: 'Mysterious', 
+    icon: Telescope, 
+    emoji: '🌙', 
+    tagline: "The moon knows secrets the sun cannot see.",
+    themeColor: "from-indigo-700/15 to-purple-900/10",
+    accentColor: "border-indigo-500/30",
+    glowColor: "shadow-indigo-500/30"
+  },
+  { 
+    id: 'rebel', 
+    label: 'Rebel', 
+    icon: Flame, 
+    emoji: '🔥', 
+    tagline: "Rules were meant to be rewritten!",
+    themeColor: "from-red-600/15 to-orange-900/10",
+    accentColor: "border-red-600/30",
+    glowColor: "shadow-red-600/30"
+  },
 ];
 
 const colors = [
@@ -117,8 +171,10 @@ export function CharacterCustomizer() {
   const handleRandomize = () => {
     const names = ["Zane", "Nova", "Aria", "Leo", "Luna", "Kai", "Milo", "Sora", "Elara"];
     const randomName = names[Math.floor(Math.random() * names.length)];
+    const randomPersonality = personalities[Math.floor(Math.random() * personalities.length)];
+    
     setHeroName(randomName);
-    setPersonality(personalities[Math.floor(Math.random() * personalities.length)]);
+    setPersonality(randomPersonality);
     setOutfit(outfits[Math.floor(Math.random() * outfits.length)].id);
     setAccessory(accessories[Math.floor(Math.random() * accessories.length)].id);
     setBodyColor(colors[Math.floor(Math.random() * colors.length)].hex);
@@ -193,10 +249,17 @@ export function CharacterCustomizer() {
         <motion.div 
           layout
           className={cn(
-            "relative w-full aspect-square rounded-[3.5rem] shadow-2xl flex flex-col items-center justify-center p-8 overflow-hidden transition-colors duration-700",
-            world.color
+            "relative w-full aspect-square rounded-[3.5rem] shadow-2xl flex flex-col items-center justify-center p-8 overflow-hidden transition-all duration-700",
+            world.color,
+            personality.glowColor
           )}
         >
+          {/* Subtle Background Glow based on personality */}
+          <div className={cn(
+            "absolute inset-0 bg-gradient-to-br transition-all duration-1000 opacity-50",
+            personality.themeColor
+          )} />
+
           {/* AI Portrait Overlay */}
           <AnimatePresence>
             {aiPortrait && (
@@ -242,10 +305,10 @@ export function CharacterCustomizer() {
 
           {/* Hero Content */}
           <div className="absolute top-8 text-center z-20">
-            <motion.h3 key={heroName + personality.label} initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className={cn("text-3xl font-headline drop-shadow-sm", aiPortrait ? "text-white" : "text-foreground")}>
+            <motion.h3 key={heroName + personality.label} initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className={cn("text-3xl font-headline drop-shadow-sm transition-colors", aiPortrait ? "text-white" : "text-foreground")}>
               Meet {heroName} – The {personality.label} {outfit === 'none' ? 'Adventurer' : outfits.find(o => o.id === outfit)?.label}
             </motion.h3>
-            <motion.p key={personality.tagline} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className={cn("text-sm font-subheadline mt-1 italic", aiPortrait ? "text-white/80" : "text-muted-foreground")}>
+            <motion.p key={personality.tagline} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className={cn("text-sm font-subheadline mt-1 italic transition-colors", aiPortrait ? "text-white/80" : "text-muted-foreground")}>
               "{personality.tagline}"
             </motion.p>
           </div>
@@ -307,8 +370,20 @@ export function CharacterCustomizer() {
       </div>
 
       {/* Control Panel (Right) */}
-      <div className="w-full lg:w-1/2 bg-card rounded-[3rem] p-8 shadow-xl border relative overflow-hidden flex flex-col">
-        <div className="flex justify-between items-center mb-8">
+      <motion.div 
+        layout
+        className={cn(
+          "w-full lg:w-1/2 rounded-[3rem] p-8 shadow-xl border relative overflow-hidden flex flex-col transition-all duration-700 bg-card",
+          personality.accentColor
+        )}
+      >
+        {/* Subtle interior glow for controls */}
+        <div className={cn(
+          "absolute inset-0 bg-gradient-to-tr opacity-10 pointer-events-none transition-all duration-1000",
+          personality.themeColor
+        )} />
+
+        <div className="flex justify-between items-center mb-8 relative z-10">
           <div className="flex gap-2">
             {[1, 2, 3, 4].map((i) => (
               <button 
@@ -316,7 +391,7 @@ export function CharacterCustomizer() {
                 onClick={() => setStep(i)}
                 className={cn(
                   "h-10 w-10 rounded-full flex items-center justify-center font-bold transition-all",
-                  step === i ? "bg-primary text-primary-foreground scale-110" : "bg-muted text-muted-foreground hover:bg-muted/80"
+                  step === i ? "bg-primary text-primary-foreground scale-110 shadow-lg" : "bg-muted text-muted-foreground hover:bg-muted/80"
                 )}
               >
                 {i === 1 && <User size={18} />}
@@ -329,7 +404,7 @@ export function CharacterCustomizer() {
           <span className="text-xs font-black uppercase tracking-widest text-muted-foreground">Step {step} of 4</span>
         </div>
 
-        <div className="flex-1">
+        <div className="flex-1 relative z-10">
           <AnimatePresence mode="wait">
             {step === 1 && (
               <motion.div key="step1" initial={{ x: 20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -20, opacity: 0 }} className="space-y-8">
@@ -354,7 +429,9 @@ export function CharacterCustomizer() {
                         }}
                         className={cn(
                           "flex flex-col items-center justify-center p-4 rounded-2xl border-2 transition-all gap-1",
-                          personality.id === p.id ? "bg-primary text-primary-foreground border-primary scale-105" : "bg-background border-muted hover:border-primary/50"
+                          personality.id === p.id 
+                            ? "bg-primary text-primary-foreground border-primary scale-105 shadow-lg" 
+                            : "bg-background border-muted hover:border-primary/50"
                         )}
                       >
                         <span className="text-2xl">{p.emoji}</span>
@@ -380,7 +457,7 @@ export function CharacterCustomizer() {
                         }}
                         className={cn(
                           "flex items-center gap-4 p-4 rounded-2xl border-2 transition-all",
-                          outfit === o.id ? "bg-primary text-primary-foreground border-primary" : "bg-background border-muted"
+                          outfit === o.id ? "bg-primary text-primary-foreground border-primary shadow-md" : "bg-background border-muted"
                         )}
                       >
                         <o.icon size={24} />
@@ -401,7 +478,7 @@ export function CharacterCustomizer() {
                         }}
                         className={cn(
                           "h-12 w-12 rounded-full border-4 transition-all hover:scale-110",
-                          bodyColor === c.hex ? "border-primary" : "border-transparent"
+                          bodyColor === c.hex ? "border-primary shadow-md" : "border-transparent"
                         )}
                         style={{ backgroundColor: c.hex }}
                       />
@@ -420,7 +497,7 @@ export function CharacterCustomizer() {
                         }}
                         className={cn(
                           "p-3 rounded-xl border-2 transition-all text-xs font-bold",
-                          accessory === a.id ? "bg-accent text-accent-foreground border-accent" : "bg-background border-muted"
+                          accessory === a.id ? "bg-accent text-accent-foreground border-accent shadow-md" : "bg-background border-muted"
                         )}
                       >
                         {a.label}
@@ -445,7 +522,7 @@ export function CharacterCustomizer() {
                         }}
                         className={cn(
                           "flex items-center gap-4 p-5 rounded-2xl border-2 transition-all",
-                          power === p.id ? "bg-muted border-primary" : "bg-background border-muted"
+                          power === p.id ? "bg-muted border-primary shadow-md" : "bg-background border-muted"
                         )}
                       >
                         {p.icon ? <p.icon className={cn("h-8 w-8", p.color)} /> : <div className="h-8 w-8 rounded-full border-2 flex items-center justify-center">X</div>}
@@ -463,7 +540,7 @@ export function CharacterCustomizer() {
                         onClick={() => setPose(p.id)}
                         className={cn(
                           "flex items-center gap-2 px-5 py-3 rounded-full border-2 transition-all text-sm font-bold",
-                          pose === p.id ? "bg-primary text-primary-foreground border-primary" : "bg-background border-muted"
+                          pose === p.id ? "bg-primary text-primary-foreground border-primary shadow-md" : "bg-background border-muted"
                         )}
                       >
                         <p.icon size={16} />
@@ -512,7 +589,7 @@ export function CharacterCustomizer() {
           </AnimatePresence>
         </div>
 
-        <div className="pt-8 flex justify-between">
+        <div className="pt-8 flex justify-between relative z-10">
            <Button 
              variant="ghost" 
              disabled={step === 1} 
@@ -524,20 +601,20 @@ export function CharacterCustomizer() {
            {step < 4 ? (
              <Button 
                onClick={() => setStep(step + 1)}
-               className="rounded-xl font-bold px-8 bg-primary"
+               className="rounded-xl font-bold px-8 bg-primary shadow-lg"
              >
                Next Section
              </Button>
            ) : (
              <Button 
                onClick={handleSave}
-               className="rounded-xl font-bold px-8 bg-primary animate-pulse"
+               className="rounded-xl font-bold px-8 bg-primary animate-pulse shadow-lg"
              >
                Finalize Legend
              </Button>
            )}
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
