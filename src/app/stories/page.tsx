@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -62,7 +61,7 @@ export default function HomePage() {
   );
 
   return (
-    <div className="flex flex-col gap-8 md:gap-12 py-8 pt-20">
+    <div className="flex flex-col gap-8 md:gap-12 py-8 pt-24 pb-24">
       <div className="-mx-4">
         <Carousel
           plugins={[mainCarouselPlugin.current]}

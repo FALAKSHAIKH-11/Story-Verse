@@ -19,6 +19,15 @@ STORY VERSE is an interactive, AI-driven storytelling app designed to spark imag
 3.  **Create**: Go to "Create Story" to let the AI write a brand new adventure for you.
 4.  **Personalize**: Visit the character studio via your profile to customize your hero.
 
+## Troubleshooting
+
+### `auth/operation-not-allowed` Error
+If you see this error when signing up or logging in, it means the Authentication providers are not yet enabled in your Firebase Project.
+1. Go to the [Firebase Console](https://console.firebase.google.com/).
+2. Select your project.
+3. Go to **Build > Authentication > Sign-in method**.
+4. Click **Add new provider** and enable **Email/Password** and **Google**.
+
 ## Technical Documentation
 
 Detailed technical information about the architecture, AI flows, and data structure can be found in `docs/TECHNICAL_OVERVIEW.md`.
