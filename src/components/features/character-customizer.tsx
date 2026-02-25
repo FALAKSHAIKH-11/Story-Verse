@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -50,29 +51,29 @@ const personalities = [
     icon: Shield, 
     emoji: '⚔️', 
     tagline: "My sword is my shield, my heart is my compass.",
-    themeColor: "from-orange-500/10 to-amber-500/5",
-    accentColor: "border-orange-500/30",
-    glowColor: "shadow-orange-500/20"
+    themeColor: "from-orange-500/20 to-amber-500/10",
+    accentColor: "border-orange-500/40",
+    glowColor: "shadow-orange-500/30"
   },
   { 
     id: 'funny', 
     label: 'Funny', 
     icon: Smile, 
     emoji: '😄', 
-    tagline: "A laugh is the best way to win any battle!",
-    themeColor: "from-yellow-400/10 to-pink-400/5",
-    accentColor: "border-yellow-400/30",
-    glowColor: "shadow-yellow-400/20"
+    tagline: "Saving the world... after snacks!",
+    themeColor: "from-yellow-400/20 to-pink-400/10",
+    accentColor: "border-yellow-400/40",
+    glowColor: "shadow-yellow-400/30"
   },
   { 
     id: 'smart', 
     label: 'Smart', 
     icon: Brain, 
     emoji: '🧠', 
-    tagline: "A clever mind solves what a sword cannot.",
-    themeColor: "from-blue-500/10 to-cyan-500/5",
-    accentColor: "border-blue-500/30",
-    glowColor: "shadow-blue-500/20"
+    tagline: "Brains win battles.",
+    themeColor: "from-blue-500/20 to-cyan-500/10",
+    accentColor: "border-blue-500/40",
+    glowColor: "shadow-blue-500/30"
   },
   { 
     id: 'kind', 
@@ -80,9 +81,9 @@ const personalities = [
     icon: Star, 
     emoji: '💛', 
     tagline: "Kindness is the strongest magic of all.",
-    themeColor: "from-yellow-300/10 to-teal-300/5",
-    accentColor: "border-yellow-300/30",
-    glowColor: "shadow-yellow-300/20"
+    themeColor: "from-yellow-300/20 to-teal-300/10",
+    accentColor: "border-yellow-300/40",
+    glowColor: "shadow-yellow-300/30"
   },
   { 
     id: 'mysterious', 
@@ -90,9 +91,9 @@ const personalities = [
     icon: Telescope, 
     emoji: '🌙', 
     tagline: "The moon knows secrets the sun cannot see.",
-    themeColor: "from-indigo-700/15 to-purple-900/10",
-    accentColor: "border-indigo-500/30",
-    glowColor: "shadow-indigo-500/30"
+    themeColor: "from-indigo-700/20 to-purple-900/15",
+    accentColor: "border-indigo-500/40",
+    glowColor: "shadow-indigo-500/40"
   },
   { 
     id: 'rebel', 
@@ -100,9 +101,9 @@ const personalities = [
     icon: Flame, 
     emoji: '🔥', 
     tagline: "Rules were meant to be rewritten!",
-    themeColor: "from-red-600/15 to-orange-900/10",
-    accentColor: "border-red-600/30",
-    glowColor: "shadow-red-600/30"
+    themeColor: "from-red-600/20 to-orange-900/15",
+    accentColor: "border-red-600/40",
+    glowColor: "shadow-red-600/40"
   },
 ];
 
@@ -256,7 +257,7 @@ export function CharacterCustomizer() {
         >
           {/* Subtle Background Glow based on personality */}
           <div className={cn(
-            "absolute inset-0 bg-gradient-to-br transition-all duration-1000 opacity-50",
+            "absolute inset-0 bg-gradient-to-br transition-all duration-1000 opacity-60",
             personality.themeColor
           )} />
 
