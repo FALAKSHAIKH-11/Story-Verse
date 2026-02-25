@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useUser, useFirestore, setDocumentNonBlocking } from "@/firebase";
 import { doc } from "firebase/firestore";
@@ -25,7 +25,7 @@ import {
   CheckCircle2, 
   Palette, 
   Flame, 
-  Cloud, 
+  Leaf, 
   Castle, 
   Telescope,
   Smile,
@@ -33,13 +33,15 @@ import {
   HandMetal,
   Sword,
   Brain,
-  Leaf,
   Globe,
   Star,
   User,
-  Quote
+  LoaderCircle,
+  WandSparkles
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { generateHeroPortraitAction } from "@/app/actions";
+import Image from "next/image";
 
 const personalities = [
   { id: 'brave', label: 'Brave', icon: Shield, emoji: '⚔️', tagline: "My sword is my shield, my heart is my compass." },
@@ -100,20 +102,21 @@ export function CharacterCustomizer() {
   const [outfit, setOutfit] = useState("none");
   const [accessory, setAccessory] = useState("none");
   const [bodyColor, setBodyColor] = useState(colors[0].hex);
-  const [outfitColor, setOutfitColor] = useState("#C0C0C0");
   const [pose, setPose] = useState("idle");
   const [power, setPower] = useState("none");
   const [world, setWorld] = useState(worlds[0]);
   const [backstory, setBackstory] = useState("");
   const [isSaving, setIsSaving] = useState(false);
-  const [isGenerating, setIsGenerating] = useState(false);
+  const [isGeneratingPortrait, setIsGeneratingPortrait] = useState(false);
+  const [aiPortrait, setAiPortrait] = useState<string | null>(null);
 
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
 
   const handleRandomize = () => {
-    const randomName = ["Zane", "Nova", "Aria", "Leo", "Luna", "Kai", "Milo"][Math.floor(Math.random() * 7)];
+    const names = ["Zane", "Nova", "Aria", "Leo", "Luna", "Kai", "Milo", "Sora", "Elara"];
+    const randomName = names[Math.floor(Math.random() * names.length)];
     setHeroName(randomName);
     setPersonality(personalities[Math.floor(Math.random() * personalities.length)]);
     setOutfit(outfits[Math.floor(Math.random() * outfits.length)].id);
@@ -122,21 +125,29 @@ export function CharacterCustomizer() {
     setPose(poses[Math.floor(Math.random() * poses.length)].id);
     setPower(powers[Math.floor(Math.random() * powers.length)].id);
     setWorld(worlds[Math.floor(Math.random() * worlds.length)]);
-    toast({ title: "Magic Roll!", description: "A random hero has appeared!" });
+    setAiPortrait(null);
+    toast({ title: "Magic Roll!", description: "A new hero has appeared!" });
   };
 
-  const handleGenerateBackstory = () => {
-    setIsGenerating(true);
-    const origins = [
-      "Once a humble explorer from the edge of the world, now a protector of ancient realms.",
-      "Gifted with mysterious powers during a solar eclipse, they now seek to bring balance to the kingdom.",
-      "After discovering a lost artifact in the depths of the library, their life was changed forever.",
-      "Raised by mountain spirits, they carry the wisdom of the earth in every step they take."
-    ];
-    setTimeout(() => {
-      setBackstory(origins[Math.floor(Math.random() * origins.length)]);
-      setIsGenerating(false);
-    }, 800);
+  const handleGeneratePortrait = async () => {
+    setIsGeneratingPortrait(true);
+    const result = await generateHeroPortraitAction({
+      name: heroName,
+      personality: personality.label,
+      outfit: outfits.find(o => o.id === outfit)?.label || outfit,
+      accessory: accessories.find(a => a.id === accessory)?.label || accessory,
+      color: bodyColor,
+      power: powers.find(p => p.id === power)?.label || power,
+      world: world.label,
+    });
+
+    if (result.success) {
+      setAiPortrait(result.data.imageUrl);
+      toast({ title: "Magic Manifested!", description: `${heroName} has been brought to life!` });
+    } else {
+      toast({ variant: "destructive", title: "Magic Failed", description: result.error });
+    }
+    setIsGeneratingPortrait(false);
   };
 
   const handleSave = () => {
@@ -155,12 +166,13 @@ export function CharacterCustomizer() {
       power,
       world: world.id,
       backstory,
+      aiPortrait,
       updatedAt: new Date().toISOString()
     }, { merge: true });
 
     setTimeout(() => {
       setIsSaving(false);
-      toast({ title: "Hero Saved!", description: `${heroName} is ready for adventure.` });
+      toast({ title: "Hero Saved!", description: `${heroName} is saved to your legend.` });
     }, 600);
   };
 
@@ -185,16 +197,39 @@ export function CharacterCustomizer() {
             world.color
           )}
         >
-          {/* Dynamic Backgrounds */}
+          {/* AI Portrait Overlay */}
           <AnimatePresence>
-            {world.decoration === 'stars' && (
+            {aiPortrait && (
+              <motion.div 
+                initial={{ opacity: 0, scale: 1.1 }} 
+                animate={{ opacity: 1, scale: 1 }} 
+                exit={{ opacity: 0 }}
+                className="absolute inset-0 z-30"
+              >
+                <Image src={aiPortrait} alt="AI Portrait" fill className="object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <Button 
+                  variant="secondary" 
+                  size="sm" 
+                  className="absolute top-6 right-6 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur"
+                  onClick={() => setAiPortrait(null)}
+                >
+                  Edit Hero
+                </Button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Real-time Decorations */}
+          <AnimatePresence>
+            {!aiPortrait && world.decoration === 'stars' && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0">
                 {[...Array(30)].map((_, i) => (
                   <motion.div key={i} className="absolute bg-white rounded-full" style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%`, width: Math.random() * 3, height: Math.random() * 3 }} animate={{ opacity: [0.2, 1, 0.2] }} transition={{ duration: 2 + Math.random() * 3, repeat: Infinity, delay: Math.random() * 5 }} />
                 ))}
               </motion.div>
             )}
-            {world.decoration === 'forest' && (
+            {!aiPortrait && world.decoration === 'forest' && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0">
                 {[...Array(6)].map((_, i) => (
                   <motion.div key={i} className="absolute text-emerald-800/20" style={{ left: `${15 * i}%`, bottom: '-10%' }} animate={{ y: [0, -10, 0] }} transition={{ duration: 4, repeat: Infinity, delay: i * 0.5 }}>
@@ -207,35 +242,49 @@ export function CharacterCustomizer() {
 
           {/* Hero Content */}
           <div className="absolute top-8 text-center z-20">
-            <motion.h3 key={heroName + personality.label} initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="text-3xl font-headline text-foreground drop-shadow-sm">
-              Meet {heroName} – The {personality.label} {outfit === 'none' ? 'Adventurer' : outfit.charAt(0).toUpperCase() + outfit.slice(1)}
+            <motion.h3 key={heroName + personality.label} initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className={cn("text-3xl font-headline drop-shadow-sm", aiPortrait ? "text-white" : "text-foreground")}>
+              Meet {heroName} – The {personality.label} {outfit === 'none' ? 'Adventurer' : outfits.find(o => o.id === outfit)?.label}
             </motion.h3>
-            <motion.p key={personality.tagline} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-sm font-subheadline text-muted-foreground mt-1 italic">
+            <motion.p key={personality.tagline} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className={cn("text-sm font-subheadline mt-1 italic", aiPortrait ? "text-white/80" : "text-muted-foreground")}>
               "{personality.tagline}"
             </motion.p>
           </div>
 
-          <motion.div 
-            key={`${outfit}-${accessory}-${bodyColor}-${pose}-${power}`}
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="relative w-72 h-80 z-10"
-          >
-            <AnimatePresence mode="popLayout">
-              {outfit === 'superhero' && <SuperheroCape key="cape" />}
-              <CharacterBody key="body" color={bodyColor} pose={pose} />
-              {outfit === 'knight' && <KnightOutfit key="knight" />}
-              {outfit === 'adventurer' && <AdventurerOutfit key="adventurer" />}
-              {accessory === 'wizard-hat' && <WizardHat key="wizard" />}
-              {accessory === 'goggles' && <Goggles key="goggles" />}
-              <PowerEffect key="power" type={power} />
-            </AnimatePresence>
-          </motion.div>
+          {!aiPortrait && (
+            <motion.div 
+              key={`${outfit}-${accessory}-${bodyColor}-${pose}-${power}`}
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              className="relative w-72 h-80 z-10"
+            >
+              <AnimatePresence mode="popLayout">
+                {outfit === 'superhero' && <SuperheroCape key="cape" />}
+                <CharacterBody key="body" color={bodyColor} pose={pose} />
+                {outfit === 'knight' && <KnightOutfit key="knight" />}
+                {outfit === 'adventurer' && <AdventurerOutfit key="adventurer" />}
+                {accessory === 'wizard-hat' && <WizardHat key="wizard" />}
+                {accessory === 'goggles' && <Goggles key="goggles" />}
+                <PowerEffect key="power" type={power} />
+              </AnimatePresence>
+            </motion.div>
+          )}
+
+          <div className="absolute bottom-6 left-6 flex gap-2 z-40">
+            <Button 
+              variant="secondary" 
+              className="rounded-full h-12 px-6 shadow-xl bg-accent hover:bg-accent/90 text-accent-foreground font-bold"
+              onClick={handleGeneratePortrait}
+              disabled={isGeneratingPortrait}
+            >
+              {isGeneratingPortrait ? <LoaderCircle className="animate-spin mr-2" /> : <WandSparkles className="mr-2 h-5 w-5" />}
+              {aiPortrait ? "Regenerate Art" : "Bring to Life"}
+            </Button>
+          </div>
 
           <Button 
             variant="ghost" 
             size="icon" 
-            className="absolute bottom-6 right-6 bg-white/20 hover:bg-white/40 rounded-full h-12 w-12"
+            className="absolute bottom-6 right-6 bg-white/20 hover:bg-white/40 rounded-full h-12 w-12 z-40"
             onClick={handleRandomize}
           >
             <Dices size={24} />
@@ -249,7 +298,7 @@ export function CharacterCustomizer() {
             variant="default"
             className="h-14 text-lg rounded-2xl shadow-xl bg-primary hover:bg-primary/90"
           >
-            {isSaving ? <Sparkles className="animate-spin" /> : <><CheckCircle2 className="mr-2" /> Save Hero</>}
+            {isSaving ? <LoaderCircle className="animate-spin" /> : <><CheckCircle2 className="mr-2" /> Save Hero</>}
           </Button>
           <Button variant="outline" className="h-14 text-lg rounded-2xl">
             <HandMetal className="mr-2" /> Share
@@ -299,7 +348,10 @@ export function CharacterCustomizer() {
                     {personalities.map((p) => (
                       <button
                         key={p.id}
-                        onClick={() => setPersonality(p)}
+                        onClick={() => {
+                          setPersonality(p);
+                          setAiPortrait(null);
+                        }}
                         className={cn(
                           "flex flex-col items-center justify-center p-4 rounded-2xl border-2 transition-all gap-1",
                           personality.id === p.id ? "bg-primary text-primary-foreground border-primary scale-105" : "bg-background border-muted hover:border-primary/50"
@@ -322,7 +374,10 @@ export function CharacterCustomizer() {
                     {outfits.map((o) => (
                       <button
                         key={o.id}
-                        onClick={() => setOutfit(o.id)}
+                        onClick={() => {
+                          setOutfit(o.id);
+                          setAiPortrait(null);
+                        }}
                         className={cn(
                           "flex items-center gap-4 p-4 rounded-2xl border-2 transition-all",
                           outfit === o.id ? "bg-primary text-primary-foreground border-primary" : "bg-background border-muted"
@@ -340,7 +395,10 @@ export function CharacterCustomizer() {
                     {colors.map((c) => (
                       <button
                         key={c.id}
-                        onClick={() => setBodyColor(c.hex)}
+                        onClick={() => {
+                          setBodyColor(c.hex);
+                          setAiPortrait(null);
+                        }}
                         className={cn(
                           "h-12 w-12 rounded-full border-4 transition-all hover:scale-110",
                           bodyColor === c.hex ? "border-primary" : "border-transparent"
@@ -356,7 +414,10 @@ export function CharacterCustomizer() {
                     {accessories.map((a) => (
                       <button
                         key={a.id}
-                        onClick={() => setAccessory(a.id)}
+                        onClick={() => {
+                          setAccessory(a.id);
+                          setAiPortrait(null);
+                        }}
                         className={cn(
                           "p-3 rounded-xl border-2 transition-all text-xs font-bold",
                           accessory === a.id ? "bg-accent text-accent-foreground border-accent" : "bg-background border-muted"
@@ -378,7 +439,10 @@ export function CharacterCustomizer() {
                     {powers.map((p) => (
                       <button
                         key={p.id}
-                        onClick={() => setPower(p.id)}
+                        onClick={() => {
+                          setPower(p.id);
+                          setAiPortrait(null);
+                        }}
                         className={cn(
                           "flex items-center gap-4 p-5 rounded-2xl border-2 transition-all",
                           power === p.id ? "bg-muted border-primary" : "bg-background border-muted"
@@ -419,7 +483,10 @@ export function CharacterCustomizer() {
                     {worlds.map((w) => (
                       <button
                         key={w.id}
-                        onClick={() => setWorld(w)}
+                        onClick={() => {
+                          setWorld(w);
+                          setAiPortrait(null);
+                        }}
                         className={cn(
                           "flex flex-col items-center justify-center p-6 rounded-3xl border-2 transition-all gap-2",
                           world.id === w.id ? "bg-muted border-primary scale-105 shadow-lg" : "bg-background border-muted"
@@ -432,23 +499,13 @@ export function CharacterCustomizer() {
                   </div>
                 </div>
                 <div className="space-y-4">
-                  <div className="flex justify-between items-center">
-                    <label className="text-lg font-bold">Mini Backstory</label>
-                    <Button variant="ghost" size="sm" onClick={handleGenerateBackstory} disabled={isGenerating}>
-                      <Sparkles size={14} className="mr-1" /> Re-roll
-                    </Button>
-                  </div>
-                  <div className="p-6 rounded-3xl bg-muted/50 border-2 border-dashed border-muted min-h-[100px] flex items-center justify-center text-center">
-                    {isGenerating ? (
-                      <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1 }}><Sparkles /></motion.div>
-                    ) : backstory ? (
-                      <p className="text-sm font-subheadline italic leading-relaxed text-muted-foreground">
-                        {backstory}
-                      </p>
-                    ) : (
-                      <Button variant="secondary" onClick={handleGenerateBackstory}>✨ Generate Origin Story</Button>
-                    )}
-                  </div>
+                   <label className="text-lg font-bold">Hero's Origin</label>
+                   <textarea 
+                    value={backstory}
+                    onChange={(e) => setBackstory(e.target.value)}
+                    placeholder="Tell us where your hero came from..."
+                    className="w-full h-24 p-4 rounded-2xl bg-muted/50 border-2 focus:ring-primary text-sm italic"
+                   />
                 </div>
               </motion.div>
             )}
@@ -476,7 +533,7 @@ export function CharacterCustomizer() {
                onClick={handleSave}
                className="rounded-xl font-bold px-8 bg-primary animate-pulse"
              >
-               Finalize Hero
+               Finalize Legend
              </Button>
            )}
         </div>

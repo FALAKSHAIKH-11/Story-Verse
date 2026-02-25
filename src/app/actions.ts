@@ -1,4 +1,3 @@
-
 "use server";
 
 import {
@@ -11,9 +10,13 @@ import {
   type PersonalizedStoryRecommendationsInput,
   type PersonalizedStoryRecommendationsOutput,
 } from "@/ai/flows/personalized-story-recommendations";
+import {
+  generateHeroPortrait,
+  type GenerateHeroInput,
+  type GenerateHeroOutput,
+} from '@/ai/flows/generate-hero-portrait';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { collection, serverTimestamp } from 'firebase/firestore';
-import { getFirestore } from 'firebase/firestore';
 import { initializeFirebase } from '@/firebase';
 import { generateVideo, type GenerateVideoInput, type GenerateVideoOutput } from '@/ai/flows/generate-video';
 
@@ -25,7 +28,6 @@ export async function getPersonalizedRecommendations(
     return { success: true, data: recommendations };
   } catch (e) {
     console.error(e);
-    // It's better to return a generic error message to the client
     return { success: false, error: "Sorry, we couldn't get recommendations at this time. Please try again later." };
   }
 }
@@ -39,7 +41,6 @@ export async function generateStoryAction(
     const storyOutput = await generateStory(input);
 
     if (input.userId) {
-      // Non-blocking write to Firestore
       const { firestore } = initializeFirebase();
       const userStoriesRef = collection(firestore, 'users', input.userId, 'userStories');
       addDocumentNonBlocking(userStoriesRef, {
@@ -54,7 +55,6 @@ export async function generateStoryAction(
     return { success: true, data: storyOutput };
   } catch (e) {
     console.error(e);
-    // It's better to return a generic error message to the client
     return { success: false, error: "Sorry, we couldn't generate a story at this time. Please try again later." };
   }
 }
@@ -68,5 +68,17 @@ export async function generateVideoAction(
   } catch (e: any) {
     console.error(e);
     return { success: false, error: e.message || "Sorry, we couldn't generate a video at this time. Please try again later." };
+  }
+}
+
+export async function generateHeroPortraitAction(
+  input: GenerateHeroInput
+): Promise<{ success: true; data: GenerateHeroOutput } | { success: false; error: string }> {
+  try {
+    const portraitOutput = await generateHeroPortrait(input);
+    return { success: true, data: portraitOutput };
+  } catch (e: any) {
+    console.error(e);
+    return { success: false, error: e.message || "The magic failed to manifest. Please try again." };
   }
 }
