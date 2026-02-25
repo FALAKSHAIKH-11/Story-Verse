@@ -1,12 +1,11 @@
-
 "use client";
 
 import { CharacterCustomizer } from "@/components/features/character-customizer";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useUser } from "@/firebase";
-import { LoaderCircle } from "lucide-react";
+import { LoaderCircle, Sparkles } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { motion } from "framer-motion";
 
 export default function CustomizePage() {
     const { user, isUserLoading } = useUser();
@@ -27,21 +26,38 @@ export default function CustomizePage() {
     }
 
   return (
-    <div className="container mx-auto px-4 py-12 pt-24 sm:px-6 lg:px-8">
-       <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold font-headline text-foreground tracking-tight">
-          Create Your Hero
-        </h1>
-        <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-          Make the main character your own! Your hero will appear in the stories you read.
-        </p>
-      </div>
+    <div className="min-h-screen bg-background pt-24 pb-32">
+       <div className="container mx-auto px-4">
+        <header className="text-center mb-12">
+          <motion.div
+            initial={{ y: -20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-bold mb-4"
+          >
+            <Sparkles size={16} />
+            HERO STUDIO
+          </motion.div>
+          <motion.h1 
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className="text-5xl md:text-7xl font-bold font-headline text-foreground tracking-tight"
+          >
+            Create Your <span className="text-accent">Hero</span>
+          </motion.h1>
+          <motion.p 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="mt-6 max-w-2xl mx-auto text-xl text-muted-foreground font-subheadline"
+          >
+            Choose your outfit and accessories to get ready for your magical journey!
+          </motion.p>
+        </header>
 
-      <Card className="max-w-4xl mx-auto">
-        <CardContent className="p-2 sm:p-6">
+        <div className="max-w-6xl mx-auto">
             <CharacterCustomizer />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }
