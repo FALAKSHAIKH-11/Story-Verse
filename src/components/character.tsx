@@ -1,4 +1,4 @@
-// This file contains expanded SVG components for character customization.
+// This file contains expanded SVG components for character customization with advanced animations.
 import { motion, AnimatePresence } from "framer-motion";
 
 interface CharacterProps {

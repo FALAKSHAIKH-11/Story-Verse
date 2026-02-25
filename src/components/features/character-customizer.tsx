@@ -51,9 +51,9 @@ const personalities = [
     icon: Shield, 
     emoji: '⚔️', 
     tagline: "My sword is my shield, my heart is my compass.",
-    themeColor: "from-orange-500/20 to-amber-500/10",
+    themeColor: "from-orange-500/30 to-amber-500/10",
     accentColor: "border-orange-500/40",
-    glowColor: "shadow-orange-500/30"
+    glowColor: "shadow-orange-500/40"
   },
   { 
     id: 'funny', 
@@ -61,9 +61,9 @@ const personalities = [
     icon: Smile, 
     emoji: '😄', 
     tagline: "Saving the world... after snacks!",
-    themeColor: "from-yellow-400/20 to-pink-400/10",
+    themeColor: "from-yellow-400/30 to-pink-400/10",
     accentColor: "border-yellow-400/40",
-    glowColor: "shadow-yellow-400/30"
+    glowColor: "shadow-yellow-400/40"
   },
   { 
     id: 'smart', 
@@ -71,9 +71,9 @@ const personalities = [
     icon: Brain, 
     emoji: '🧠', 
     tagline: "Brains win battles.",
-    themeColor: "from-blue-500/20 to-cyan-500/10",
+    themeColor: "from-blue-500/30 to-cyan-500/10",
     accentColor: "border-blue-500/40",
-    glowColor: "shadow-blue-500/30"
+    glowColor: "shadow-blue-500/40"
   },
   { 
     id: 'kind', 
@@ -81,9 +81,9 @@ const personalities = [
     icon: Star, 
     emoji: '💛', 
     tagline: "Kindness is the strongest magic of all.",
-    themeColor: "from-yellow-300/20 to-teal-300/10",
+    themeColor: "from-yellow-300/30 to-teal-300/10",
     accentColor: "border-yellow-300/40",
-    glowColor: "shadow-yellow-300/30"
+    glowColor: "shadow-yellow-300/40"
   },
   { 
     id: 'mysterious', 
@@ -91,9 +91,9 @@ const personalities = [
     icon: Telescope, 
     emoji: '🌙', 
     tagline: "The moon knows secrets the sun cannot see.",
-    themeColor: "from-indigo-700/20 to-purple-900/15",
+    themeColor: "from-indigo-700/30 to-purple-900/15",
     accentColor: "border-indigo-500/40",
-    glowColor: "shadow-indigo-500/40"
+    glowColor: "shadow-indigo-500/50"
   },
   { 
     id: 'rebel', 
@@ -101,9 +101,9 @@ const personalities = [
     icon: Flame, 
     emoji: '🔥', 
     tagline: "Rules were meant to be rewritten!",
-    themeColor: "from-red-600/20 to-orange-900/15",
+    themeColor: "from-red-600/30 to-orange-900/15",
     accentColor: "border-red-600/40",
-    glowColor: "shadow-red-600/40"
+    glowColor: "shadow-red-600/50"
   },
 ];
 
@@ -131,10 +131,10 @@ const powers = [
 ];
 
 const worlds = [
-  { id: 'fantasy', label: 'Fantasy Kingdom', color: 'bg-amber-50', icon: Castle, decoration: 'forest' },
-  { id: 'space', label: 'Infinite Space', color: 'bg-slate-900', icon: Telescope, decoration: 'stars' },
-  { id: 'jungle', label: 'Wild Jungle', color: 'bg-emerald-50', icon: Leaf, decoration: 'vines' },
-  { id: 'cyberpunk', label: 'Neon City', color: 'bg-indigo-950', icon: Zap, decoration: 'neon' },
+  { id: 'fantasy', label: 'Fantasy Kingdom', color: "bg-amber-50", icon: Castle, decoration: 'forest' },
+  { id: 'space', label: 'Infinite Space', color: "bg-slate-900", icon: Telescope, decoration: 'stars' },
+  { id: 'jungle', label: 'Wild Jungle', color: "bg-emerald-50", icon: Leaf, decoration: 'vines' },
+  { id: 'cyberpunk', label: 'Neon City', color: "bg-indigo-950", icon: Zap, decoration: 'neon' },
 ];
 
 const outfits = [
@@ -255,7 +255,7 @@ export function CharacterCustomizer() {
             personality.glowColor
           )}
         >
-          {/* Subtle Background Glow based on personality */}
+          {/* Personality Theme Overlay */}
           <div className={cn(
             "absolute inset-0 bg-gradient-to-br transition-all duration-1000 opacity-60",
             personality.themeColor
@@ -284,32 +284,67 @@ export function CharacterCustomizer() {
             )}
           </AnimatePresence>
 
-          {/* Real-time Decorations */}
+          {/* Animated Background Decorations */}
           <AnimatePresence>
             {!aiPortrait && world.decoration === 'stars' && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0">
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 pointer-events-none">
                 {[...Array(30)].map((_, i) => (
-                  <motion.div key={i} className="absolute bg-white rounded-full" style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%`, width: Math.random() * 3, height: Math.random() * 3 }} animate={{ opacity: [0.2, 1, 0.2] }} transition={{ duration: 2 + Math.random() * 3, repeat: Infinity, delay: Math.random() * 5 }} />
+                  <motion.div 
+                    key={i} 
+                    className="absolute bg-white rounded-full" 
+                    style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%`, width: Math.random() * 3, height: Math.random() * 3 }} 
+                    animate={{ opacity: [0.2, 1, 0.2], scale: [1, 1.5, 1] }} 
+                    transition={{ duration: 2 + Math.random() * 3, repeat: Infinity, delay: Math.random() * 5 }} 
+                  />
                 ))}
               </motion.div>
             )}
             {!aiPortrait && world.decoration === 'forest' && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0">
-                {[...Array(6)].map((_, i) => (
-                  <motion.div key={i} className="absolute text-emerald-800/20" style={{ left: `${15 * i}%`, bottom: '-10%' }} animate={{ y: [0, -10, 0] }} transition={{ duration: 4, repeat: Infinity, delay: i * 0.5 }}>
-                    <Leaf size={100 + i * 20} />
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 pointer-events-none overflow-hidden">
+                {[...Array(8)].map((_, i) => (
+                  <motion.div 
+                    key={i} 
+                    className="absolute text-emerald-800/20" 
+                    style={{ left: `${12.5 * i}%`, bottom: '-5%' }} 
+                    animate={{ y: [0, -20, 0], rotate: [0, 5, 0] }} 
+                    transition={{ duration: 5 + Math.random() * 2, repeat: Infinity, delay: i * 0.5 }}
+                  >
+                    <Leaf size={120 + Math.random() * 40} />
                   </motion.div>
+                ))}
+              </motion.div>
+            )}
+            {!aiPortrait && world.decoration === 'neon' && (
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 pointer-events-none">
+                {[...Array(5)].map((_, i) => (
+                  <motion.div 
+                    key={i} 
+                    className="absolute bg-cyan-400/20 blur-xl rounded-full" 
+                    style={{ left: `${Math.random() * 80}%`, top: `${Math.random() * 80}%`, width: '100px', height: '100px' }} 
+                    animate={{ opacity: [0.1, 0.4, 0.1], scale: [1, 1.2, 1] }} 
+                    transition={{ duration: 3, repeat: Infinity, delay: i * 0.7 }} 
+                  />
                 ))}
               </motion.div>
             )}
           </AnimatePresence>
 
           {/* Hero Content */}
-          <div className="absolute top-8 text-center z-20">
-            <motion.h3 key={heroName + personality.label} initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className={cn("text-3xl font-headline drop-shadow-sm transition-colors", aiPortrait ? "text-white" : "text-foreground")}>
-              Meet {heroName} – The {personality.label} {outfit === 'none' ? 'Adventurer' : outfits.find(o => o.id === outfit)?.label}
+          <div className="absolute top-8 text-center z-20 w-full px-4">
+            <motion.h3 
+              key={heroName + personality.label} 
+              initial={{ y: -10, opacity: 0 }} 
+              animate={{ y: 0, opacity: 1 }} 
+              className={cn("text-3xl font-headline drop-shadow-sm transition-colors", aiPortrait ? "text-white" : "text-foreground")}
+            >
+              Meet {heroName} – The {personality.label} {outfits.find(o => o.id === outfit)?.label || 'Adventurer'}
             </motion.h3>
-            <motion.p key={personality.tagline} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className={cn("text-sm font-subheadline mt-1 italic transition-colors", aiPortrait ? "text-white/80" : "text-muted-foreground")}>
+            <motion.p 
+              key={personality.tagline} 
+              initial={{ opacity: 0 }} 
+              animate={{ opacity: 1 }} 
+              className={cn("text-sm font-subheadline mt-1 italic transition-colors", aiPortrait ? "text-white/80" : "text-muted-foreground")}
+            >
               "{personality.tagline}"
             </motion.p>
           </div>
@@ -378,7 +413,7 @@ export function CharacterCustomizer() {
           personality.accentColor
         )}
       >
-        {/* Subtle interior glow for controls */}
+        {/* Subtle interior personality glow */}
         <div className={cn(
           "absolute inset-0 bg-gradient-to-tr opacity-10 pointer-events-none transition-all duration-1000",
           personality.themeColor
@@ -405,10 +440,16 @@ export function CharacterCustomizer() {
           <span className="text-xs font-black uppercase tracking-widest text-muted-foreground">Step {step} of 4</span>
         </div>
 
-        <div className="flex-1 relative z-10">
+        <div className="flex-1 relative z-10 min-h-[400px]">
           <AnimatePresence mode="wait">
             {step === 1 && (
-              <motion.div key="step1" initial={{ x: 20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -20, opacity: 0 }} className="space-y-8">
+              <motion.div 
+                key="step1" 
+                initial={{ x: 30, opacity: 0 }} 
+                animate={{ x: 0, opacity: 1 }} 
+                exit={{ x: -30, opacity: 0 }} 
+                className="space-y-8"
+              >
                 <div className="space-y-4">
                   <label className="text-lg font-bold flex items-center gap-2">Hero Name <span className="text-primary">*</span></label>
                   <Input 
@@ -445,7 +486,13 @@ export function CharacterCustomizer() {
             )}
 
             {step === 2 && (
-              <motion.div key="step2" initial={{ x: 20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -20, opacity: 0 }} className="space-y-8">
+              <motion.div 
+                key="step2" 
+                initial={{ x: 30, opacity: 0 }} 
+                animate={{ x: 0, opacity: 1 }} 
+                exit={{ x: -30, opacity: 0 }} 
+                className="space-y-8"
+              >
                 <div className="space-y-4">
                   <label className="text-lg font-bold">Outfits & Armor</label>
                   <div className="grid grid-cols-2 gap-3">
@@ -510,7 +557,13 @@ export function CharacterCustomizer() {
             )}
 
             {step === 3 && (
-              <motion.div key="step3" initial={{ x: 20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -20, opacity: 0 }} className="space-y-8">
+              <motion.div 
+                key="step3" 
+                initial={{ x: 30, opacity: 0 }} 
+                animate={{ x: 0, opacity: 1 }} 
+                exit={{ x: -30, opacity: 0 }} 
+                className="space-y-8"
+              >
                 <div className="space-y-4">
                   <label className="text-lg font-bold">Master a Power</label>
                   <div className="grid grid-cols-2 gap-4">
@@ -554,7 +607,13 @@ export function CharacterCustomizer() {
             )}
 
             {step === 4 && (
-              <motion.div key="step4" initial={{ x: 20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -20, opacity: 0 }} className="space-y-8">
+              <motion.div 
+                key="step4" 
+                initial={{ x: 30, opacity: 0 }} 
+                animate={{ x: 0, opacity: 1 }} 
+                exit={{ x: -30, opacity: 0 }} 
+                className="space-y-8"
+              >
                 <div className="space-y-4">
                   <label className="text-lg font-bold">The Home World</label>
                   <div className="grid grid-cols-2 gap-4">
