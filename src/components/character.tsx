@@ -10,12 +10,51 @@ interface CharacterProps {
 }
 
 export const CharacterBody = ({ color = "#F5E0B7", pose = "idle" }: { color?: string, pose?: string }) => {
+  // Enhanced variants for a more "alive" feel
   const variants = {
-    idle: { y: [0, -5, 0], transition: { duration: 4, repeat: Infinity, ease: "easeInOut" } },
-    fighting: { x: [-2, 2, -2], transition: { duration: 0.2, repeat: Infinity } },
-    waving: { rotate: [0, -5, 5, 0], transition: { duration: 2, repeat: Infinity } },
-    thinking: { scale: 0.98, transition: { duration: 2, repeat: Infinity, ease: "easeInOut" } },
-    flying: { y: [-10, 10, -10], rotate: [-5, 5, -5], transition: { duration: 3, repeat: Infinity, ease: "easeInOut" } },
+    idle: { 
+      y: [0, -8, 0],
+      transition: { 
+        duration: 4, 
+        repeat: Infinity, 
+        ease: "easeInOut" 
+      } 
+    },
+    fighting: { 
+      x: [-1, 1, -1],
+      y: [0, -2, 0],
+      transition: { 
+        duration: 0.15, 
+        repeat: Infinity 
+      } 
+    },
+    waving: { 
+      rotate: [0, -2, 2, 0],
+      y: [0, -4, 0],
+      transition: { 
+        duration: 2.5, 
+        repeat: Infinity,
+        ease: "easeInOut"
+      } 
+    },
+    thinking: { 
+      scale: [1, 0.98, 1],
+      rotate: [0, 1, -1, 0],
+      transition: { 
+        duration: 3, 
+        repeat: Infinity, 
+        ease: "easeInOut" 
+      } 
+    },
+    flying: { 
+      y: [-15, 15, -15], 
+      rotate: [-8, 8, -8], 
+      transition: { 
+        duration: 2.5, 
+        repeat: Infinity, 
+        ease: "easeInOut" 
+      } 
+    },
   };
 
   return (
@@ -25,48 +64,95 @@ export const CharacterBody = ({ color = "#F5E0B7", pose = "idle" }: { color?: st
       animate={pose as any}
       variants={variants}
     >
-        {/* Shadow */}
-        <ellipse cx="50" cy="145" rx="20" ry="5" fill="black" opacity="0.1" />
+        {/* Shadow - moves with height */}
+        <motion.ellipse 
+          cx="50" cy="145" rx="20" ry="5" 
+          fill="black" opacity="0.1"
+          animate={{
+            scale: pose === "flying" ? [0.6, 0.8, 0.6] : [0.9, 1, 0.9],
+            opacity: pose === "flying" ? [0.05, 0.1, 0.05] : [0.1, 0.15, 0.1]
+          }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        />
 
         {/* Head */}
         <ellipse cx="50" cy="25" rx="20" ry="20" fill={color} />
         
-        {/* Torso */}
-        <rect x="35" y="45" width="30" height="50" rx="15" fill={color} />
+        {/* Torso with "Breathing" animation */}
+        <motion.rect 
+          x="35" y="45" width="30" height="50" rx="15" fill={color}
+          animate={{
+            scaleY: [1, 1.03, 1],
+            y: [0, -1, 0]
+          }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        />
         
         {/* Arms */}
         <motion.rect 
           x="25" y="45" width="10" height="40" rx="5" fill={color} 
-          animate={pose === "fighting" ? { rotate: -60, x: -5 } : pose === "flying" ? { rotate: 80, x: -10, y: -10 } : pose === "waving" ? { rotate: -20 } : { rotate: -10 }}
+          animate={
+            pose === "fighting" ? { rotate: -60, x: -5 } : 
+            pose === "flying" ? { rotate: 80, x: -10, y: -10 } : 
+            pose === "waving" ? { rotate: -20 } : 
+            { rotate: -10, y: [0, -2, 0] }
+          }
           style={{ originX: "30px", originY: "45px" }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.rect 
           x="65" y="45" width="10" height="40" rx="5" fill={color} 
-          animate={pose === "fighting" ? { rotate: 60, x: 5 } : pose === "flying" ? { rotate: -80, x: 10, y: -10 } : pose === "waving" ? { rotate: [0, -140, -120, -140], y: [0, -10, -10, -10] } : { rotate: 10 }}
+          animate={
+            pose === "fighting" ? { rotate: 60, x: 5 } : 
+            pose === "flying" ? { rotate: -80, x: 10, y: -10 } : 
+            pose === "waving" ? { rotate: [0, -140, -120, -140], y: [-10, -15, -10] } : 
+            { rotate: 10, y: [0, -2, 0] }
+          }
           style={{ originX: "70px", originY: "45px" }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         />
         
         {/* Legs */}
         <motion.rect 
           x="38" y="95" width="10" height="45" rx="5" fill={color} 
-          animate={pose === "flying" ? { rotate: 15 } : pose === "fighting" ? { x: -5, rotate: -10 } : {}}
+          animate={
+            pose === "flying" ? { rotate: 15, y: -5 } : 
+            pose === "fighting" ? { x: -5, rotate: -10 } : 
+            { y: [0, 2, 0] }
+          }
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.rect 
           x="52" y="95" width="10" height="45" rx="5" fill={color} 
-          animate={pose === "flying" ? { rotate: -15 } : pose === "fighting" ? { x: 5, rotate: 10 } : {}}
+          animate={
+            pose === "flying" ? { rotate: -15, y: -5 } : 
+            pose === "fighting" ? { x: 5, rotate: 10 } : 
+            { y: [0, 2, 0] }
+          }
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         />
         
-        {/* Face */}
-        <motion.g animate={{ scaleY: [1, 0.1, 1] }} transition={{ duration: 4, repeat: Infinity, times: [0, 0.95, 1] }}>
-            <circle cx="45" cy="25" r="2" fill="black" />
-            <circle cx="55" cy="25" r="2" fill="black" />
-        </motion.g>
+        {/* Face with "Blinking" eyes */}
+        <g>
+            <motion.circle 
+              cx="45" cy="25" r="2" fill="black" 
+              animate={{ scaleY: [1, 1, 0.1, 1, 1] }} 
+              transition={{ duration: 4, repeat: Infinity, times: [0, 0.45, 0.5, 0.55, 1] }}
+            />
+            <motion.circle 
+              cx="55" cy="25" r="2" fill="black" 
+              animate={{ scaleY: [1, 1, 0.1, 1, 1] }} 
+              transition={{ duration: 4, repeat: Infinity, times: [0, 0.45, 0.5, 0.55, 1] }}
+            />
+        </g>
         <motion.path 
           d={pose === "thinking" ? "M 45 35 Q 50 35 55 35" : "M 45 32 Q 50 37 55 32"} 
           stroke="black" 
           fill="transparent" 
           strokeWidth="1.5" 
           strokeLinecap="round"
+          animate={{ scaleX: [1, 1.05, 1] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         />
     </motion.svg>
   );
@@ -75,7 +161,12 @@ export const CharacterBody = ({ color = "#F5E0B7", pose = "idle" }: { color?: st
 export const KnightOutfit = ({ color = "#C0C0C0" }: { color?: string }) => (
     <motion.svg 
       initial={{ opacity: 0, scale: 0.8 }} 
-      animate={{ opacity: 1, scale: 1 }} 
+      animate={{ 
+        opacity: 1, 
+        scale: 1,
+        y: [0, -1, 0]
+      }} 
+      transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
       viewBox="0 0 100 150" 
       className="absolute inset-0 w-full h-full"
     >
@@ -88,7 +179,12 @@ export const KnightOutfit = ({ color = "#C0C0C0" }: { color?: string }) => (
 export const AdventurerOutfit = ({ color = "#92400e" }: { color?: string }) => (
     <motion.svg 
       initial={{ opacity: 0, scale: 0.8 }} 
-      animate={{ opacity: 1, scale: 1 }} 
+      animate={{ 
+        opacity: 1, 
+        scale: 1,
+        y: [0, -1, 0]
+      }} 
+      transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
       viewBox="0 0 100 150" 
       className="absolute inset-0 w-full h-full"
     >
@@ -109,7 +205,10 @@ export const SuperheroCape = ({ color = "#ef4444" }: { color?: string }) => (
         <motion.path 
           d="M 35 45 L 5 145 L 95 145 L 65 45 Z" 
           fill={color} 
-          animate={{ skewX: [-2, 2, -2] }}
+          animate={{ 
+            skewX: [-3, 3, -3],
+            scaleX: [1, 1.05, 1]
+          }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
         />
     </motion.svg>
@@ -122,14 +221,19 @@ export const WizardHat = () => (
       viewBox="0 0 100 150" 
       className="absolute inset-0 w-full h-full"
     >
-        <path d="M 50 -15 L 85 20 L 15 20 Z" fill="#4B0082" stroke="#6b21a8" strokeWidth="1" />
-        <ellipse cx="50" cy="20" rx="35" ry="6" fill="#4B0082" />
-        <motion.path 
-          d="M 50 0 L 52 5 L 48 5 Z" 
-          fill="#fef08a" 
-          animate={{ opacity: [0, 1, 0] }} 
-          transition={{ duration: 1, repeat: Infinity }}
-        />
+        <motion.g
+          animate={{ y: [0, -2, 0], rotate: [-1, 1, -1] }}
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <path d="M 50 -15 L 85 20 L 15 20 Z" fill="#4B0082" stroke="#6b21a8" strokeWidth="1" />
+          <ellipse cx="50" cy="20" rx="35" ry="6" fill="#4B0082" />
+          <motion.path 
+            d="M 50 0 L 52 5 L 48 5 Z" 
+            fill="#fef08a" 
+            animate={{ opacity: [0, 1, 0], scale: [0.8, 1.2, 0.8] }} 
+            transition={{ duration: 1, repeat: Infinity }}
+          />
+        </motion.g>
     </motion.svg>
 );
 
@@ -140,14 +244,19 @@ export const Goggles = () => (
       viewBox="0 0 100 150" 
       className="absolute inset-0 w-full h-full"
     >
-        <rect x="35" y="22" width="30" height="8" rx="2" fill="#451a03" />
-        <circle cx="42" cy="26" r="6" stroke="#451a03" strokeWidth="2" fill="rgba(56, 189, 248, 0.4)" />
-        <circle cx="58" cy="26" r="6" stroke="#451a03" strokeWidth="2" fill="rgba(56, 189, 248, 0.4)" />
-        <motion.rect 
-          x="40" y="24" width="4" height="4" rx="1" fill="white" opacity="0.6"
-          animate={{ opacity: [0.3, 0.8, 0.3] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        />
+        <motion.g
+          animate={{ y: [0, -1, 0] }}
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <rect x="35" y="22" width="30" height="8" rx="2" fill="#451a03" />
+          <circle cx="42" cy="26" r="6" stroke="#451a03" strokeWidth="2" fill="rgba(56, 189, 248, 0.4)" />
+          <circle cx="58" cy="26" r="6" stroke="#451a03" strokeWidth="2" fill="rgba(56, 189, 248, 0.4)" />
+          <motion.rect 
+            x="40" y="24" width="4" height="4" rx="1" fill="white" opacity="0.6"
+            animate={{ opacity: [0.3, 0.8, 0.3], x: [0, 2, 0] }}
+            transition={{ duration: 3, repeat: Infinity }}
+          />
+        </motion.g>
     </motion.svg>
 );
 
