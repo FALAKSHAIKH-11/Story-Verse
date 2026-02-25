@@ -72,7 +72,7 @@ export default function LibraryPage() {
     
     if (!user) {
         return (
-            <div className="container mx-auto px-4 py-12 pt-24 sm:px-6 lg:px-8 text-center">
+            <div className="container mx-auto px-4 py-12 pt-24 pb-24 sm:px-6 lg:px-8 text-center">
                  <div className="flex flex-col items-center justify-center h-full min-h-[400px] text-muted-foreground rounded-lg border-2 border-dashed bg-secondary/20 p-8">
                     <BookOpen className="w-16 h-16 mb-4" />
                     <h2 className="text-2xl font-bold font-headline mb-2">Your Library is Empty</h2>
@@ -91,7 +91,7 @@ export default function LibraryPage() {
     
     if (!stories || stories.length === 0) {
         return (
-            <div className="container mx-auto px-4 py-12 pt-24 sm:px-6 lg:px-8 text-center">
+            <div className="container mx-auto px-4 py-12 pt-24 pb-24 sm:px-6 lg:px-8 text-center">
                  <div className="flex flex-col items-center justify-center h-full min-h-[400px] text-muted-foreground rounded-lg border-2 border-dashed bg-secondary/20 p-8">
                     <BookOpen className="w-16 h-16 mb-4" />
                     <h2 className="text-2xl font-bold font-headline mb-2">Your Library is Empty</h2>
@@ -105,7 +105,7 @@ export default function LibraryPage() {
     }
 
     return (
-        <div className="container mx-auto px-4 py-8 pt-24 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 py-8 pt-24 pb-24 sm:px-6 lg:px-8">
             <div className="text-left mb-8">
                 <h1 className="text-4xl md:text-5xl font-bold font-headline text-foreground tracking-tight">
                     My <span className="text-accent">Library</span>
