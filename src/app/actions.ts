@@ -1,3 +1,4 @@
+
 "use server";
 
 import {
@@ -15,6 +16,8 @@ import {
   type GenerateHeroInput,
   type GenerateHeroOutput,
 } from '@/ai/flows/generate-hero-portrait';
+import { textToSpeech } from '@/ai/flows/text-to-speech';
+import { generateStoryImage } from '@/ai/flows/generate-story-image';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { collection, serverTimestamp } from 'firebase/firestore';
 import { initializeFirebase } from '@/firebase';
@@ -56,6 +59,26 @@ export async function generateStoryAction(
   } catch (e) {
     console.error(e);
     return { success: false, error: "Sorry, we couldn't generate a story at this time. Please try again later." };
+  }
+}
+
+export async function generateAudioAction(text: string): Promise<{ success: true; audioDataUri: string } | { success: false; error: string }> {
+  try {
+    const { audioDataUri } = await textToSpeech(text);
+    return { success: true, audioDataUri };
+  } catch (e: any) {
+    console.error(e);
+    return { success: false, error: e.message || "The magic voice failed to speak." };
+  }
+}
+
+export async function generateMagicImageAction(prompt: string, style?: string): Promise<{ success: true; imageUrl: string } | { success: false; error: string }> {
+  try {
+    const { imageUrl } = await generateStoryImage(prompt, style);
+    return { success: true, imageUrl };
+  } catch (e: any) {
+    console.error(e);
+    return { success: false, error: e.message || "The magic paintbrush failed." };
   }
 }
 
