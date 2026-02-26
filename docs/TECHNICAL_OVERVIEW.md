@@ -1,3 +1,4 @@
+
 # STORY VERSE - Technical Overview
 
 STORY VERSE is a Next.js 15 application designed to provide interactive, AI-driven storytelling experiences for children. It integrates Firebase for data persistence and Google Genkit for generative AI capabilities.
@@ -27,15 +28,11 @@ Leveraging the `veo-3.0-generate-preview` model, the app can transform text desc
 ### 3. Personalized Recommendations
 The `personalizedStoryRecommendations` flow analyzes user data (age, preferences, reading level) to suggest stories with calculated "Suitability Scores."
 
-### 4. Character Customization
-A built-in studio allowing children to customize an SVG-based avatar ("Create Your Hero"). Choices are saved to Firestore to maintain the child's identity across the app.
-
 ## Data Structure (Firestore)
 
 - `/users/{userId}`: Stores user profile and age metadata.
 - `/users/{userId}/userStories`: Saves generated stories for the user's personal library.
 - `/stories`: A global collection of curated interactive adventures.
-- `/users/{userId}/characterCustomizations`: Persists the state of the user's customized hero.
 
 ## Developer Workflow
 

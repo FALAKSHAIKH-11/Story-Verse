@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Mail, User, Palette } from "lucide-react";
+import { Mail, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useUser } from "@/firebase";
 import {
@@ -44,13 +44,6 @@ function HeaderActions() {
               {user ? (
                   <>
                       <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem asChild>
-                          <Link href="/customize">
-                              <Palette className="mr-2 h-4 w-4" />
-                              <span>Customize Character</span>
-                          </Link>
-                      </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem onClick={handleSignOut}>
                           Log out
