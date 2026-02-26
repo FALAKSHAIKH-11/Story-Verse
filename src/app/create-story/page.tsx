@@ -6,7 +6,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 import { generateStoryAction, generateAudioAction, generateMagicImageAction } from '@/app/actions';
 import { type GenerateStoryOutput } from '@/ai/flows/generate-story';
-import { useUser } from '@/firebase';
+import { useUser, useFirestore, addDocumentNonBlocking } from '@/firebase';
+import { collection, serverTimestamp } from 'firebase/firestore';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -96,8 +97,10 @@ export default function CreateStoryPage() {
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [customImageUrl, setCustomImageUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  
   const router = useRouter();
   const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
   const { toast } = useToast();
 
   const [prompt, setPrompt] = useState('');
@@ -136,8 +139,8 @@ export default function CreateStoryPage() {
     setAudioUrl(null);
     setCustomImageUrl(null);
 
+    // Call server action for AI generation
     const result = await generateStoryAction({
-        userId: user.uid,
         prompt,
         plot: selectedPlot,
         moral: selectedMoral,
@@ -150,6 +153,16 @@ export default function CreateStoryPage() {
     if (result.success) {
       setStory(result.data);
       toast({ title: "Magic Complete!", description: "Your story has been written." });
+
+      // Save to Firestore on the client side
+      const storiesRef = collection(firestore, 'users', user.uid, 'userStories');
+      addDocumentNonBlocking(storiesRef, {
+        userId: user.uid,
+        ...result.data,
+        style: selectedStyle,
+        aspectRatio: aspectRatio,
+        createdAt: serverTimestamp(),
+      });
     } else {
       setError(result.error);
     }

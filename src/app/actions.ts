@@ -18,70 +18,68 @@ import {
 } from '@/ai/flows/generate-hero-portrait';
 import { textToSpeech } from '@/ai/flows/text-to-speech';
 import { generateStoryImage } from '@/ai/flows/generate-story-image';
-import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
-import { collection, serverTimestamp } from 'firebase/firestore';
-import { initializeFirebase } from '@/firebase';
 import { generateVideo, type GenerateVideoInput, type GenerateVideoOutput } from '@/ai/flows/generate-video';
 
+/**
+ * Server action to get personalized story recommendations.
+ */
 export async function getPersonalizedRecommendations(
   input: PersonalizedStoryRecommendationsInput
 ): Promise<{ success: true; data: PersonalizedStoryRecommendationsOutput } | { success: false; error: string }> {
   try {
     const recommendations = await personalizedStoryRecommendations(input);
     return { success: true, data: recommendations };
-  } catch (e) {
-    console.error(e);
-    return { success: false, error: "Sorry, we couldn't get recommendations at this time. Please try again later." };
+  } catch (e: any) {
+    console.error('Recommendation Error:', e);
+    return { success: false, error: "Sorry, we couldn't get recommendations at this time." };
   }
 }
 
-type GenerateStoryActionInput = GenerateStoryInput & { userId?: string };
-
+/**
+ * Server action to generate a story using Gemini.
+ * Note: Firestore writes are handled on the client side to avoid environment conflicts.
+ */
 export async function generateStoryAction(
-  input: GenerateStoryActionInput
+  input: GenerateStoryInput
 ): Promise<{ success: true; data: GenerateStoryOutput } | { success: false; error: string }> {
   try {
     const storyOutput = await generateStory(input);
-
-    if (input.userId) {
-      const { firestore } = initializeFirebase();
-      const userStoriesRef = collection(firestore, 'users', input.userId, 'userStories');
-      addDocumentNonBlocking(userStoriesRef, {
-        userId: input.userId,
-        ...storyOutput,
-        style: input.style,
-        aspectRatio: input.aspectRatio,
-        createdAt: serverTimestamp(),
-      });
-    }
-
     return { success: true, data: storyOutput };
-  } catch (e) {
-    console.error(e);
-    return { success: false, error: "Sorry, we couldn't generate a story at this time. Please try again later." };
+  } catch (e: any) {
+    console.error('Story Generation Error:', e);
+    return { success: false, error: e.message || "The magic failed to weave a story. Please try again." };
   }
 }
 
+/**
+ * Server action to convert story text to speech.
+ */
 export async function generateAudioAction(text: string): Promise<{ success: true; audioDataUri: string } | { success: false; error: string }> {
   try {
     const { audioDataUri } = await textToSpeech(text);
     return { success: true, audioDataUri };
   } catch (e: any) {
-    console.error(e);
-    return { success: false, error: e.message || "The magic voice failed to speak." };
+    console.error('TTS Error:', e);
+    return { success: false, error: "The magic voice failed to speak." };
   }
 }
 
+/**
+ * Server action to generate a custom story image using Imagen 4.
+ */
 export async function generateMagicImageAction(prompt: string, style?: string): Promise<{ success: true; imageUrl: string } | { success: false; error: string }> {
   try {
     const { imageUrl } = await generateStoryImage(prompt, style);
     return { success: true, imageUrl };
   } catch (e: any) {
-    console.error(e);
-    return { success: false, error: e.message || "The magic paintbrush failed." };
+    console.error('Image Generation Error:', e);
+    return { success: false, error: "The magic paintbrush failed." };
   }
 }
 
+/**
+ * Server action to generate a video using Veo.
+ */
 export async function generateVideoAction(
   input: GenerateVideoInput
 ): Promise<{ success: true; data: GenerateVideoOutput } | { success: false; error: string }> {
@@ -89,11 +87,14 @@ export async function generateVideoAction(
     const videoOutput = await generateVideo(input);
     return { success: true, data: videoOutput };
   } catch (e: any) {
-    console.error(e);
-    return { success: false, error: e.message || "Sorry, we couldn't generate a video at this time. Please try again later." };
+    console.error('Video Generation Error:', e);
+    return { success: false, error: "Sorry, we couldn't generate a video at this time." };
   }
 }
 
+/**
+ * Server action to generate a hero portrait.
+ */
 export async function generateHeroPortraitAction(
   input: GenerateHeroInput
 ): Promise<{ success: true; data: GenerateHeroOutput } | { success: false; error: string }> {
@@ -101,7 +102,7 @@ export async function generateHeroPortraitAction(
     const portraitOutput = await generateHeroPortrait(input);
     return { success: true, data: portraitOutput };
   } catch (e: any) {
-    console.error(e);
-    return { success: false, error: e.message || "The magic failed to manifest. Please try again." };
+    console.error('Hero Portrait Error:', e);
+    return { success: false, error: "The magic failed to manifest your hero." };
   }
 }
