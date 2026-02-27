@@ -1,4 +1,3 @@
-
 "use server";
 
 import {
@@ -37,7 +36,6 @@ export async function getPersonalizedRecommendations(
 
 /**
  * Server action to generate a story using Gemini.
- * Note: Firestore writes are handled on the client side to avoid environment conflicts.
  */
 export async function generateStoryAction(
   input: GenerateStoryInput
@@ -79,6 +77,7 @@ export async function generateMagicImageAction(prompt: string, style?: string): 
 
 /**
  * Server action to generate a video using Veo.
+ * Note: Next.js has a default timeout for server actions. For video, we should be aware.
  */
 export async function generateVideoAction(
   input: GenerateVideoInput
@@ -88,7 +87,8 @@ export async function generateVideoAction(
     return { success: true, data: videoOutput };
   } catch (e: any) {
     console.error('Video Generation Error:', e);
-    return { success: false, error: "Sorry, we couldn't generate a video at this time." };
+    // Return the actual error from the flow to help debugging
+    return { success: false, error: e.message || "Sorry, we couldn't generate a video at this time." };
   }
 }
 

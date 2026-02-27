@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
@@ -11,7 +10,7 @@ import { collection, serverTimestamp, doc } from 'firebase/firestore';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { LoaderCircle, WandSparkles, Volume2, Film, Sparkles, RefreshCcw, Star, Music, BookOpen, PlayCircle, AlertTriangle } from 'lucide-react';
+import { LoaderCircle, WandSparkles, Volume2, Film, Sparkles, RefreshCcw, Star, Music, BookOpen, PlayCircle, AlertTriangle, Compass } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -265,16 +264,34 @@ export default function CreateStoryPage() {
                              <Image
                               src={`https://picsum.photos/seed/${story.title.replace(/\s/g, '-')}/${aspectRatio === '16:9' ? 800 : 450}/${aspectRatio === '16:9' ? 450 : 800}`}
                               alt={story.title}
-                              data-ai-hint={`${story.videoPrompt} ${selectedStyle}`}
+                              data-ai-hint={`${story.videoPrompt.split(' ').slice(0, 2).join(' ')}`}
                               fill
                               className={cn("object-cover opacity-50 blur-[2px]", isVideoLoading && "blur-md scale-105")}
                               />
                               <div className="z-10 text-center text-white p-6">
                                   {isVideoLoading ? (
-                                      <div className="space-y-4">
-                                          <LoaderCircle className="animate-spin h-16 w-16 mx-auto text-primary" />
-                                          <p className="text-xl font-headline drop-shadow-md">Bringing your story to life...</p>
-                                          <p className="text-sm opacity-80">This takes about a minute of magic! ✨</p>
+                                      <div className="space-y-6">
+                                          <motion.div
+                                            animate={{ rotate: 360 }}
+                                            transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+                                            className="mx-auto"
+                                          >
+                                            <Compass className="h-20 w-20 text-primary drop-shadow-lg" />
+                                          </motion.div>
+                                          <div className="space-y-2">
+                                            <p className="text-2xl font-headline drop-shadow-md">Weaving Motion Magic...</p>
+                                            <p className="text-sm opacity-80 font-subheadline">This takes about a minute to bring your story to life! ✨</p>
+                                          </div>
+                                          <div className="flex justify-center gap-1">
+                                            {[0, 1, 2].map((i) => (
+                                              <motion.div
+                                                key={i}
+                                                animate={{ scale: [1, 1.5, 1], opacity: [0.3, 1, 0.3] }}
+                                                transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}
+                                                className="w-2 h-2 rounded-full bg-primary"
+                                              />
+                                            ))}
+                                          </div>
                                       </div>
                                   ) : (
                                       <WandSparkles className="h-20 w-20 mx-auto opacity-30 animate-pulse mb-4" />
