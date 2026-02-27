@@ -1,17 +1,17 @@
 
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-import { generateStoryAction, generateAudioAction, generateMagicImageAction } from '@/app/actions';
+import { generateStoryAction, generateAudioAction, generateVideoAction } from '@/app/actions';
 import { type GenerateStoryOutput } from '@/ai/flows/generate-story';
-import { useUser, useFirestore, addDocumentNonBlocking } from '@/firebase';
-import { collection, serverTimestamp } from 'firebase/firestore';
+import { useUser, useFirestore, addDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase';
+import { collection, serverTimestamp, doc } from 'firebase/firestore';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { LoaderCircle, WandSparkles, Volume2, Image as ImageIcon, Sparkles, RefreshCcw, Star, Music, BookOpen } from 'lucide-react';
+import { LoaderCircle, WandSparkles, Volume2, Film, Sparkles, RefreshCcw, Star, Music, BookOpen, PlayCircle, AlertTriangle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -95,11 +95,12 @@ const OptionPill = ({ option, icon, isSelected, onToggle }: { option: string, ic
 
 export default function CreateStoryPage() {
   const [story, setStory] = useState<GenerateStoryOutput | null>(null);
+  const [currentStoryId, setCurrentStoryId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isAudioLoading, setIsAudioLoading] = useState(false);
-  const [isImageLoading, setIsImageLoading] = useState(false);
+  const [isVideoLoading, setIsVideoLoading] = useState(false);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
-  const [customImageUrl, setCustomImageUrl] = useState<string | null>(null);
+  const [customVideoUrl, setCustomVideoUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   
   const router = useRouter();
@@ -141,7 +142,8 @@ export default function CreateStoryPage() {
     setError(null);
     setStory(null);
     setAudioUrl(null);
-    setCustomImageUrl(null);
+    setCustomVideoUrl(null);
+    setCurrentStoryId(null);
 
     const result = await generateStoryAction({
         prompt,
@@ -158,13 +160,16 @@ export default function CreateStoryPage() {
       toast({ title: "Magic Complete!", description: "Your story has been written." });
 
       const storiesRef = collection(firestore, 'users', user.uid, 'userStories');
-      addDocumentNonBlocking(storiesRef, {
+      const docRef = await addDocumentNonBlocking(storiesRef, {
         userId: user.uid,
         ...result.data,
         style: selectedStyle,
         aspectRatio: aspectRatio,
         createdAt: serverTimestamp(),
       });
+      if (docRef) {
+          setCurrentStoryId(docRef.id);
+      }
     } else {
       setError(result.error);
     }
@@ -184,17 +189,29 @@ export default function CreateStoryPage() {
     setIsAudioLoading(false);
   };
 
-  const handleGenerateMagicImage = async () => {
-    if (!story) return;
-    setIsImageLoading(true);
-    const result = await generateMagicImageAction(story.imagePrompt, selectedStyle || 'Pixar 3D');
-    if (result.success) {
-      setCustomImageUrl(result.imageUrl);
-      toast({ title: "Illustration Painted!", description: "A unique cover was created for you." });
+  const handleAnimateStory = async () => {
+    if (!story || !currentStoryId || !user) return;
+    setIsVideoLoading(true);
+    
+    const videoResult = await generateVideoAction({
+      prompt: `Cinematic animation in ${selectedStyle} style: ${story.videoPrompt}`,
+      aspectRatio: aspectRatio,
+    });
+
+    if (videoResult.success) {
+      setCustomVideoUrl(videoResult.data.videoDataUri);
+      
+      // Update story with video URL in background
+      const storyRef = doc(firestore, 'users', user.uid, 'userStories', currentStoryId);
+      updateDocumentNonBlocking(storyRef, {
+          videoUrl: videoResult.data.videoDataUri
+      });
+
+      toast({ title: "Magic Cinema!", description: "Your story has come to life." });
     } else {
-      toast({ variant: "destructive", title: "Magic Illustration failed", description: result.error });
+      toast({ variant: "destructive", title: "Video magic failed", description: videoResult.error });
     }
-    setIsImageLoading(false);
+    setIsVideoLoading(false);
   };
 
   if (isUserLoading) {
@@ -228,48 +245,55 @@ export default function CreateStoryPage() {
               </motion.div>
 
               <Card className="overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)] rounded-[3rem] border-none bg-white">
-                  <div className={cn("relative w-full overflow-hidden bg-muted group", {
+                  <div className={cn("relative w-full overflow-hidden bg-black group", {
                       'aspect-video': aspectRatio === '16:9',
                       'aspect-[9/16]': aspectRatio === '9:16',
                   })}>
                       <AnimatePresence mode="wait">
-                        {customImageUrl ? (
-                          <motion.div key="custom" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0">
-                            <Image
-                              src={customImageUrl}
-                              alt={story.title}
-                              fill
-                              className="object-cover"
+                        {customVideoUrl ? (
+                          <motion.div key="video" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0">
+                            <video
+                              src={customVideoUrl}
+                              className="w-full h-full object-cover"
+                              controls
+                              autoPlay
+                              loop
                             />
                           </motion.div>
                         ) : (
-                          <motion.div key="placeholder" className="absolute inset-0">
+                          <motion.div key="poster" className="absolute inset-0 flex flex-col items-center justify-center">
                              <Image
                               src={`https://picsum.photos/seed/${story.title.replace(/\s/g, '-')}/${aspectRatio === '16:9' ? 800 : 450}/${aspectRatio === '16:9' ? 450 : 800}`}
                               alt={story.title}
-                              data-ai-hint={`${story.imagePrompt} ${selectedStyle}`}
+                              data-ai-hint={`${story.videoPrompt} ${selectedStyle}`}
                               fill
-                              className={cn("object-cover", isImageLoading && "blur-md scale-105")}
+                              className={cn("object-cover opacity-50 blur-[2px]", isVideoLoading && "blur-md scale-105")}
                               />
-                              {isImageLoading && (
-                                <div className="absolute inset-0 flex items-center justify-center bg-black/20">
-                                  <LoaderCircle className="animate-spin h-12 w-12 text-white" />
-                                </div>
-                              )}
+                              <div className="z-10 text-center text-white p-6">
+                                  {isVideoLoading ? (
+                                      <div className="space-y-4">
+                                          <LoaderCircle className="animate-spin h-16 w-16 mx-auto text-primary" />
+                                          <p className="text-xl font-headline drop-shadow-md">Bringing your story to life...</p>
+                                          <p className="text-sm opacity-80">This takes about a minute of magic! ✨</p>
+                                      </div>
+                                  ) : (
+                                      <WandSparkles className="h-20 w-20 mx-auto opacity-30 animate-pulse mb-4" />
+                                  )}
+                              </div>
                           </motion.div>
                         )}
                       </AnimatePresence>
                       
-                      <div className="absolute bottom-6 right-6 flex flex-col sm:flex-row gap-3">
-                        {!customImageUrl && (
+                      <div className="absolute bottom-6 right-6 flex flex-col sm:flex-row gap-3 z-20">
+                        {!customVideoUrl && !isVideoLoading && (
                           <Button 
-                            onClick={handleGenerateMagicImage} 
-                            disabled={isImageLoading}
+                            onClick={handleAnimateStory} 
+                            disabled={isVideoLoading}
                             className="rounded-full bg-primary/90 backdrop-blur-md hover:bg-primary text-white shadow-xl h-12 px-6"
                             variant="default"
                           >
-                            {isImageLoading ? <LoaderCircle className="animate-spin mr-2" /> : <ImageIcon className="mr-2 h-5 w-5" />}
-                            Paint My Story
+                            <Film className="mr-2 h-5 w-5" />
+                            Animate My Story
                           </Button>
                         )}
                         <Button 
@@ -309,7 +333,7 @@ export default function CreateStoryPage() {
                 <Button onClick={() => setStory(null)} variant="outline" size="lg" className="rounded-3xl h-16 text-lg border-2 hover:bg-muted font-bold">
                   <RefreshCcw className="mr-2 h-6 w-6" /> Create Another Story
                 </Button>
-                <Button onClick={() => router.push('/library')} size="lg" className="rounded-3xl h-16 text-lg shadow-2xl bg-primary hover:scale-105 transition-transform font-bold">
+                <Button onClick={() => router.push('/library')} size="lg" className="rounded-3xl h-16 text-lg shadow-2xl bg-primary hover:scale-[1.02] transition-transform font-bold">
                   <BookOpen className="mr-2 h-6 w-6" /> My Treasure Library
                 </Button>
             </div>
@@ -327,13 +351,13 @@ export default function CreateStoryPage() {
               className="inline-flex items-center gap-2 px-6 py-3 bg-primary/20 text-primary rounded-full text-sm font-black tracking-widest shadow-sm"
             >
               <WandSparkles size={20} className="animate-pulse" />
-              MAGIC STORY STUDIO
+              MAGIC CINEMA STUDIO
             </motion.div>
             <h1 className="text-6xl md:text-8xl font-bold font-headline text-foreground tracking-tight leading-tight">
               Let's Make <span className="text-accent drop-shadow-sm">Magic!</span>
             </h1>
             <p className="mt-4 text-2xl text-muted-foreground font-subheadline max-w-2xl mx-auto">
-              Choose your ingredients and let the AI weave a magical adventure just for you!
+              Choose your ingredients and let the AI weave a magical animated adventure just for you!
             </p>
           </div>
 
@@ -406,7 +430,7 @@ export default function CreateStoryPage() {
                 </div>
             </Section>
             
-            <Section title="Art Style" icon={ImageIcon}>
+            <Section title="Art Style" icon={Film}>
                 <div className="flex flex-wrap gap-3">
                     {styleOptions.map(opt => (
                          <OptionPill key={opt.label} option={opt.label} icon={opt.icon} isSelected={selectedStyle === opt.label} onToggle={() => handleStyleSelect(opt.label)} />

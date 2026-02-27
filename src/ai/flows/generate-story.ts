@@ -18,21 +18,21 @@ const GenerateStoryInputSchema = z.object({
   age: z.number().describe('The target age of the child the story is for.'),
   plot: z.array(z.string()).optional().describe('A list of plot points or themes to include.'),
   moral: z.array(z.string()).optional().describe('A list of moral themes for the story.'),
-  style: z.string().optional().describe('The visual style for the cover image.'),
+  style: z.string().optional().describe('The visual style for the animations.'),
   referenceImage: z
     .string()
     .optional()
     .describe(
       "An optional reference image provided by the user, as a data URI."
     ),
-   aspectRatio: z.enum(['16:9', '9:16']).optional().describe('The desired aspect ratio for the cover image.'),
+   aspectRatio: z.enum(['16:9', '9:16']).optional().describe('The desired aspect ratio for the video.'),
 });
 export type GenerateStoryInput = z.infer<typeof GenerateStoryInputSchema>;
 
 const GenerateStoryOutputSchema = z.object({
   title: z.string().describe('A creative and engaging title for the story.'),
   story: z.string().describe('The full text of the generated story. It MUST be whimsical, magical, and engaging for kids. Use many descriptive words and sensory details. Include 2-3 emojis in each paragraph. The story should be 3-5 paragraphs long.'),
-  imagePrompt: z.string().describe('A simple, descriptive prompt of 1-2 keywords for generating a cover image for the story. For example, "friendly dragon" or "magic castle".'),
+  videoPrompt: z.string().describe('A detailed, cinematic description of 2-3 sentences for generating a magical animated video for the story. Focus on motion, lighting, and the magical atmosphere.'),
 });
 export type GenerateStoryOutput = z.infer<typeof GenerateStoryOutputSchema>;
 
@@ -89,7 +89,7 @@ const prompt = ai.definePrompt({
   5. It should be 3 to 5 paragraphs long.
   6. Avoid any scary, sad, or dark themes.
 
-  Now, wave your wand and generate a title, the magical story text, and a simple 2-word image prompt!`,
+  Now, wave your wand and generate a title, the magical story text, and a vivid cinematic video prompt for the Veo model!`,
 });
 
 const generateStoryFlow = ai.defineFlow(
