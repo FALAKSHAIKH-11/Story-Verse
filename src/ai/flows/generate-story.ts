@@ -1,7 +1,8 @@
+
 'use server';
 
 /**
- * @fileOverview Generates a short story for children based on a user's prompt.
+ * @fileOverview Generates a whimsical and engaging short story for children.
  *
  * - generateStory - A function that handles the story generation process.
  * - GenerateStoryInput - The input type for the generateStory function.
@@ -30,7 +31,7 @@ export type GenerateStoryInput = z.infer<typeof GenerateStoryInputSchema>;
 
 const GenerateStoryOutputSchema = z.object({
   title: z.string().describe('A creative and engaging title for the story.'),
-  story: z.string().describe('The full text of the generated story. It should be appropriate for the target age, with a positive and gentle tone. The story should be 3-5 paragraphs long.'),
+  story: z.string().describe('The full text of the generated story. It MUST be whimsical, magical, and engaging for kids. Use many descriptive words and sensory details. Include 2-3 emojis in each paragraph. The story should be 3-5 paragraphs long.'),
   imagePrompt: z.string().describe('A simple, descriptive prompt of 1-2 keywords for generating a cover image for the story. For example, "friendly dragon" or "magic castle".'),
 });
 export type GenerateStoryOutput = z.infer<typeof GenerateStoryOutputSchema>;
@@ -45,46 +46,50 @@ const prompt = ai.definePrompt({
   name: 'generateStoryPrompt',
   input: { schema: GenerateStoryInputSchema },
   output: { schema: GenerateStoryOutputSchema },
-  prompt: `You are a magical storyteller for young children.
-  Your task is to write a short, enchanting, and positive story based on the child's preferences, in the specified language, and tailored for their age.
-  {{#if referenceImage}}Use the provided image as the primary inspiration for the characters and setting of the story.{{/if}}
+  prompt: `You are a legendary, magical storyteller for young children. 
+  Your goal is to write a story that makes their eyes sparkle with wonder! 🪄✨
 
+  Task: Write a short, enchanting, and high-energy story based on the child's preferences.
+  Tone: Whimsical, funny, gentle, and exciting.
   Language: {{{language}}}
   Target Age: {{{age}}}
 
+  {{#if referenceImage}}
+  Use the provided image as the primary inspiration for the characters and setting of the story.
+  Reference Image: {{media url=referenceImage}}
+  {{/if}}
+
   {{#if prompt}}
-  Story Idea: {{{prompt}}}
+  Story Spark: {{{prompt}}}
   {{/if}}
 
   {{#if plot}}
-  Incorporate the following plot themes:
+  Magical Plot Ingredients:
   {{#each plot}}
   - {{{this}}}
   {{/each}}
   {{/if}}
 
   {{#if moral}}
-  The story should teach the following moral lesson(s):
+  The Heart of the Story:
   {{#each moral}}
   - {{{this}}}
   {{/each}}
   {{/if}}
 
   {{#if style}}
-  The visual style of the story's cover image should be: {{{style}}}. Use this to guide your image prompt.
+  Visual Inspiration: {{{style}}}.
   {{/if}}
 
-  {{#if referenceImage}}
-  Reference Image: {{media url=referenceImage}}
-  {{/if}}
+  Rules for the Scroll of Wisdom:
+  1. The story must be simple yet rich with sensory details (sights, sounds, smells!).
+  2. Use 2-3 emojis in every single paragraph to make it fun to read. 🎈✨
+  3. Every story must have a happy, heartwarming ending.
+  4. Vocabulary MUST be tailored for age {{{age}}}.
+  5. It should be 3 to 5 paragraphs long.
+  6. Avoid any scary, sad, or dark themes.
 
-  The story should be simple, easy to understand, and have a happy ending.
-  The vocabulary and sentence structure should be appropriate for the target age.
-  It should be between 3 and 5 paragraphs long.
-  Do not include any scary or sad themes.
-
-  Based on all this information, please generate a complete story in the requested language.
-  Also, create a title for the story and a very short, 2-word image prompt that captures the essence of the story and its visual style. The title and image prompt should also be in the requested language.`,
+  Now, wave your wand and generate a title, the magical story text, and a simple 2-word image prompt!`,
 });
 
 const generateStoryFlow = ai.defineFlow(

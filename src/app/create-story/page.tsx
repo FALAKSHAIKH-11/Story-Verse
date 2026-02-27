@@ -11,7 +11,7 @@ import { collection, serverTimestamp } from 'firebase/firestore';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { LoaderCircle, WandSparkles, Volume2, Image as ImageIcon, Sparkles, RefreshCcw } from 'lucide-react';
+import { LoaderCircle, WandSparkles, Volume2, Image as ImageIcon, Sparkles, RefreshCcw, Star, Music, BookOpen } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -24,34 +24,34 @@ import { TypingText } from '@/components/ui/typing-text';
 import { useToast } from '@/hooks/use-toast';
 
 const plotOptions = [
-    'Growing & Changing',
-    'Adventure & Discovery',
-    'Magic & Wonder',
-    'Making Friends',
-    'New Challenges',
-    'Facing Fears',
-    'Right & Wrong',
-    'Friendly Competition',
+    { label: 'Growing & Changing', icon: '🌱' },
+    { label: 'Adventure & Discovery', icon: '🗺️' },
+    { label: 'Magic & Wonder', icon: '✨' },
+    { label: 'Making Friends', icon: '🤝' },
+    { label: 'New Challenges', icon: '🧗' },
+    { label: 'Facing Fears', icon: '🦁' },
+    { label: 'Right & Wrong', icon: '⚖️' },
+    { label: 'Friendly Competition', icon: '🏁' },
 ];
 
 const moralOptions = [
-    'Being Truthful',
-    'Showing Kindness',
-    'Understanding Others',
-    'Finding Courage',
-    'Taking Responsibility',
-    'Giving Love',
-    'Staying Loyal',
-    'Learning Forgiveness',
+    { label: 'Being Truthful', icon: '💎' },
+    { label: 'Showing Kindness', icon: '🧡' },
+    { label: 'Understanding Others', icon: '🌍' },
+    { label: 'Finding Courage', icon: '🛡️' },
+    { label: 'Taking Responsibility', icon: '🗝️' },
+    { label: 'Giving Love', icon: '🎁' },
+    { label: 'Staying Loyal', icon: '🐕' },
+    { label: 'Learning Forgiveness', icon: '🕊️' },
 ];
 
 const styleOptions = [
-    'Cartoon',
-    'Fairy Tale',
-    'Watercolor',
-    'Anime',
-    '3D Render',
-    'Pixar',
+    { label: 'Cartoon', icon: '🎨' },
+    { label: 'Fairy Tale', icon: '🏰' },
+    { label: 'Watercolor', icon: '🖌️' },
+    { label: 'Anime', icon: '🎌' },
+    { label: '3D Render', icon: '🧊' },
+    { label: 'Pixar', icon: '🎬' },
 ];
 
 const languageOptions = [
@@ -63,27 +63,31 @@ const languageOptions = [
     'Japanese',
 ];
 
-const Section = ({ title, children }: { title: string, children: React.ReactNode }) => (
-    <div className="space-y-3 animate-in fade-in-50 slide-in-from-bottom-5 duration-500">
-        <h2 className="text-xl font-bold font-subheadline tracking-wide flex items-center gap-2">
+const Section = ({ title, children, icon: Icon }: { title: string, children: React.ReactNode, icon?: any }) => (
+    <div className="space-y-4 animate-in fade-in-50 slide-in-from-bottom-5 duration-700">
+        <h2 className="text-2xl font-bold font-subheadline tracking-tight flex items-center gap-2 text-primary">
+          {Icon && <Icon className="h-6 w-6" />}
           {title}
         </h2>
-        {children}
+        <div className="bg-card/50 backdrop-blur-sm p-6 rounded-[2rem] border-2 border-primary/10 shadow-inner">
+            {children}
+        </div>
     </div>
 )
 
-const OptionPill = ({ option, isSelected, onToggle }: { option: string, isSelected: boolean, onToggle: (option: string) => void }) => (
-    <motion.div whileTap={{ scale: 0.95 }}>
+const OptionPill = ({ option, icon, isSelected, onToggle }: { option: string, icon: string, isSelected: boolean, onToggle: (option: string) => void }) => (
+    <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
         <button
             type="button"
             onClick={() => onToggle(option)}
             className={cn(
-                'px-4 py-2 rounded-full border text-sm font-medium transition-all duration-200',
+                'px-6 py-3 rounded-full border-2 text-sm font-bold transition-all duration-300 flex items-center gap-2 shadow-sm',
                 isSelected
-                    ? 'bg-primary text-primary-foreground border-primary shadow-lg scale-105'
-                    : 'bg-muted/50 hover:bg-muted border-transparent'
+                    ? 'bg-primary text-primary-foreground border-primary shadow-xl scale-105 -rotate-1'
+                    : 'bg-white hover:bg-muted border-primary/20 hover:border-primary/40 text-muted-foreground'
             )}
         >
+            <span className="text-lg">{icon}</span>
             {option}
         </button>
     </motion.div>
@@ -139,7 +143,6 @@ export default function CreateStoryPage() {
     setAudioUrl(null);
     setCustomImageUrl(null);
 
-    // Call server action for AI generation
     const result = await generateStoryAction({
         prompt,
         plot: selectedPlot,
@@ -154,7 +157,6 @@ export default function CreateStoryPage() {
       setStory(result.data);
       toast({ title: "Magic Complete!", description: "Your story has been written." });
 
-      // Save to Firestore on the client side
       const storiesRef = collection(firestore, 'users', user.uid, 'userStories');
       addDocumentNonBlocking(storiesRef, {
         userId: user.uid,
@@ -197,18 +199,36 @@ export default function CreateStoryPage() {
 
   if (isUserLoading) {
     return (
-        <div className="flex justify-center items-center h-screen">
-            <LoaderCircle className="animate-spin h-12 w-12 text-primary" />
+        <div className="flex justify-center items-center h-screen bg-background">
+            <motion.div 
+                animate={{ rotate: 360 }} 
+                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+            >
+                <Sparkles className="h-16 w-16 text-primary" />
+            </motion.div>
         </div>
     );
   }
 
   if (story) {
     return (
-        <div className="container mx-auto px-4 py-8 pt-24 pb-32 sm:px-6 lg:px-8">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              <Card className="overflow-hidden shadow-2xl rounded-3xl border-none">
-                  <div className={cn("relative w-full overflow-hidden bg-muted", {
+        <div className="container mx-auto px-4 py-8 pt-24 pb-32 max-w-4xl">
+            <motion.div 
+                initial={{ opacity: 0, scale: 0.9 }} 
+                animate={{ opacity: 1, scale: 1 }}
+                className="relative"
+            >
+              {/* Decorative Stars */}
+              <motion.div 
+                animate={{ rotate: 360 }} 
+                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                className="absolute -top-10 -left-10 text-accent opacity-20"
+              >
+                <Star size={100} />
+              </motion.div>
+
+              <Card className="overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)] rounded-[3rem] border-none bg-white">
+                  <div className={cn("relative w-full overflow-hidden bg-muted group", {
                       'aspect-video': aspectRatio === '16:9',
                       'aspect-[9/16]': aspectRatio === '9:16',
                   })}>
@@ -240,55 +260,57 @@ export default function CreateStoryPage() {
                         )}
                       </AnimatePresence>
                       
-                      <div className="absolute bottom-4 right-4 flex gap-2">
+                      <div className="absolute bottom-6 right-6 flex flex-col sm:flex-row gap-3">
                         {!customImageUrl && (
                           <Button 
                             onClick={handleGenerateMagicImage} 
                             disabled={isImageLoading}
-                            className="rounded-full bg-white/20 backdrop-blur-md hover:bg-white/40 text-white border-white/20"
-                            variant="outline"
-                            size="sm"
+                            className="rounded-full bg-primary/90 backdrop-blur-md hover:bg-primary text-white shadow-xl h-12 px-6"
+                            variant="default"
                           >
-                            {isImageLoading ? <LoaderCircle className="animate-spin mr-2" /> : <ImageIcon className="mr-2 h-4 w-4" />}
-                            Magic Illustration
+                            {isImageLoading ? <LoaderCircle className="animate-spin mr-2" /> : <ImageIcon className="mr-2 h-5 w-5" />}
+                            Paint My Story
                           </Button>
                         )}
                         <Button 
                           onClick={handleReadAloud} 
                           disabled={isAudioLoading}
-                          className="rounded-full bg-white/20 backdrop-blur-md hover:bg-white/40 text-white border-white/20"
-                          variant="outline"
-                          size="sm"
+                          className="rounded-full bg-accent/90 backdrop-blur-md hover:bg-accent text-accent-foreground shadow-xl h-12 px-6"
+                          variant="default"
                         >
-                          {isAudioLoading ? <LoaderCircle className="animate-spin mr-2" /> : <Volume2 className="mr-2 h-4 w-4" />}
+                          {isAudioLoading ? <LoaderCircle className="animate-spin mr-2" /> : <Volume2 className="mr-2 h-5 w-5" />}
                           Read Aloud
                         </Button>
                       </div>
                   </div>
 
-                  <CardHeader className="text-center pt-8">
-                    <CardTitle className="font-headline tracking-wide text-4xl text-primary">
+                  <CardHeader className="text-center pt-12 pb-6">
+                    <CardTitle className="font-headline tracking-wide text-5xl md:text-6xl text-primary leading-tight px-4">
                         {story.title}
                     </CardTitle>
                   </CardHeader>
-                  <CardContent className="px-8 pb-12">
-                    <TypingText text={story.story} />
+                  <CardContent className="px-10 pb-16">
+                    <div className="prose prose-xl mx-auto text-muted-foreground font-subheadline leading-relaxed">
+                        <TypingText text={story.story} speed={30} />
+                    </div>
                     
                     {audioUrl && (
-                      <div className="mt-8 flex justify-center animate-in fade-in slide-in-from-bottom-2 duration-500">
-                        <audio ref={audioRef} controls src={audioUrl} className="w-full max-w-md h-12" autoPlay />
+                      <div className="mt-12 flex justify-center animate-in fade-in slide-in-from-bottom-5 duration-700">
+                        <div className="bg-secondary/30 p-4 rounded-3xl w-full max-w-md border-2 border-primary/10">
+                            <audio ref={audioRef} controls src={audioUrl} className="w-full h-10" autoPlay />
+                        </div>
                       </div>
                     )}
                   </CardContent>
               </Card>
             </motion.div>
 
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <Button onClick={() => setStory(null)} variant="outline" size="lg" className="rounded-2xl h-14">
-                  <RefreshCcw className="mr-2" /> Create Another Story
+            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <Button onClick={() => setStory(null)} variant="outline" size="lg" className="rounded-3xl h-16 text-lg border-2 hover:bg-muted font-bold">
+                  <RefreshCcw className="mr-2 h-6 w-6" /> Create Another Story
                 </Button>
-                <Button onClick={() => router.push('/library')} size="lg" className="rounded-2xl h-14 shadow-lg">
-                  View My Library
+                <Button onClick={() => router.push('/library')} size="lg" className="rounded-3xl h-16 text-lg shadow-2xl bg-primary hover:scale-105 transition-transform font-bold">
+                  <BookOpen className="mr-2 h-6 w-6" /> My Treasure Library
                 </Button>
             </div>
         </div>
@@ -296,118 +318,132 @@ export default function CreateStoryPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 pt-24 pb-32 sm:px-6 lg:px-8">
-      <div className="text-left mb-10">
-        <motion.div 
-          initial={{ opacity: 0, x: -20 }} 
-          animate={{ opacity: 1, x: 0 }}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-bold mb-4"
-        >
-          <Sparkles size={16} />
-          STORY STUDIO
-        </motion.div>
-        <h1 className="text-5xl md:text-6xl font-bold font-headline text-foreground tracking-tight">
-          Create a <span className="text-accent">Custom</span> Story
-        </h1>
-        <p className="mt-4 text-xl text-muted-foreground font-subheadline">
-          Fill in the magical details and watch your adventure come to life!
-        </p>
-      </div>
+    <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background">
+        <div className="container mx-auto px-4 py-8 pt-24 pb-32 sm:px-6 lg:px-8 max-w-5xl">
+          <div className="text-center mb-16 space-y-4">
+            <motion.div 
+              initial={{ opacity: 0, y: -20 }} 
+              animate={{ opacity: 1, y: 0 }}
+              className="inline-flex items-center gap-2 px-6 py-3 bg-primary/20 text-primary rounded-full text-sm font-black tracking-widest shadow-sm"
+            >
+              <WandSparkles size={20} className="animate-pulse" />
+              MAGIC STORY STUDIO
+            </motion.div>
+            <h1 className="text-6xl md:text-8xl font-bold font-headline text-foreground tracking-tight leading-tight">
+              Let's Make <span className="text-accent drop-shadow-sm">Magic!</span>
+            </h1>
+            <p className="mt-4 text-2xl text-muted-foreground font-subheadline max-w-2xl mx-auto">
+              Choose your ingredients and let the AI weave a magical adventure just for you!
+            </p>
+          </div>
 
-      <form
-        onSubmit={(e) => {
-            e.preventDefault();
-            onSubmit();
-        }}
-        className="space-y-10"
-      >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <Section title="Story Language">
-                <Select value={language} onValueChange={setLanguage}>
-                    <SelectTrigger className="h-12 rounded-xl">
-                        <SelectValue placeholder="Select a language" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        {languageOptions.map(lang => (
-                            <SelectItem key={lang} value={lang}>{lang}</SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
+          <form
+            onSubmit={(e) => {
+                e.preventDefault();
+                onSubmit();
+            }}
+            className="space-y-12"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <Section title="Story Language" icon={Music}>
+                    <Select value={language} onValueChange={setLanguage}>
+                        <SelectTrigger className="h-14 rounded-2xl text-lg font-bold border-2 border-primary/20">
+                            <SelectValue placeholder="Select a language" />
+                        </SelectTrigger>
+                        <SelectContent className="rounded-2xl">
+                            {languageOptions.map(lang => (
+                                <SelectItem key={lang} value={lang} className="text-lg font-bold py-3">{lang}</SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </Section>
+                <Section title="Reader's Age" icon={Star}>
+                    <div className="flex items-center gap-4">
+                        <Input 
+                            type="number" 
+                            value={age} 
+                            onChange={(e) => setAge(Number(e.target.value))}
+                            min={2}
+                            max={12}
+                            className="h-14 rounded-2xl text-2xl font-black text-center border-2 border-primary/20 focus:ring-primary"
+                        />
+                        <span className="text-xl font-bold text-muted-foreground">Years Old</span>
+                    </div>
+                </Section>
+            </div>
+            
+            <Section title="Page Format" icon={BookOpen}>
+                <Tabs value={aspectRatio} onValueChange={(value) => setAspectRatio(value as '16:9' | '9:16')} className="w-full">
+                    <TabsList className="grid w-full grid-cols-2 h-14 bg-muted/30 p-1.5 rounded-2xl border-2 border-primary/10">
+                        <TabsTrigger value="16:9" className="rounded-xl font-bold text-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Horizontal</TabsTrigger>
+                        <TabsTrigger value="9:16" className="rounded-xl font-bold text-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Vertical</TabsTrigger>
+                    </TabsList>
+                </Tabs>
             </Section>
-            <Section title="Reader's Age">
-                <Input 
-                    type="number" 
-                    value={age} 
-                    onChange={(e) => setAge(Number(e.target.value))}
-                    min={2}
-                    max={12}
-                    className="h-12 rounded-xl"
+
+            <Section title="What's the adventure about?" icon={Sparkles}>
+                <Textarea 
+                    placeholder="e.g., A brave little bear who finds a talking moon..."
+                    value={prompt}
+                    onChange={(e) => setPrompt(e.target.value)}
+                    className="min-h-[160px] rounded-3xl p-6 text-xl font-subheadline border-2 border-primary/20 focus:ring-primary shadow-inner bg-white"
                 />
             </Section>
-        </div>
-        
-        <Section title="Format">
-            <Tabs value={aspectRatio} onValueChange={(value) => setAspectRatio(value as '16:9' | '9:16')} className="w-full">
-                <TabsList className="grid w-full grid-cols-2 h-12 bg-muted p-1 rounded-xl">
-                    <TabsTrigger value="16:9" className="rounded-lg">Horizontal (16:9)</TabsTrigger>
-                    <TabsTrigger value="9:16" className="rounded-lg">Vertical (9:16)</TabsTrigger>
-                </TabsList>
-            </Tabs>
-        </Section>
+            
+            <Section title="Choose Plot Ingredients" icon={Star}>
+                <div className="flex flex-wrap gap-3">
+                    {plotOptions.map(opt => (
+                        <OptionPill key={opt.label} option={opt.label} icon={opt.icon} isSelected={selectedPlot.includes(opt.label)} onToggle={() => toggleSelection(opt.label, selectedPlot, setSelectedPlot)} />
+                    ))}
+                </div>
+            </Section>
 
-        <Section title="What's the adventure about?">
-            <Textarea 
-                placeholder="e.g., A brave mouse searching for the cheese moon."
-                value={prompt}
-                onChange={(e) => setPrompt(e.target.value)}
-                className="min-h-[120px] rounded-2xl p-4 text-lg border-2 focus:ring-primary"
-            />
-        </Section>
-        
-        <Section title="Choose Plot Themes">
-            <div className="flex flex-wrap gap-2">
-                {plotOptions.map(option => (
-                    <OptionPill key={option} option={option} isSelected={selectedPlot.includes(option)} onToggle={() => toggleSelection(option, selectedPlot, setSelectedPlot)} />
-                ))}
-            </div>
-        </Section>
+            <Section title="Pick a Moral Lesson" icon={Star}>
+                <div className="flex flex-wrap gap-3">
+                    {moralOptions.map(opt => (
+                        <OptionPill key={opt.label} option={opt.label} icon={opt.icon} isSelected={selectedMoral.includes(opt.label)} onToggle={() => toggleSelection(opt.label, selectedMoral, setSelectedMoral)} />
+                    ))}
+                </div>
+            </Section>
+            
+            <Section title="Art Style" icon={ImageIcon}>
+                <div className="flex flex-wrap gap-3">
+                    {styleOptions.map(opt => (
+                         <OptionPill key={opt.label} option={opt.label} icon={opt.icon} isSelected={selectedStyle === opt.label} onToggle={() => handleStyleSelect(opt.label)} />
+                    ))}
+                </div>
+            </Section>
 
-        <Section title="Pick a Moral Lesson">
-            <div className="flex flex-wrap gap-2">
-                {moralOptions.map(option => (
-                    <OptionPill key={option} option={option} isSelected={selectedMoral.includes(option)} onToggle={() => toggleSelection(option, selectedMoral, setSelectedMoral)} />
-                ))}
-            </div>
-        </Section>
-        
-        <Section title="Art Style">
-            <div className="flex flex-wrap gap-2">
-                {styleOptions.map(option => (
-                     <OptionPill key={option} option={option} isSelected={selectedStyle === option} onToggle={() => handleStyleSelect(option)} />
-                ))}
-            </div>
-        </Section>
-
-        {error && (
-          <Alert variant="destructive" className="rounded-2xl">
-            <AlertTitle>Magic Fizzled Out</AlertTitle>
-            <AlertDescription>{error}</AlertDescription>
-          </Alert>
-        )}
-
-        <div className="sticky bottom-24 pb-4 z-30">
-            <Button type="submit" disabled={isLoading || isUserLoading} size="lg" className="w-full h-16 text-xl rounded-2xl shadow-2xl shadow-primary/40 bg-primary hover:scale-[1.02] transition-transform">
-            {isLoading || isUserLoading ? (
-                <LoaderCircle className="animate-spin h-8 w-8" />
-            ) : (
-                <>
-                <WandSparkles className="mr-2 h-6 w-6" />
-                Generate My Story
-                </>
+            {error && (
+              <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
+                <Alert variant="destructive" className="rounded-3xl border-2 shadow-lg p-6">
+                    <AlertTitle className="text-xl font-black mb-2">The Magic Faded...</AlertTitle>
+                    <AlertDescription className="text-lg">{error}</AlertDescription>
+                </Alert>
+              </motion.div>
             )}
-            </Button>
+
+            <div className="sticky bottom-10 z-30 pb-10">
+                <Button 
+                    type="submit" 
+                    disabled={isLoading || isUserLoading} 
+                    size="lg" 
+                    className="w-full h-20 text-2xl font-black rounded-full shadow-[0_20px_40px_rgba(0,0,0,0.2)] bg-primary hover:bg-primary/90 hover:scale-[1.02] active:scale-95 transition-all"
+                >
+                {isLoading || isUserLoading ? (
+                    <motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}>
+                        <Sparkles className="h-10 w-10" />
+                    </motion.div>
+                ) : (
+                    <>
+                    <WandSparkles className="mr-3 h-8 w-8 animate-bounce" />
+                    WEAVE MY MAGIC STORY
+                    </>
+                )}
+                </Button>
+            </div>
+          </form>
         </div>
-      </form>
     </div>
   );
 }
