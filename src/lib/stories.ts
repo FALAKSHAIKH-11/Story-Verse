@@ -69,7 +69,7 @@ export const stories: Story[] = [
     nodes: {
        1: {
         id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
+        text: 'Liam stepped into the screen of his tablet and found himself in a forest where the trees were made of glowing neon circuits. He met Willow, a digital sprite who could turn binary code into sparkling butterflies. Together, they navigated a maze of light, solving puzzles to restore color to the faded pixels of the forest. By working together, they learned that magic exists even in the digital world.',
         imageId: 'enchanted-forest-cover',
         isEnd: true,
       },
@@ -198,7 +198,7 @@ export const stories: Story[] = [
     nodes: {
       1: {
         id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
+        text: 'Daisy climbed to the top of the Snowy Peaks and found a giant named Grumble who was crying because he had lost his glasses. Daisy used her bright yellow ribbon to help him see, and in return, Grumble gave her a ride on his shoulder above the clouds. They became the best of friends, proving that even giants can be gentle.',
         imageId: 'daisy-and-the-giant-cover',
         isEnd: true,
       },
@@ -274,7 +274,7 @@ export const stories: Story[] = [
     },
   },
   {
-    id: 'the-kind-bus-riders',
+    id: 'kind-bus-riders',
     title: 'The Kind Bus Riders',
     description: 'A story about everyday kindness in the city.',
     ageRange: 'all',
@@ -418,7 +418,7 @@ export const stories: Story[] = [
     nodes: {
       1: {
         id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
+        text: 'Rio looked up at the Great Blue Mountain and took a deep breath. With his dog Kaya by his side, he hiked through whispering pines and over sparkling streams. When they reached the peak, the entire world looked like a beautiful patchwork quilt below them. Rio realized that every big journey starts with one small, brave step.',
         imageId: 'rios-mountain-journey-cover',
         isEnd: true,
       },
@@ -436,7 +436,7 @@ export const stories: Story[] = [
     nodes: {
       1: {
         id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
+        text: 'Greece and Ege were playing hide-and-seek when they found a hidden gate covered in ivy. Behind it was a park filled with friendly dinosaurs! A giant Brontosaurus helped them reach the highest slide, and a group of Triceratops joined them for a game of tag. They promised to keep the secret of the Dino Park forever.',
         imageId: 'greece-ege-park-adventure-cover',
         isEnd: true,
       },
@@ -605,7 +605,7 @@ export const stories: Story[] = [
     nodes: {
       1: {
         id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
+        text: 'Lily was walking home when she met a fox who tried to trick her into giving away her basket of apples. Lily used her quick thinking to suggest a game of riddles instead. When the fox got stuck on the last riddle, Lily skipped away safely, sharing her apples with her grandmother. She proved that being clever is just as good as being fast.',
         imageId: 'clever-girl-fox-cover',
         isEnd: true,
       },
@@ -623,7 +623,7 @@ export const stories: Story[] = [
     nodes: {
       1: {
         id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
+        text: 'Cirrus felt happy and turned a bright, sunny yellow, while Cumulus felt a bit shy and turned a soft, peaceful pink. They drifted across the sky, teaching the birds and the trees that it is okay to show how you feel on the outside. When they hugged, they created a giant, beautiful rainbow that lasted all afternoon.',
         imageId: 'clouds-colourful-feelings-cover',
         isEnd: true,
       },
@@ -660,7 +660,7 @@ export const stories: Story[] = [
     nodes: {
       1: {
         id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
+        text: 'Yana couldn\'t sleep, so she closed her eyes and called for the Dream Sheep. Together, they jumped over a fence made of marshmallows and landed in a meadow of soft, glowing grass. The Dream Sheep sang a lullaby of whispering stars, and soon Yana was drifting into a world of happy adventures, knowing she was safe and loved.',
         imageId: 'yanas-sweet-sleep-cover',
         isEnd: true,
       },
@@ -754,7 +754,7 @@ export const stories: Story[] = [
     nodes: {
       1: {
         id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
+        text: 'King Simba sat upon Pride Rock, looking out over his vast kingdom. When a group of small animals lost their home in a storm, Simba didn\'t roar; he led the pride to build new shelters for them. Zazu watched with pride as the animals gathered together, realizing that a true king is measured by his heart, not his roar.',
         imageId: 'lion-king-kindness-cover',
         isEnd: true,
       },
@@ -772,7 +772,7 @@ export const stories: Story[] = [
     nodes: {
       1: {
         id: 1,
-        text: 'A new and exciting story will be available here soon. Check back later!',
+        text: 'Benjamin the Bunny hopped through the tall ferns, looking for the perfect dandelion. He met Hazel the Squirrel, who was busy gathering nuts. Instead of hopping away, Benjamin helped Hazel find a hidden acorn, and in return, Hazel shared her favorite sunny spot in the meadow. They spent the rest of the day sharing stories and learning that the best treats are the ones shared with friends.',
         imageId: 'bunnys-forest-friends-cover',
         isEnd: true,
       },
