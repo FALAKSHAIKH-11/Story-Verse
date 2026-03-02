@@ -39,6 +39,17 @@ export const Hair = ({ style = "hair1", color = "#451a03" }: { style?: string, c
         <rect x="30" y="22" width="40" height="4" rx="2" fill={color} />
       </g>
     ),
+    hair5: (
+      <g>
+        {/* Spiky Anime Hair modeled after provided image */}
+        <path 
+          d="M 25 35 L 20 25 L 28 28 L 22 15 L 35 22 L 30 5 L 45 18 L 50 0 L 55 18 L 70 5 L 65 22 L 78 15 L 72 28 L 80 25 L 75 35 Q 50 30 25 35 Z" 
+          fill={color} 
+        />
+        <path d="M 30 25 L 25 45 L 35 30" fill={color} />
+        <path d="M 70 25 L 75 45 L 65 30" fill={color} />
+      </g>
+    ),
   };
 
   return (

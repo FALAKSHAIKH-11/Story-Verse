@@ -54,6 +54,7 @@ const hairStyles = [
   { id: 'hair2', label: 'Bob', preview: (color: string) => <div className="w-20 h-20 relative"><Hair style="hair2" color={color} /></div> },
   { id: 'hair3', label: 'Curly', preview: (color: string) => <div className="w-20 h-20 relative"><Hair style="hair3" color={color} /></div> },
   { id: 'hair4', label: 'Beanie', preview: (color: string) => <div className="w-20 h-20 relative"><Hair style="hair4" color={color} /></div> },
+  { id: 'hair5', label: 'Anime', preview: (color: string) => <div className="w-20 h-20 relative"><Hair style="hair5" color={color} /></div> },
 ];
 
 const outfits = [
