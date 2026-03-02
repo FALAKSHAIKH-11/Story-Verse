@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -8,7 +7,7 @@ import { doc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { 
   CharacterBody, 
   KnightOutfit, 
@@ -30,8 +29,7 @@ import {
   Scissors, 
   Crown, 
   ChevronRight, 
-  ChevronLeft,
-  Info
+  ChevronLeft
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { generateHeroPortraitAction } from "@/app/actions";
@@ -52,24 +50,24 @@ const skinTones = [
 ];
 
 const hairStyles = [
-  { id: 'hair1', label: 'Spiky', icon: Scissors },
-  { id: 'hair2', label: 'Bob', icon: Scissors },
-  { id: 'hair3', label: 'Curly', icon: Scissors },
-  { id: 'hair4', label: 'Beanie', icon: Scissors },
+  { id: 'hair1', label: 'Spiky', preview: (color: string) => <div className="w-20 h-20 relative"><Hair style="hair1" color={color} /></div> },
+  { id: 'hair2', label: 'Bob', preview: (color: string) => <div className="w-20 h-20 relative"><Hair style="hair2" color={color} /></div> },
+  { id: 'hair3', label: 'Curly', preview: (color: string) => <div className="w-20 h-20 relative"><Hair style="hair3" color={color} /></div> },
+  { id: 'hair4', label: 'Beanie', preview: (color: string) => <div className="w-20 h-20 relative"><Hair style="hair4" color={color} /></div> },
 ];
 
 const outfits = [
-  { id: 'outfit1', label: 'Classic', icon: User },
-  { id: 'outfit2', label: 'Adventurer', icon: Shield },
-  { id: 'outfit3', label: 'Knight', icon: Shield },
-  { id: 'outfit4', label: 'Hero Cape', icon: Sparkles },
+  { id: 'outfit1', label: 'Classic', preview: () => <div className="w-20 h-20 relative"><CharacterBody color="#e5e7eb" pose="idle" /></div> },
+  { id: 'outfit2', label: 'Adventurer', preview: () => <div className="w-20 h-20 relative overflow-hidden"><AdventurerOutfit color="#92400e" /></div> },
+  { id: 'outfit3', label: 'Knight', preview: () => <div className="w-20 h-20 relative overflow-hidden"><KnightOutfit color="#C0C0C0" /></div> },
+  { id: 'outfit4', label: 'Hero Cape', preview: () => <div className="w-20 h-20 relative overflow-hidden"><SuperheroCape color="#ef4444" /></div> },
 ];
 
 const accessories = [
-  { id: 'none', label: 'None', icon: null },
-  { id: 'crown1', label: 'Magic Crown', icon: Crown },
-  { id: 'bag1', label: 'Adventurer Bag', icon: Shield },
-  { id: 'cap1', label: 'Cool Cap', icon: User },
+  { id: 'none', label: 'None', preview: () => <div className="w-20 h-20 flex items-center justify-center text-muted-foreground/30"><Shield size={40} /></div> },
+  { id: 'crown1', label: 'Magic Crown', preview: () => <div className="w-20 h-20 relative overflow-hidden"><Crown1 /></div> },
+  { id: 'bag1', label: 'Adventurer Bag', preview: () => <div className="w-20 h-20 relative overflow-hidden"><Bag1 /></div> },
+  { id: 'cap1', label: 'Cool Cap', preview: () => <div className="w-20 h-20 relative overflow-hidden"><Cap1 /></div> },
 ];
 
 const categories = [
@@ -273,12 +271,12 @@ export function CharacterCustomizer() {
           </div>
         </motion.div>
 
-        {/* Dynamic Attributes Grid (Replacing Stats Card with live data points) */}
+        {/* Dynamic Attributes Grid */}
         <div className="grid grid-cols-2 gap-4 px-2">
-            <AttributePill label="Hair" value={hairStyles.find(h => h.id === hairStyle)?.label || hairStyle} />
-            <AttributePill label="Outfit" value={outfits.find(o => o.id === outfit)?.label || outfit} />
-            <AttributePill label="Accessory" value={accessories.find(a => a.id === accessory)?.label || accessory} />
-            <AttributePill label="Skin Tone" value={skinTones.find(s => s.id === skinTone)?.label || skinTone} />
+            <AttributePill label="Hair" value={hairStyle} />
+            <AttributePill label="Outfit" value={outfit} />
+            <AttributePill label="Accessory" value={accessory} />
+            <AttributePill label="Skin Tone" value={skinTone} />
         </div>
       </div>
 
@@ -327,10 +325,9 @@ export function CharacterCustomizer() {
                     {personalities.map((p) => (
                       <SelectionTile 
                         key={p.id} 
-                        label={p.label} 
                         isSelected={personality.id === p.id} 
                         onClick={() => setPersonality(p)}
-                        icon={() => <span className="text-4xl">{p.emoji}</span>}
+                        preview={() => <span className="text-5xl">{p.emoji}</span>}
                       />
                     ))}
                   </div>
@@ -343,14 +340,13 @@ export function CharacterCustomizer() {
                 <h2 className="text-3xl font-headline flex items-center gap-3 text-primary">
                   <Scissors className="h-8 w-8" /> Hair Styles
                 </h2>
-                <div className="grid grid-cols-2 gap-5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
                   {hairStyles.map((h) => (
                     <SelectionTile 
                       key={h.id} 
-                      label={h.label} 
                       isSelected={hairStyle === h.id} 
                       onClick={() => { setHairStyle(h.id); setAiPortrait(null); }}
-                      icon={h.icon}
+                      preview={() => h.preview(currentSkinHex)}
                     />
                   ))}
                 </div>
@@ -362,14 +358,13 @@ export function CharacterCustomizer() {
                 <h2 className="text-3xl font-headline flex items-center gap-3 text-primary">
                   <Shield className="h-8 w-8" /> Magic Outfits
                 </h2>
-                <div className="grid grid-cols-2 gap-5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
                   {outfits.map((o) => (
                     <SelectionTile 
                       key={o.id} 
-                      label={o.label} 
                       isSelected={outfit === o.id} 
                       onClick={() => { setOutfit(o.id); setAiPortrait(null); }}
-                      icon={o.icon}
+                      preview={o.preview}
                     />
                   ))}
                 </div>
@@ -381,14 +376,13 @@ export function CharacterCustomizer() {
                 <h2 className="text-3xl font-headline flex items-center gap-3 text-primary">
                   <Crown className="h-8 w-8" /> Accessories
                 </h2>
-                <div className="grid grid-cols-2 gap-5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
                   {accessories.map((a) => (
                     <SelectionTile 
                       key={a.id} 
-                      label={a.label} 
                       isSelected={accessory === a.id} 
                       onClick={() => { setAccessory(a.id); setAiPortrait(null); }}
-                      icon={a.icon || Sparkles}
+                      preview={a.preview}
                     />
                   ))}
                 </div>
@@ -400,21 +394,14 @@ export function CharacterCustomizer() {
                 <h2 className="text-3xl font-headline flex items-center gap-3 text-primary">
                   <Palette className="h-8 w-8" /> Body Tones
                 </h2>
-                <div className="grid grid-cols-2 gap-5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
                   {skinTones.map((s) => (
-                    <button
-                      key={s.id}
+                    <SelectionTile 
+                      key={s.id} 
+                      isSelected={skinTone === s.id} 
                       onClick={() => { setSkinTone(s.id); setAiPortrait(null); }}
-                      className={cn(
-                        "flex items-center gap-6 p-8 rounded-[2.5rem] border-4 transition-all group",
-                        skinTone === s.id 
-                          ? "bg-primary/10 border-primary shadow-xl scale-105" 
-                          : "bg-white border-primary/5 hover:border-primary/20"
-                      )}
-                    >
-                      <div className="w-16 h-16 rounded-full border-4 border-white shadow-lg shrink-0 group-hover:scale-110 transition-transform" style={{ backgroundColor: s.hex }} />
-                      <span className="font-black text-xl">{s.label}</span>
-                    </button>
+                      preview={() => <div className="w-16 h-16 rounded-full border-4 border-white shadow-lg" style={{ backgroundColor: s.hex }} />}
+                    />
                   ))}
                 </div>
               </motion.div>
@@ -428,7 +415,7 @@ export function CharacterCustomizer() {
               <ChevronLeft className="mr-2" /> Previous Step
             </Button>
             <div className="flex gap-2">
-              {categories.map((c, i) => (
+              {categories.map((c) => (
                 <div 
                   key={c.id} 
                   className={cn(
@@ -448,21 +435,20 @@ export function CharacterCustomizer() {
   );
 }
 
-function SelectionTile({ label, isSelected, onClick, icon: Icon }: { label: string, isSelected: boolean, onClick: () => void, icon: any }) {
+function SelectionTile({ isSelected, onClick, preview: Preview }: { isSelected: boolean, onClick: () => void, preview: any }) {
   return (
     <button
       onClick={onClick}
       className={cn(
-        "flex flex-col items-center justify-center p-8 rounded-[3rem] border-4 transition-all gap-4 group",
+        "flex flex-col items-center justify-center aspect-square rounded-[2.5rem] border-4 transition-all group overflow-hidden",
         isSelected 
-          ? "bg-primary text-primary-foreground border-primary shadow-2xl scale-105" 
+          ? "bg-primary/10 text-primary-foreground border-primary shadow-2xl scale-105" 
           : "bg-white border-primary/5 hover:border-primary/20"
       )}
     >
-      <div className={cn("transition-transform group-hover:scale-125 duration-300", isSelected ? "text-primary-foreground" : "text-primary")}>
-        <Icon size={48} />
+      <div className="transition-transform group-hover:scale-125 duration-300">
+        <Preview />
       </div>
-      <span className="font-black text-lg tracking-tight uppercase">{label}</span>
     </button>
   );
 }
@@ -475,4 +461,3 @@ function AttributePill({ label, value }: { label: string, value: string }) {
     </div>
   );
 }
-
