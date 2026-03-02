@@ -146,10 +146,10 @@ const worlds = [
 ];
 
 const outfits = [
-  { id: 'none', label: 'Classic', icon: User },
-  { id: 'adventurer', label: 'Adventurer', icon: Globe },
-  { id: 'knight', label: 'Knight', icon: Shield },
-  { id: 'superhero', label: 'Hero Cape', icon: Zap },
+  { id: 'outfit1', label: 'Classic', icon: User },
+  { id: 'outfit2', label: 'Adventurer', icon: Globe },
+  { id: 'outfit3', label: 'Knight', icon: Shield },
+  { id: 'outfit4', label: 'Hero Cape', icon: Zap },
 ];
 
 const accessories = [
@@ -163,7 +163,7 @@ export function CharacterCustomizer() {
   const [heroName, setHeroName] = useState("Hero");
   const [personality, setPersonality] = useState(personalities[0]);
   const [hairStyle, setHairStyle] = useState("hair1");
-  const [outfit, setOutfit] = useState("none");
+  const [outfit, setOutfit] = useState("outfit1");
   const [accessory, setAccessory] = useState("none");
   const [bodyColor, setBodyColor] = useState(colors[0].hex);
   const [pose, setPose] = useState("idle");
@@ -370,11 +370,11 @@ export function CharacterCustomizer() {
               className="relative w-72 h-80 z-10"
             >
               <AnimatePresence mode="popLayout">
-                {outfit === 'superhero' && <SuperheroCape key="cape" />}
+                {outfit === 'outfit4' && <SuperheroCape key="cape" />}
                 <CharacterBody key="body" color={bodyColor} pose={pose} />
                 <Hair key="hair" style={hairStyle} />
-                {outfit === 'knight' && <KnightOutfit key="knight" />}
-                {outfit === 'adventurer' && <AdventurerOutfit key="adventurer" />}
+                {outfit === 'outfit3' && <KnightOutfit key="knight" />}
+                {outfit === 'outfit2' && <AdventurerOutfit key="adventurer" />}
                 {accessory === 'wizard-hat' && <WizardHat key="wizard" />}
                 {accessory === 'goggles' && <Goggles key="goggles" />}
                 <PowerEffect key="power" type={power} />
