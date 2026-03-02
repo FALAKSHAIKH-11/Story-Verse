@@ -1,4 +1,3 @@
-
 'use client';
 
 import { collection, query, orderBy } from 'firebase/firestore';
@@ -14,7 +13,8 @@ interface UserStory {
     id: string;
     title: string;
     story: string;
-    imagePrompt: string;
+    videoPrompt: string;
+    coverImageUrl?: string;
     style: string;
     aspectRatio: '16:9' | '9:16';
     createdAt: {
@@ -24,11 +24,12 @@ interface UserStory {
 }
 
 function UserStoryCard({ story }: { story: UserStory }) {
-    const imageUrl = `https://picsum.photos/seed/${story.title.replace(/\s/g, '-')}/${story.aspectRatio === '16:9' ? 800 : 450}/${story.aspectRatio === '16:9' ? 450 : 800}`;
+    // Priority: Generated Cover -> Default Picsum
+    const imageUrl = story.coverImageUrl || `https://picsum.photos/seed/${story.title.replace(/\s/g, '-')}/${story.aspectRatio === '16:9' ? 800 : 450}/${story.aspectRatio === '16:9' ? 450 : 800}`;
 
     return (
         <Link href={`/library/${story.id}`} className="group block h-full">
-            <Card className="overflow-hidden transition-all duration-300 ease-in-out group-hover:shadow-lg group-hover:-translate-y-1 bg-card rounded-2xl">
+            <Card className="overflow-hidden transition-all duration-300 ease-in-out group-hover:shadow-lg group-hover:-translate-y-1 bg-card rounded-2xl border-2 border-primary/5">
                 <div className={cn("relative w-full overflow-hidden", {
                     'aspect-video': story.aspectRatio === '16:9',
                     'aspect-[9/16]': story.aspectRatio === '9:16',
@@ -36,13 +37,13 @@ function UserStoryCard({ story }: { story: UserStory }) {
                     <Image
                         src={imageUrl}
                         alt={story.title}
-                        data-ai-hint={`${story.imagePrompt} ${story.style}`}
+                        data-ai-hint={`${story.videoPrompt.split(' ').slice(0, 2).join(' ')}`}
                         fill
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                 </div>
                  <div className="p-4">
-                    <h3 className="text-md font-bold text-foreground truncate">{story.title}</h3>
+                    <h3 className="text-md font-bold text-foreground truncate font-subheadline">{story.title}</h3>
                 </div>
             </Card>
         </Link>
@@ -110,7 +111,7 @@ export default function LibraryPage() {
                 <h1 className="text-4xl md:text-5xl font-bold font-headline text-foreground tracking-tight">
                     My <span className="text-accent">Library</span>
                 </h1>
-                <p className="mt-2 text-lg text-muted-foreground">All of your wonderful creations, saved in one place.</p>
+                <p className="mt-2 text-lg text-muted-foreground font-subheadline">All of your wonderful creations, saved in one place.</p>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
                 {stories.map(story => (

@@ -3,14 +3,14 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-import { generateStoryAction, generateAudioAction, generateVideoAction } from '@/app/actions';
+import { generateStoryAction, generateAudioAction, generateVideoAction, generateMagicImageAction } from '@/app/actions';
 import { type GenerateStoryOutput } from '@/ai/flows/generate-story';
 import { useUser, useFirestore, addDocumentNonBlocking, updateDocumentNonBlocking, useDoc, useMemoFirebase } from '@/firebase';
 import { collection, serverTimestamp, doc } from 'firebase/firestore';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { LoaderCircle, WandSparkles, Volume2, Film, Sparkles, RefreshCcw, Star, Music, BookOpen, PlayCircle, AlertTriangle, Compass, UserCircle } from 'lucide-react';
+import { LoaderCircle, WandSparkles, Volume2, Film, Sparkles, RefreshCcw, Star, Music, BookOpen, PlayCircle, AlertTriangle, Compass, UserCircle, Image as ImageIcon } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -99,8 +99,10 @@ export default function CreateStoryPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [isAudioLoading, setIsAudioLoading] = useState(false);
   const [isVideoLoading, setIsVideoLoading] = useState(false);
+  const [isImageLoading, setIsImageLoading] = useState(false);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [customVideoUrl, setCustomVideoUrl] = useState<string | null>(null);
+  const [coverImageUrl, setCoverImageUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   
   const router = useRouter();
@@ -151,6 +153,7 @@ export default function CreateStoryPage() {
     setStory(null);
     setAudioUrl(null);
     setCustomVideoUrl(null);
+    setCoverImageUrl(null);
     setCurrentStoryId(null);
 
     const result = await generateStoryAction({
@@ -174,7 +177,22 @@ export default function CreateStoryPage() {
 
     if (result.success) {
       setStory(result.data);
-      toast({ title: "Magic Complete!", description: "Your story has been written." });
+      
+      // Immediately generate a cover image that matches the story text
+      setIsImageLoading(true);
+      const imageResult = await generateMagicImageAction(
+        `${result.data.title}: ${result.data.videoPrompt}`,
+        selectedStyle || 'Pixar-inspired 3D render'
+      );
+      
+      let finalCoverUrl = null;
+      if (imageResult.success) {
+        setCoverImageUrl(imageResult.imageUrl);
+        finalCoverUrl = imageResult.imageUrl;
+      }
+      setIsImageLoading(false);
+
+      toast({ title: "Magic Complete!", description: "Your story and cover art are ready." });
 
       const storiesRef = collection(firestore, 'users', user.uid, 'userStories');
       const docRef = await addDocumentNonBlocking(storiesRef, {
@@ -182,6 +200,7 @@ export default function CreateStoryPage() {
         ...result.data,
         style: selectedStyle,
         aspectRatio: aspectRatio,
+        coverImageUrl: finalCoverUrl,
         createdAt: serverTimestamp(),
         characterName: characterData?.name || "Hero"
       });
@@ -253,15 +272,6 @@ export default function CreateStoryPage() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="relative"
             >
-              {/* Decorative Stars */}
-              <motion.div 
-                animate={{ rotate: 360 }} 
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                className="absolute -top-10 -left-10 text-accent opacity-20"
-              >
-                <Star size={100} />
-              </motion.div>
-
               <Card className="overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)] rounded-[3rem] border-none bg-white">
                   <div className={cn("relative w-full overflow-hidden bg-black group", {
                       'aspect-video': aspectRatio === '16:9',
@@ -280,13 +290,22 @@ export default function CreateStoryPage() {
                           </motion.div>
                         ) : (
                           <motion.div key="poster" className="absolute inset-0 flex flex-col items-center justify-center">
-                             <Image
-                              src={`https://picsum.photos/seed/${story.title.replace(/\s/g, '-')}/${aspectRatio === '16:9' ? 800 : 450}/${aspectRatio === '16:9' ? 450 : 800}`}
-                              alt={story.title}
-                              data-ai-hint={`${story.videoPrompt.split(' ').slice(0, 2).join(' ')}`}
-                              fill
-                              className={cn("object-cover opacity-50 blur-[2px]", isVideoLoading && "blur-md scale-105")}
-                              />
+                             {coverImageUrl ? (
+                               <Image
+                                src={coverImageUrl}
+                                alt={story.title}
+                                fill
+                                className={cn("object-cover transition-all", isVideoLoading && "blur-md scale-105 opacity-50")}
+                                />
+                             ) : (
+                               <Image
+                                src={`https://picsum.photos/seed/${story.title.replace(/\s/g, '-')}/${aspectRatio === '16:9' ? 800 : 450}/${aspectRatio === '16:9' ? 450 : 800}`}
+                                alt={story.title}
+                                data-ai-hint={`${story.videoPrompt.split(' ').slice(0, 2).join(' ')}`}
+                                fill
+                                className={cn("object-cover opacity-50 blur-[2px]", isVideoLoading && "blur-md scale-105")}
+                                />
+                             )}
                               <div className="z-10 text-center text-white p-6">
                                   {isVideoLoading ? (
                                       <div className="space-y-6">
@@ -301,27 +320,20 @@ export default function CreateStoryPage() {
                                             <p className="text-2xl font-headline drop-shadow-md">Weaving Motion Magic...</p>
                                             <p className="text-sm opacity-80 font-subheadline">This takes about a minute to bring your story to life! ✨</p>
                                           </div>
-                                          <div className="flex justify-center gap-1">
-                                            {[0, 1, 2].map((i) => (
-                                              <motion.div
-                                                key={i}
-                                                animate={{ scale: [1, 1.5, 1], opacity: [0.3, 1, 0.3] }}
-                                                transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}
-                                                className="w-2 h-2 rounded-full bg-primary"
-                                              />
-                                            ))}
-                                          </div>
                                       </div>
-                                  ) : (
-                                      <WandSparkles className="h-20 w-20 mx-auto opacity-30 animate-pulse mb-4" />
-                                  )}
+                                  ) : isImageLoading ? (
+                                     <div className="space-y-4">
+                                        <LoaderCircle className="h-12 w-12 animate-spin mx-auto text-primary" />
+                                        <p className="font-subheadline text-xl">Painting your story...</p>
+                                     </div>
+                                  ) : null}
                               </div>
                           </motion.div>
                         )}
                       </AnimatePresence>
                       
                       <div className="absolute bottom-6 right-6 flex flex-col sm:flex-row gap-3 z-20">
-                        {!customVideoUrl && !isVideoLoading && (
+                        {!customVideoUrl && !isVideoLoading && !isImageLoading && (
                           <Button 
                             onClick={handleAnimateStory} 
                             disabled={isVideoLoading}
