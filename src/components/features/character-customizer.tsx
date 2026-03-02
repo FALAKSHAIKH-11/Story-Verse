@@ -1,13 +1,15 @@
+
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useUser, useFirestore, setDocumentNonBlocking } from "@/firebase";
+import { useUser, useFirestore, setDocumentNonBlocking, useDoc, useMemoFirebase } from "@/firebase";
 import { doc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { 
   CharacterBody, 
   KnightOutfit, 
@@ -42,7 +44,8 @@ import {
   WandSparkles,
   Scissors,
   Briefcase,
-  Crown
+  Crown,
+  Info
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { generateHeroPortraitAction } from "@/app/actions";
@@ -181,6 +184,36 @@ export function CharacterCustomizer() {
   const firestore = useFirestore();
   const { toast } = useToast();
 
+  const characterRef = useMemoFirebase(() => {
+    if (!user) return null;
+    return doc(firestore, 'users', user.uid, 'characters', 'current');
+  }, [firestore, user]);
+
+  const { data: savedCharacter, isLoading: isCharLoading } = useDoc(characterRef);
+
+  // Sync saved Firestore data to local state on initial load
+  useEffect(() => {
+    if (savedCharacter) {
+      setHeroName(savedCharacter.name || "Hero");
+      setHairStyle(savedCharacter.hair || "hair1");
+      setOutfit(savedCharacter.outfit || "outfit1");
+      setAccessory(savedCharacter.accessory || "none");
+      setSkinTone(savedCharacter.skinTone || "tone1");
+      if (savedCharacter.personality) {
+        const p = personalities.find(pers => pers.id === savedCharacter.personality);
+        if (p) setPersonality(p);
+      }
+      if (savedCharacter.pose) setPose(savedCharacter.pose);
+      if (savedCharacter.power) setPower(savedCharacter.power);
+      if (savedCharacter.world) {
+          const w = worlds.find(wor => wor.id === savedCharacter.world);
+          if (w) setWorld(w);
+      }
+      if (savedCharacter.backstory) setBackstory(savedCharacter.backstory);
+      if (savedCharacter.aiPortrait) setAiPortrait(savedCharacter.aiPortrait);
+    }
+  }, [savedCharacter]);
+
   const currentSkinHex = skinTones.find(t => t.id === skinTone)?.hex || skinTones[0].hex;
 
   const handleRandomize = () => {
@@ -225,9 +258,9 @@ export function CharacterCustomizer() {
   const handleSave = () => {
     if (!user) return;
     setIsSaving(true);
-    const characterRef = doc(firestore, 'users', user.uid, 'characters', 'current');
+    const charRef = doc(firestore, 'users', user.uid, 'characters', 'current');
     
-    setDocumentNonBlocking(characterRef, {
+    setDocumentNonBlocking(charRef, {
       id: 'current',
       userId: user.uid,
       name: heroName,
@@ -250,6 +283,15 @@ export function CharacterCustomizer() {
       toast({ title: "Hero Saved!", description: `${heroName} is saved to your legend.` });
     }, 600);
   };
+
+  if (isCharLoading) {
+    return (
+      <div className="flex flex-col items-center justify-center p-12 space-y-4">
+        <LoaderCircle className="h-12 w-12 animate-spin text-primary" />
+        <p className="font-subheadline text-muted-foreground animate-pulse">Opening your Hero's Chest...</p>
+      </div>
+    );
+  }
 
   const progress = (step / 4) * 100;
 
@@ -355,7 +397,7 @@ export function CharacterCustomizer() {
               animate={{ y: 0, opacity: 1 }} 
               className={cn("text-3xl font-headline drop-shadow-sm transition-colors", aiPortrait ? "text-white" : "text-foreground")}
             >
-              Meet {heroName} – The {personality.label} {outfits.find(o => o.id === outfit)?.label || 'Adventurer'}
+              Meet {heroName}
             </motion.h3>
             <motion.p 
               key={personality.tagline} 
@@ -409,6 +451,42 @@ export function CharacterCustomizer() {
             <Dices size={24} />
           </Button>
         </motion.div>
+
+        {/* Structured Character Profile Card */}
+        <Card className="w-full rounded-[2rem] border-2 border-primary/20 shadow-lg overflow-hidden">
+          <CardHeader className="bg-primary/5 pb-3">
+            <CardTitle className="text-xl font-headline flex items-center gap-2">
+              <Info className="h-5 w-5 text-primary" />
+              Character Profile
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="pt-4 grid grid-cols-2 gap-y-3 gap-x-6">
+            <div className="space-y-1">
+              <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Name</p>
+              <p className="font-bold text-foreground">{heroName}</p>
+            </div>
+            <div className="space-y-1">
+              <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Role</p>
+              <p className="font-bold text-foreground">Hero</p>
+            </div>
+            <div className="space-y-1">
+              <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Hair</p>
+              <p className="font-mono text-sm bg-muted px-2 py-1 rounded inline-block">{hairStyle}</p>
+            </div>
+            <div className="space-y-1">
+              <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Outfit</p>
+              <p className="font-mono text-sm bg-muted px-2 py-1 rounded inline-block">{outfit}</p>
+            </div>
+            <div className="space-y-1">
+              <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Accessory</p>
+              <p className="font-mono text-sm bg-muted px-2 py-1 rounded inline-block">{accessory}</p>
+            </div>
+            <div className="space-y-1">
+              <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Skin Tone</p>
+              <p className="font-mono text-sm bg-muted px-2 py-1 rounded inline-block">{skinTone}</p>
+            </div>
+          </CardContent>
+        </Card>
 
         <div className="w-full grid grid-cols-2 gap-4">
           <Button 
