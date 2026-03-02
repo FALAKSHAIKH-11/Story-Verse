@@ -111,12 +111,11 @@ const personalities = [
   },
 ];
 
-const colors = [
-  { id: 'classic', hex: '#F5E0B7' },
-  { id: 'mint', hex: '#bbf7d0' },
-  { id: 'blue', hex: '#bfdbfe' },
-  { id: 'purple', hex: '#e9d5ff' },
-  { id: 'peach', hex: '#ffedd5' },
+const skinTones = [
+  { id: 'tone1', hex: '#F5E0B7', label: 'Classic' },
+  { id: 'tone2', hex: '#E0AC69', label: 'Tan' },
+  { id: 'tone3', hex: '#C68642', label: 'Warm' },
+  { id: 'tone4', hex: '#8D5524', label: 'Deep' },
 ];
 
 const hairStyles = [
@@ -169,7 +168,7 @@ export function CharacterCustomizer() {
   const [hairStyle, setHairStyle] = useState("hair1");
   const [outfit, setOutfit] = useState("outfit1");
   const [accessory, setAccessory] = useState("none");
-  const [bodyColor, setBodyColor] = useState(colors[0].hex);
+  const [skinTone, setSkinTone] = useState("tone1");
   const [pose, setPose] = useState("idle");
   const [power, setPower] = useState("none");
   const [world, setWorld] = useState(worlds[0]);
@@ -182,6 +181,8 @@ export function CharacterCustomizer() {
   const firestore = useFirestore();
   const { toast } = useToast();
 
+  const currentSkinHex = skinTones.find(t => t.id === skinTone)?.hex || skinTones[0].hex;
+
   const handleRandomize = () => {
     const names = ["Zane", "Nova", "Aria", "Leo", "Luna", "Kai", "Milo", "Sora", "Elara"];
     const randomName = names[Math.floor(Math.random() * names.length)];
@@ -192,7 +193,7 @@ export function CharacterCustomizer() {
     setHairStyle(hairStyles[Math.floor(Math.random() * hairStyles.length)].id);
     setOutfit(outfits[Math.floor(Math.random() * outfits.length)].id);
     setAccessory(accessories[Math.floor(Math.random() * accessories.length)].id);
-    setBodyColor(colors[Math.floor(Math.random() * colors.length)].hex);
+    setSkinTone(skinTones[Math.floor(Math.random() * skinTones.length)].id);
     setPose(poses[Math.floor(Math.random() * poses.length)].id);
     setPower(powers[Math.floor(Math.random() * powers.length)].id);
     setWorld(worlds[Math.floor(Math.random() * worlds.length)]);
@@ -207,7 +208,7 @@ export function CharacterCustomizer() {
       personality: personality.label,
       outfit: outfits.find(o => o.id === outfit)?.label || outfit,
       accessory: accessories.find(a => a.id === accessory)?.label || accessory,
-      color: bodyColor,
+      color: currentSkinHex,
       power: powers.find(p => p.id === power)?.label || power,
       world: world.label,
     });
@@ -234,7 +235,7 @@ export function CharacterCustomizer() {
       hair: hairStyle,
       outfit: outfit,
       accessory: accessory,
-      skinTone: bodyColor,
+      skinTone: skinTone,
       personality: personality.id,
       pose: pose,
       power: power,
@@ -368,14 +369,14 @@ export function CharacterCustomizer() {
 
           {!aiPortrait && (
             <motion.div 
-              key={`${outfit}-${accessory}-${bodyColor}-${pose}-${power}-${hairStyle}`}
+              key={`${outfit}-${accessory}-${skinTone}-${pose}-${power}-${hairStyle}`}
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               className="relative w-72 h-80 z-10"
             >
               <AnimatePresence mode="popLayout">
                 {outfit === 'outfit4' && <SuperheroCape key="cape" />}
-                <CharacterBody key="body" color={bodyColor} pose={pose} />
+                <CharacterBody key="body" color={currentSkinHex} pose={pose} />
                 <Hair key="hair" style={hairStyle} />
                 {outfit === 'outfit3' && <KnightOutfit key="knight" />}
                 {outfit === 'outfit2' && <AdventurerOutfit key="adventurer" />}
@@ -557,18 +558,19 @@ export function CharacterCustomizer() {
                 <div className="space-y-4">
                   <label className="text-lg font-bold">Body Tone</label>
                   <div className="flex gap-4">
-                    {colors.map((c) => (
+                    {skinTones.map((c) => (
                       <button
                         key={c.id}
                         onClick={() => {
-                          setBodyColor(c.hex);
+                          setSkinTone(c.id);
                           setAiPortrait(null);
                         }}
                         className={cn(
                           "h-12 w-12 rounded-full border-4 transition-all hover:scale-110",
-                          bodyColor === c.hex ? "border-primary shadow-md" : "border-transparent"
+                          skinTone === c.id ? "border-primary shadow-md" : "border-transparent"
                         )}
                         style={{ backgroundColor: c.hex }}
+                        title={c.label}
                       />
                     ))}
                   </div>
