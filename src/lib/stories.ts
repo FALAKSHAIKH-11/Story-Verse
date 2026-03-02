@@ -439,6 +439,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'Greece and Ege were playing hide-and-seek when they found a hidden gate covered in ivy. Behind it was a park filled with friendly dinosaurs! A giant Brontosaurus helped them reach the highest slide, and a group of Triceratops joined them for a game of tag. They promised to keep the secret of the Dino Park forever.',
         imageId: 'greece-ege-park-adventure-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOenDdnZ1bU',
         isEnd: true,
       },
     },
