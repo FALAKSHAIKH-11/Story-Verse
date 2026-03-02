@@ -3,151 +3,58 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * FIRESTORE SECURITY RULES DOCUMENTATION
+     * FIRESTORE SECURITY RULES
      *
-     * Core Philosophy: 
-     * This ruleset implements a strict user-ownership model for personal data while maintaining 
-     * a global read-only model for game content (Stories, Mini-games, and Assets). 
-     * It prioritizes Authorization Independence by using path-based wildcards and 
-     * denormalized ownership fields to avoid expensive get() calls.
-     *
-     * Data Structure:
      * - /users/{userId}: Private user profile.
-     * - /users/{userId}/characters/{characterId}: User-created avatar configurations.
-     * - /users/{userId}/storyProgress/{storyId}: User-specific interactive story tracking.
-     * - /stories/{storyId}: Public interactive story definitions.
-     * - /miniGames/{miniGameId}: Public interactive game configurations.
-     * - /characterAssets/{assetType}/{assetId}: Public layered avatar assets (hair, outfits, etc).
-     *
-     * Key Security Decisions:
-     * 1. Ownership Enforcement: All data under /users/{userId} is strictly restricted to the owner.
-     * 2. Immutable Links: Critical relational fields like userId or document IDs are validated 
-     *    on creation and enforced as immutable on updates.
-     * 3. Public Read Access: Stories and Assets are publicly readable to allow anonymous or 
-     *    unauthenticated browsing, as requested for the kid-friendly experience.
-     * 4. Admin-Only Writes: All global content (Stories, Assets) is read-only via rules. 
-     *    Write operations are denied here and should be handled by administrative SDKs or specific roles.
-     *
-     * Denormalization for Authorization:
-     * Documents like 'Character' and 'UserStoryProgress' include a 'userId' field that MUST match 
-     * the parent path wildcard. This allows the rules to perform lightning-fast authorization 
-     * checks without fetching parent documents.
+     * - /users/{userId}/characters/{characterId}: User-created characters with layered asset IDs.
+     * - /users/{userId}/userStories/{storyId}: Generated stories saved by the user.
+     * - /stories/{storyId}: Public curated story content.
      */
 
-    // --- Helper Functions ---
-
-    /** Checks if the request is from an authenticated user. */
     function isSignedIn() {
       return request.auth != null;
     }
 
-    /** Validates if the authenticated user's UID matches the provided userId. */
     function isOwner(userId) {
       return isSignedIn() && request.auth.uid == userId;
     }
 
-    /** Validates ownership and ensures the document exists for update/delete operations. */
-    function isExistingOwner(userId) {
-      return resource != null && isOwner(userId);
-    }
-
-    /** Enforces that a field in the document remains unchanged during an update. */
-    function isUnchanged(fieldName) {
-      return request.resource.data[fieldName] == resource.data[fieldName];
-    }
-
-    // --- Collection Rules ---
-
-    /**
-     * @description Rules for UserProfile documents.
-     * @path /users/{userId}
-     * @allow (create, update, get) if the auth.uid matches the document ID.
-     * @deny (list) to prevent user enumeration.
-     * @principle Ownership and Self-Creation.
-     */
     match /users/{userId} {
-      allow get: if isOwner(userId);
-      allow list: if false;
-      allow create: if isOwner(userId) && request.resource.data.id == userId;
-      allow update: if isExistingOwner(userId) && isUnchanged('id');
-      allow delete: if isExistingOwner(userId);
+      allow get, write: if isOwner(userId);
 
-      /**
-       * @description Rules for Character customization documents.
-       * @path /users/{userId}/characters/{characterId}
-       * @allow (get, list, create, update, delete) if the user owns the parent path.
-       * @deny (all) if the user ID in the path does not match the authenticated user.
-       * @principle Path-based ownership and relational integrity.
-       */
       match /characters/{characterId} {
-        allow get, list: if isOwner(userId);
-        allow create: if isOwner(userId) && request.resource.data.userId == userId;
-        allow update: if isExistingOwner(userId) && isUnchanged('userId');
-        allow delete: if isExistingOwner(userId);
+        allow read, write: if isOwner(userId);
       }
 
-      /**
-       * @description Rules for tracking story progress.
-       * @path /users/{userId}/storyProgress/{storyId}
-       * @allow (all) for the specific user owner.
-       * @deny (all) if accessed by another user.
-       * @principle Structural segregation of private user data.
-       */
+      match /userStories/{storyId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      // Support for old subcollection name if needed, or legacy progress
       match /storyProgress/{storyId} {
-        allow get, list: if isOwner(userId);
-        allow create: if isOwner(userId) && request.resource.data.userId == userId;
-        allow update: if isExistingOwner(userId) && isUnchanged('userId');
-        allow delete: if isExistingOwner(userId);
+        allow read, write: if isOwner(userId);
       }
     }
 
-    /**
-     * @description Rules for global Stories.
-     * @path /stories/{storyId}
-     * @allow (get, list) for all users.
-     * @deny (create, update, delete) for all users (Admin managed).
-     * @principle Public Read with Owner-Only (Admin) Writes.
-     */
     match /stories/{storyId} {
-      allow get, list: if true;
-      allow create, update, delete: if false;
-
-      /** Nested Scenes within a story. */
+      allow read: if true;
+      allow write: if false; // Admin only
+      
       match /scenes/{sceneId} {
-        allow get, list: if true;
-        allow create, update, delete: if false;
-
-        /** Nested Choices within a scene. */
+        allow read: if true;
         match /choices/{choiceId} {
-          allow get, list: if true;
-          allow create, update, delete: if false;
+          allow read: if true;
         }
       }
     }
 
-    /**
-     * @description Rules for MiniGame configurations.
-     * @path /miniGames/{miniGameId}
-     * @allow (get, list) for all users.
-     * @deny (create, update, delete) for all users.
-     * @principle Read-only global content.
-     */
-    match /miniGames/{miniGameId} {
-      allow get, list: if true;
-      allow create, update, delete: if false;
-    }
-
-    /**
-     * @description Rules for Character Assets (hair, outfits, etc).
-     * @path /characterAssets/{assetType}/{assetId}
-     * @allow (get, list) for all users to browse available avatar parts.
-     * @deny (create, update, delete) for all users.
-     * @principle Public asset catalog.
-     */
     match /characterAssets/{assetType}/{assetId} {
-      allow get, list: if true;
-      allow create, update, delete: if false;
+      allow read: if true;
+      allow write: if false;
     }
-
+    
+    match /miniGames/{miniGameId} {
+      allow read: if true;
+    }
   }
 }

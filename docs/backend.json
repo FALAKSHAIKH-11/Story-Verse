@@ -41,7 +41,7 @@
         },
         "activeCharacterId": {
           "type": "string",
-          "description": "Reference to the currently selected active Character for this user. (Relationship: UserProfile 1:1 Character)"
+          "description": "Reference to the currently selected active Character for this user."
         }
       },
       "required": [
@@ -50,15 +50,76 @@
         "age",
         "readingLevel",
         "createdDate",
-        "lastActiveDate",
-        "activeCharacterId"
+        "lastActiveDate"
+      ]
+    },
+    "Character": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Character",
+      "type": "object",
+      "description": "Represents a customizable character for layered avatar customization.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Character entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who owns this character."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the character."
+        },
+        "role": {
+          "type": "string",
+          "description": "The character's role (e.g., 'hero', 'friend', 'explorer')."
+        },
+        "hair": {
+          "type": "string",
+          "description": "Selected hair style ID (e.g., 'hair1')."
+        },
+        "outfit": {
+          "type": "string",
+          "description": "Selected outfit ID (e.g., 'outfit1')."
+        },
+        "accessory": {
+          "type": "string",
+          "description": "Selected accessory ID (e.g., 'crown1', 'none')."
+        },
+        "skinTone": {
+          "type": "string",
+          "description": "Selected skin tone ID or hex value (e.g., 'tone1')."
+        },
+        "personality": {
+          "type": "string",
+          "description": "The hero's personality trait."
+        },
+        "power": {
+          "type": "string",
+          "description": "The hero's special ability."
+        },
+        "world": {
+          "type": "string",
+          "description": "The hero's home world ID."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "role",
+        "hair",
+        "outfit",
+        "accessory",
+        "skinTone"
       ]
     },
     "Story": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Story",
       "type": "object",
-      "description": "Represents an interactive story available in the app, with details for selection and display.",
+      "description": "Represents an interactive story available in the app.",
       "properties": {
         "id": {
           "type": "string",
@@ -70,24 +131,15 @@
         },
         "description": {
           "type": "string",
-          "description": "A brief summary or synopsis of the story."
+          "description": "A brief summary of the story."
         },
         "theme": {
           "type": "string",
-          "description": "The main theme or genre of the story (e.g., 'fantasy', 'mystery', 'adventure')."
+          "description": "The main theme of the story."
         },
         "ageRange": {
           "type": "string",
-          "description": "The recommended age range for the story (e.g., '3-5', '6-8', 'all ages')."
-        },
-        "coverImageUrl": {
-          "type": "string",
-          "description": "URL to the cover image of the story for display in selection menus.",
-          "format": "uri"
-        },
-        "firstSceneId": {
-          "type": "string",
-          "description": "Reference to the initial Scene of this story. (Relationship: Story 1:1 Scene)"
+          "description": "The recommended age range."
         }
       },
       "required": [
@@ -95,277 +147,14 @@
         "title",
         "description",
         "theme",
-        "ageRange",
-        "coverImageUrl",
-        "firstSceneId"
-      ]
-    },
-    "Scene": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Scene",
-      "type": "object",
-      "description": "Represents a distinct segment or 'page' within a story, containing content, narration, and potentially interactive elements.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Scene entity."
-        },
-        "storyId": {
-          "type": "string",
-          "description": "Reference to the Story this scene belongs to. (Relationship: Story 1:N Scene)"
-        },
-        "title": {
-          "type": "string",
-          "description": "An optional title for the scene."
-        },
-        "narrationText": {
-          "type": "string",
-          "description": "The text content of the scene to be displayed and narrated."
-        },
-        "animationUrl": {
-          "type": "string",
-          "description": "URL to the animated visual content for this scene.",
-          "format": "uri"
-        },
-        "narrationAudioUrl": {
-          "type": "string",
-          "description": "URL to the audio file containing the narration for this scene.",
-          "format": "uri"
-        },
-        "miniGameId": {
-          "type": "string",
-          "description": "Optional reference to a MiniGame integrated into this scene. (Relationship: Scene 1:1 MiniGame)"
-        },
-        "isEndingScene": {
-          "type": "boolean",
-          "description": "Indicates if this scene marks an ending point for a story path."
-        }
-      },
-      "required": [
-        "id",
-        "storyId",
-        "narrationText",
-        "animationUrl",
-        "narrationAudioUrl",
-        "isEndingScene"
-      ]
-    },
-    "Choice": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Choice",
-      "type": "object",
-      "description": "Represents an interactive decision point presented to the user within a story scene, leading to different plot branches.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Choice entity."
-        },
-        "sceneId": {
-          "type": "string",
-          "description": "Reference to the Scene where this choice is presented. (Relationship: Scene 1:N Choice)"
-        },
-        "choiceText": {
-          "type": "string",
-          "description": "The descriptive text for the choice option presented to the user."
-        },
-        "nextSceneId": {
-          "type": "string",
-          "description": "Reference to the Scene that will be displayed if this choice is selected. (Relationship: Choice 1:1 Scene)"
-        }
-      },
-      "required": [
-        "id",
-        "sceneId",
-        "choiceText",
-        "nextSceneId"
-      ]
-    },
-    "MiniGame": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "MiniGame",
-      "type": "object",
-      "description": "Defines an interactive mini-game embedded within a story scene to enhance engagement.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the MiniGame entity."
-        },
-        "name": {
-          "type": "string",
-          "description": "The name of the mini-game (e.g., 'Jigsaw Puzzle', 'Drawing Challenge')."
-        },
-        "description": {
-          "type": "string",
-          "description": "A brief description of the mini-game's objective or gameplay."
-        },
-        "type": {
-          "type": "string",
-          "description": "The category or type of the mini-game (e.g., 'puzzle', 'drawing', 'matching', 'memory')."
-        },
-        "configJson": {
-          "type": "string",
-          "description": "A JSON string containing configuration specific to the mini-game (e.g., puzzle image URL, drawing prompts, correct answers)."
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "description",
-        "type",
-        "configJson"
-      ]
-    },
-    "Character": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Character",
-      "type": "object",
-      "description": "Represents a customizable character created by a user, including selected appearance parts.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Character entity."
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to the UserProfile who owns this character. (Relationship: UserProfile 1:N Character)"
-        },
-        "name": {
-          "type": "string",
-          "description": "The name given to the character by the user."
-        },
-        "role": {
-          "type": "string",
-          "description": "The narrative role of the character (e.g., 'hero', 'friend', 'explorer')."
-        },
-        "hairId": {
-          "type": "string",
-          "description": "Reference to the selected CharacterAsset for hair style. (Relationship: Character 1:1 CharacterAsset of type 'hair')"
-        },
-        "outfitId": {
-          "type": "string",
-          "description": "Reference to the selected CharacterAsset for outfit. (Relationship: Character 1:1 CharacterAsset of type 'outfit')"
-        },
-        "accessoryId": {
-          "type": "string",
-          "description": "Reference to the selected CharacterAsset for accessory. (Relationship: Character 1:1 CharacterAsset of type 'accessory')"
-        },
-        "skinToneId": {
-          "type": "string",
-          "description": "Reference to the selected CharacterAsset for skin tone. (Relationship: Character 1:1 CharacterAsset of type 'skinTone')"
-        }
-      },
-      "required": [
-        "id",
-        "userId",
-        "name",
-        "role",
-        "hairId",
-        "outfitId",
-        "accessoryId",
-        "skinToneId"
-      ]
-    },
-    "CharacterAsset": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "CharacterAsset",
-      "type": "object",
-      "description": "Defines a specific customizable asset part (e.g., hair style, outfit, accessory, skin tone) available for characters.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the CharacterAsset entity (e.g., 'hair1', 'outfitA')."
-        },
-        "type": {
-          "type": "string",
-          "description": "The type of character asset (e.g., 'hair', 'outfit', 'accessory', 'skinTone')."
-        },
-        "name": {
-          "type": "string",
-          "description": "A display name for the asset (e.g., 'Curly Bob', 'Astronaut Suit')."
-        },
-        "imageUrl": {
-          "type": "string",
-          "description": "URL to the image file for this character asset, used for layering.",
-          "format": "uri"
-        },
-        "thumbnailUrl": {
-          "type": "string",
-          "description": "URL to a smaller thumbnail image of the asset for selection UI.",
-          "format": "uri"
-        },
-        "category": {
-          "type": "string",
-          "description": "Optional categorization for the asset (e.g., 'casual', 'formal', 'fantasy')."
-        }
-      },
-      "required": [
-        "id",
-        "type",
-        "name",
-        "imageUrl",
-        "thumbnailUrl"
-      ]
-    },
-    "UserStoryProgress": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "UserStoryProgress",
-      "type": "object",
-      "description": "Tracks a user's progress within a specific story, including their current location and completed paths for recommendation purposes.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the UserStoryProgress entity."
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to the UserProfile making the progress. (Relationship: UserProfile 1:N UserStoryProgress)"
-        },
-        "storyId": {
-          "type": "string",
-          "description": "Reference to the Story being played. (Relationship: Story 1:N UserStoryProgress)"
-        },
-        "lastSceneId": {
-          "type": "string",
-          "description": "Reference to the last Scene the user was on in this story. (Relationship: UserStoryProgress 1:1 Scene)"
-        },
-        "completedPathIds": {
-          "type": "array",
-          "description": "An array of IDs of 'ending scenes' that the user has successfully reached in this story, tracking unique story paths completed. (Relationship: UserStoryProgress N:N Scene)",
-          "items": {
-            "type": "string"
-          }
-        },
-        "isCompleted": {
-          "type": "boolean",
-          "description": "Indicates if the user has completed at least one path in this story."
-        },
-        "startTime": {
-          "type": "string",
-          "description": "Timestamp when the user started playing this story.",
-          "format": "date-time"
-        },
-        "lastUpdatedTime": {
-          "type": "string",
-          "description": "Timestamp when the user's progress in this story was last updated.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "userId",
-        "storyId",
-        "lastSceneId",
-        "completedPathIds",
-        "isCompleted",
-        "startTime",
-        "lastUpdatedTime"
+        "ageRange"
       ]
     }
   },
   "auth": {
     "providers": [
       "password",
-      "anonymous"
+      "google"
     ]
   },
   "firestore": {
@@ -377,11 +166,11 @@
           "schema": {
             "$ref": "#/backend/entities/UserProfile"
           },
-          "description": "Stores individual user profiles. Each document is owned by the authenticated user (`userId`). This structure ensures private data access for each user.",
+          "description": "Stores individual user profiles.",
           "params": [
             {
               "name": "userId",
-              "description": "The unique ID of the user, matching request.auth.uid."
+              "description": "The unique ID of the user."
             }
           ]
         }
@@ -393,11 +182,11 @@
           "schema": {
             "$ref": "#/backend/entities/Character"
           },
-          "description": "Stores customizable characters created by a specific user. This subcollection structure enforces path-based ownership, where each character document explicitly includes 'userId' for Authorization Independence. Rules can easily verify request.auth.uid against the path's 'userId' and the document's 'userId' field, supporting secure QAPs for listing user-owned characters.",
+          "description": "Stores customizable characters created by a user. Supports layered customization assets stored in /hair, /outfits, /accessories, and /skin folders.",
           "params": [
             {
               "name": "userId",
-              "description": "The unique ID of the user who owns the character."
+              "description": "The ID of the owner."
             },
             {
               "name": "characterId",
@@ -405,124 +194,8 @@
             }
           ]
         }
-      },
-      {
-        "path": "/users/{userId}/storyProgress/{storyId}",
-        "definition": {
-          "entityName": "UserStoryProgress",
-          "schema": {
-            "$ref": "#/backend/entities/UserStoryProgress"
-          },
-          "description": "Tracks a user's progress within a specific story. This subcollection is private to the user, with 'userId' explicitly stored in each document for Authorization Independence and simplified access rules.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique ID of the user making progress."
-            },
-            {
-              "name": "storyId",
-              "description": "The unique ID of the story for which progress is tracked."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/stories/{storyId}",
-        "definition": {
-          "entityName": "Story",
-          "schema": {
-            "$ref": "#/backend/entities/Story"
-          },
-          "description": "Stores definitions of interactive stories available in the app. These are globally accessible and generally read-only for users, managed by administrators.",
-          "params": [
-            {
-              "name": "storyId",
-              "description": "The unique ID of the story."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/stories/{storyId}/scenes/{sceneId}",
-        "definition": {
-          "entityName": "Scene",
-          "schema": {
-            "$ref": "#/backend/entities/Scene"
-          },
-          "description": "Stores individual scenes that make up a story. Nested under '/stories', these are globally accessible and read-only for users.",
-          "params": [
-            {
-              "name": "storyId",
-              "description": "The unique ID of the parent story."
-            },
-            {
-              "name": "sceneId",
-              "description": "The unique ID of the scene."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/stories/{storyId}/scenes/{sceneId}/choices/{choiceId}",
-        "definition": {
-          "entityName": "Choice",
-          "schema": {
-            "$ref": "#/backend/entities/Choice"
-          },
-          "description": "Defines interactive choices within a scene, leading to different story paths. Nested under '/scenes', these are globally accessible and read-only for users.",
-          "params": [
-            {
-              "name": "storyId",
-              "description": "The unique ID of the grandparent story."
-            },
-            {
-              "name": "sceneId",
-              "description": "The unique ID of the parent scene."
-            },
-            {
-              "name": "choiceId",
-              "description": "The unique ID of the choice."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/miniGames/{miniGameId}",
-        "definition": {
-          "entityName": "MiniGame",
-          "schema": {
-            "$ref": "#/backend/entities/MiniGame"
-          },
-          "description": "Stores definitions of interactive mini-games, reusable across different stories/scenes. These are globally accessible and generally read-only for users.",
-          "params": [
-            {
-              "name": "miniGameId",
-              "description": "The unique ID of the mini-game."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/characterAssets/{assetType}s/{assetId}",
-        "definition": {
-          "entityName": "CharacterAsset",
-          "schema": {
-            "$ref": "#/backend/entities/CharacterAsset"
-          },
-          "description": "Stores definitions of character customization assets (hair, outfits, accessories, skin tones). This structure segregates assets by 'assetType' (e.g., 'hairs', 'outfits') for clear organization and efficient querying (QAPs) of specific asset types. All assets are globally readable.",
-          "params": [
-            {
-              "name": "assetType",
-              "description": "The type of the character asset (e.g., 'hair', 'outfit', 'accessory', 'skinTone'). Note the 's' suffix in the path for pluralization (e.g., 'hairs', 'outfits')."
-            },
-            {
-              "name": "assetId",
-              "description": "The unique ID of the specific character asset."
-            }
-          ]
-        }
       }
     ],
-    "reasoning": "The Firestore structure is designed following the core principles of Authorization Independence, Structural Segregation, and clear Access Modeling. For user-specific data like character profiles and story progress, a hierarchical path-based ownership model is adopted, nesting these under a user's unique ID. This allows for highly secure and performant access control.\n\nSpecifically, for the `Character` entity, which represents a customizable character, the structure `users/{userId}/characters/{characterId}` is recommended instead of a top-level 'characters' collection. This design choice is critical for **Authorization Independence** and **QAPs (Queries as Authorizations)**. Each `Character` document will contain a `userId` field, explicitly denormalizing ownership. This means that security rules can evaluate access for a specific character document by simply checking if `request.auth.uid == resource.data.userId` (or `request.auth.uid == userId` from the path wildcard) without requiring any `get()` operations on the parent user document. This eliminates hierarchical authorization dependencies, making rules robust and efficient. For instance, when a user queries their characters (`/users/{userId}/characters`), the rules can ensure `request.auth.uid` matches `userId` from the path, acting as a natural filter (QAP).\n\n**Structural Segregation** is maintained by ensuring that all documents within `/users/{userId}/characters` share the same security posture (owned by `userId`). This avoids mixing public and private data in the same collection, simplifying security rules and enhancing debuggability.\n\nFor `CharacterAsset` entities, which represent hair, outfits, etc., a collection `characterAssets/{assetType}s/{assetId}` (e.g., `/characterAssets/hairs/{hairId}`) is recommended. This structure segregates assets by their type, allowing for efficient **QAPs** when listing all available 'hair' assets or 'outfits'. All character assets are considered globally readable, facilitating easy customization options for users.\n\nFirebase Storage folders for character asset layering will directly mirror the categorization in Firestore, with folders like `/hair`, `/outfits`, `/accessories`, and `/skin` to store the actual image files. The `imageUrl` fields in `CharacterAsset` documents will point to these storage locations.\n\n**Example Test Document (for `/users/{testUserId}/characters/{autoGeneratedId}`):**\n```json\n{\n  \"userId\": \"testUserId\",\n  \"name\": \"Test Kid\",\n  \"role\": \"Hero\",\n  \"hairId\": \"hair1\",\n  \"outfitId\": \"outfit1\",\n  \"accessoryId\": \"none\",\n  \"skinToneId\": \"tone1\"\n}\n```"
+    "reasoning": "The character system uses a layered customization approach. Character documents store IDs for specific assets (hair, outfits, etc.) which are then rendered on the client. Firebase Storage is organized into subfolders (/hair, /outfits, /accessories, /skin) to mirror this structure. A default test document can be added at /users/test-user/characters/test-kid with name 'Test Kid' and role 'Hero'."
   }
 }

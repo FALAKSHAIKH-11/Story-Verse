@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -210,17 +209,22 @@ export function CharacterCustomizer() {
   const handleSave = () => {
     if (!user) return;
     setIsSaving(true);
-    const customizationRef = doc(firestore, 'users', user.uid, 'characterCustomizations', 'current');
-    setDocumentNonBlocking(customizationRef, {
+    // Saving to the dedicated 'characters' collection under the user
+    const characterRef = doc(firestore, 'users', user.uid, 'characters', 'current');
+    
+    // Using new field names: hair, outfit, accessory, skinTone
+    setDocumentNonBlocking(characterRef, {
       id: 'current',
       userId: user.uid,
       name: heroName,
+      role: 'Hero', // Default role as requested
+      hair: 'hair1', // Default hair asset ID for now
+      outfit: outfit,
+      accessory: accessory,
+      skinTone: bodyColor, // Map bodyColor hex to skinTone field
       personality: personality.id,
-      outfit,
-      accessories: accessory,
-      bodyColor,
-      pose,
-      power,
+      pose: pose,
+      power: power,
       world: world.id,
       backstory,
       aiPortrait,
