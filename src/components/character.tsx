@@ -1,8 +1,5 @@
-
 // This file contains expanded components for character customization.
 import { motion } from "framer-motion";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 interface CharacterProps {
   color?: string;
@@ -13,31 +10,56 @@ interface CharacterProps {
   hair?: string;
 }
 
-export const Hair = ({ style = "hair1" }: { style?: string }) => {
-  const hairAsset = PlaceHolderImages.find(img => img.id === style);
-  
-  if (!hairAsset) return null;
+export const Hair1 = ({ color = "#4b2c20" }) => (
+  <motion.svg viewBox="0 0 100 150" className="absolute inset-0 w-full h-full z-20">
+    <path d="M 30 25 Q 30 5 50 5 Q 70 5 70 25 L 75 15 L 65 10 L 55 5 L 45 5 L 35 10 L 25 15 Z" fill={color} />
+  </motion.svg>
+);
 
-  return (
-    <motion.div 
-      className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-48 z-20 pointer-events-none"
-      initial={{ y: -5, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-    >
-      <Image 
-        src={hairAsset.imageUrl} 
-        alt={hairAsset.description} 
-        width={200} 
-        height={200}
-        className="object-contain"
-        data-ai-hint={hairAsset.imageHint}
-      />
-    </motion.div>
-  );
+export const Hair2 = ({ color = "#ffd700" }) => (
+  <motion.svg viewBox="0 0 100 150" className="absolute inset-0 w-full h-full z-20">
+    <path d="M 30 25 Q 30 0 50 0 Q 70 0 70 25 Q 80 40 70 55 Q 50 60 30 55 Q 20 40 30 25" fill={color} />
+  </motion.svg>
+);
+
+export const Hair3 = ({ color = "#2d1b14" }) => (
+  <motion.svg viewBox="0 0 100 150" className="absolute inset-0 w-full h-full z-20">
+    <circle cx="35" cy="15" r="8" fill={color} />
+    <circle cx="50" cy="10" r="8" fill={color} />
+    <circle cx="65" cy="15" r="8" fill={color} />
+    <circle cx="30" cy="25" r="8" fill={color} />
+    <circle cx="70" cy="25" r="8" fill={color} />
+    <path d="M 30 25 Q 50 15 70 25" fill={color} />
+  </motion.svg>
+);
+
+export const Hair4 = ({ color = "#3b82f6" }) => (
+  <motion.svg viewBox="0 0 100 150" className="absolute inset-0 w-full h-full z-20">
+    <path d="M 30 25 Q 30 5 50 5 Q 70 5 70 25 Z" fill={color} />
+    <circle cx="50" cy="5" r="4" fill={color} />
+  </motion.svg>
+);
+
+export const Hair5 = ({ color = "#4b2c20" }) => (
+  <motion.svg viewBox="0 0 100 150" className="absolute inset-0 w-full h-full z-20">
+    <path d="M 30 25 Q 30 5 50 5 Q 70 5 70 25 L 75 15 L 65 10 L 55 5 L 45 5 L 35 10 L 25 15 Z" fill={color} />
+    <rect x="28" y="18" width="44" height="6" rx="2" fill="#ef4444" />
+    <path d="M 72 21 L 80 18 L 80 24 Z" fill="#ef4444" />
+  </motion.svg>
+);
+
+export const Hair = ({ style = "hair1" }: { style?: string }) => {
+  switch (style) {
+    case "hair1": return <Hair1 />;
+    case "hair2": return <Hair2 />;
+    case "hair3": return <Hair3 />;
+    case "hair4": return <Hair4 />;
+    case "hair5": return <Hair5 />;
+    default: return <Hair1 />;
+  }
 };
 
 export const CharacterBody = ({ color = "#F5E0B7", pose = "idle" }: { color?: string, pose?: string }) => {
-  // Enhanced variants for a more "alive" feel
   const variants = {
     idle: { 
       y: [0, -8, 0],
@@ -91,7 +113,6 @@ export const CharacterBody = ({ color = "#F5E0B7", pose = "idle" }: { color?: st
       animate={pose as any}
       variants={variants}
     >
-        {/* Shadow - moves with height */}
         <motion.ellipse 
           cx="50" cy="145" rx="20" ry="5" 
           fill="black" opacity="0.1"
@@ -102,10 +123,8 @@ export const CharacterBody = ({ color = "#F5E0B7", pose = "idle" }: { color?: st
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         />
 
-        {/* Head */}
         <ellipse cx="50" cy="25" rx="20" ry="20" fill={color} />
         
-        {/* Torso with "Breathing" animation */}
         <motion.rect 
           x="35" y="45" width="30" height="50" rx="15" fill={color}
           animate={{
@@ -115,7 +134,6 @@ export const CharacterBody = ({ color = "#F5E0B7", pose = "idle" }: { color?: st
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         />
         
-        {/* Arms */}
         <motion.rect 
           x="25" y="45" width="10" height="40" rx="5" fill={color} 
           animate={
@@ -139,7 +157,6 @@ export const CharacterBody = ({ color = "#F5E0B7", pose = "idle" }: { color?: st
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         />
         
-        {/* Legs */}
         <motion.rect 
           x="38" y="95" width="10" height="45" rx="5" fill={color} 
           animate={
@@ -159,7 +176,6 @@ export const CharacterBody = ({ color = "#F5E0B7", pose = "idle" }: { color?: st
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         />
         
-        {/* Face with "Blinking" eyes */}
         <g>
             <motion.circle 
               cx="45" cy="25" r="2" fill="black" 

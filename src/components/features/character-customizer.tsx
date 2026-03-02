@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -17,7 +16,12 @@ import {
   Crown1, 
   Bag1,
   Cap1,
-  Hair
+  Hair,
+  Hair1,
+  Hair2,
+  Hair3,
+  Hair4,
+  Hair5
 } from "@/components/character";
 import { 
   Shield, 
@@ -35,7 +39,6 @@ import {
 import { cn } from "@/lib/utils";
 import { generateHeroPortraitAction } from "@/app/actions";
 import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const personalities = [
   { id: 'brave', label: 'Brave', emoji: '⚔️', themeColor: "from-orange-500/30 to-amber-500/10", glowColor: "shadow-orange-500/40" },
@@ -52,25 +55,25 @@ const skinTones = [
 ];
 
 const hairStyles = [
-  { id: 'hair1', label: 'Anime Spiky', preview: () => <div className="w-20 h-20 relative"><Image src={PlaceHolderImages.find(i => i.id === 'hair1')?.imageUrl || ''} alt="Anime" fill className="object-contain" /></div> },
-  { id: 'hair2', label: 'Magical Flow', preview: () => <div className="w-20 h-20 relative"><Image src={PlaceHolderImages.find(i => i.id === 'hair2')?.imageUrl || ''} alt="Flow" fill className="object-contain" /></div> },
-  { id: 'hair3', label: 'Curly', preview: () => <div className="w-20 h-20 relative"><Image src={PlaceHolderImages.find(i => i.id === 'hair3')?.imageUrl || ''} alt="Curly" fill className="object-contain" /></div> },
-  { id: 'hair4', label: 'Beanie', preview: () => <div className="w-20 h-20 relative"><Image src={PlaceHolderImages.find(i => i.id === 'hair4')?.imageUrl || ''} alt="Beanie" fill className="object-contain" /></div> },
-  { id: 'hair5', label: 'Bandana Hero', preview: () => <div className="w-20 h-20 relative"><Image src={PlaceHolderImages.find(i => i.id === 'hair5')?.imageUrl || ''} alt="Bandana" fill className="object-contain" /></div> },
+  { id: 'hair1', label: 'Anime Spiky', preview: () => <div className="w-20 h-20 relative scale-150"><Hair1 /></div> },
+  { id: 'hair2', label: 'Magical Flow', preview: () => <div className="w-20 h-20 relative scale-150"><Hair2 /></div> },
+  { id: 'hair3', label: 'Curly', preview: () => <div className="w-20 h-20 relative scale-150"><Hair3 /></div> },
+  { id: 'hair4', label: 'Beanie', preview: () => <div className="w-20 h-20 relative scale-150"><Hair4 /></div> },
+  { id: 'hair5', label: 'Bandana Hero', preview: () => <div className="w-20 h-20 relative scale-150"><Hair5 /></div> },
 ];
 
 const outfits = [
-  { id: 'outfit1', label: 'Classic', preview: () => <div className="w-20 h-20 relative"><CharacterBody color="#e5e7eb" pose="idle" /></div> },
-  { id: 'outfit2', label: 'Adventurer', preview: () => <div className="w-20 h-20 relative overflow-hidden"><AdventurerOutfit color="#92400e" /></div> },
-  { id: 'outfit3', label: 'Knight', preview: () => <div className="w-20 h-20 relative overflow-hidden"><KnightOutfit color="#C0C0C0" /></div> },
-  { id: 'outfit4', label: 'Hero Cape', preview: () => <div className="w-20 h-20 relative overflow-hidden"><SuperheroCape color="#ef4444" /></div> },
+  { id: 'outfit1', label: 'Classic', preview: () => <div className="w-20 h-20 relative scale-110"><CharacterBody color="#e5e7eb" pose="idle" /></div> },
+  { id: 'outfit2', label: 'Adventurer', preview: () => <div className="w-20 h-20 relative scale-110 overflow-hidden"><AdventurerOutfit color="#92400e" /></div> },
+  { id: 'outfit3', label: 'Knight', preview: () => <div className="w-20 h-20 relative scale-110 overflow-hidden"><KnightOutfit color="#C0C0C0" /></div> },
+  { id: 'outfit4', label: 'Hero Cape', preview: () => <div className="w-20 h-20 relative scale-110 overflow-hidden"><SuperheroCape color="#ef4444" /></div> },
 ];
 
 const accessories = [
   { id: 'none', label: 'None', preview: () => <div className="w-20 h-20 flex items-center justify-center text-muted-foreground/30"><Shield size={40} /></div> },
-  { id: 'crown1', label: 'Magic Crown', preview: () => <div className="w-20 h-20 relative overflow-hidden"><Crown1 /></div> },
-  { id: 'bag1', label: 'Adventurer Bag', preview: () => <div className="w-20 h-20 relative overflow-hidden"><Bag1 /></div> },
-  { id: 'cap1', label: 'Cool Cap', preview: () => <div className="w-20 h-20 relative overflow-hidden"><Cap1 /></div> },
+  { id: 'crown1', label: 'Magic Crown', preview: () => <div className="w-20 h-20 relative scale-125 overflow-hidden"><Crown1 /></div> },
+  { id: 'bag1', label: 'Adventurer Bag', preview: () => <div className="w-20 h-20 relative scale-125 overflow-hidden"><Bag1 /></div> },
+  { id: 'cap1', label: 'Cool Cap', preview: () => <div className="w-20 h-20 relative scale-125 overflow-hidden"><Cap1 /></div> },
 ];
 
 const categories = [
@@ -449,7 +452,7 @@ function SelectionTile({ isSelected, onClick, preview: Preview }: { isSelected: 
           : "bg-white border-primary/5 hover:border-primary/20"
       )}
     >
-      <div className="transition-transform group-hover:scale-125 duration-300">
+      <div className="transition-transform group-hover:scale-125 duration-300 w-full h-full flex items-center justify-center">
         <Preview />
       </div>
     </button>
