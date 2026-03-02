@@ -420,6 +420,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'Rio looked up at the Great Blue Mountain and took a deep breath. With his dog Kaya by his side, he hiked through whispering pines and over sparkling streams. When they reached the peak, the entire world looked like a beautiful patchwork quilt below them. Rio realized that every big journey starts with one small, brave step.',
         imageId: 'rios-mountain-journey-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOenDEnZ1Dz',
         isEnd: true,
       },
     },
