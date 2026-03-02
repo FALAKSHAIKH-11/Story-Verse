@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -34,6 +35,7 @@ import {
 import { cn } from "@/lib/utils";
 import { generateHeroPortraitAction } from "@/app/actions";
 import Image from "next/image";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const personalities = [
   { id: 'brave', label: 'Brave', emoji: '⚔️', themeColor: "from-orange-500/30 to-amber-500/10", glowColor: "shadow-orange-500/40" },
@@ -50,11 +52,10 @@ const skinTones = [
 ];
 
 const hairStyles = [
-  { id: 'hair1', label: 'Spiky', preview: (color: string) => <div className="w-20 h-20 relative"><Hair style="hair1" color={color} /></div> },
-  { id: 'hair2', label: 'Bob', preview: (color: string) => <div className="w-20 h-20 relative"><Hair style="hair2" color={color} /></div> },
-  { id: 'hair3', label: 'Curly', preview: (color: string) => <div className="w-20 h-20 relative"><Hair style="hair3" color={color} /></div> },
-  { id: 'hair4', label: 'Beanie', preview: (color: string) => <div className="w-20 h-20 relative"><Hair style="hair4" color={color} /></div> },
-  { id: 'hair5', label: 'Anime', preview: (color: string) => <div className="w-20 h-20 relative"><Hair style="hair5" color={color} /></div> },
+  { id: 'hair1', label: 'Anime Spiky', preview: () => <div className="w-20 h-20 relative"><Image src={PlaceHolderImages.find(i => i.id === 'hair1')?.imageUrl || ''} alt="Anime" fill className="object-contain" /></div> },
+  { id: 'hair2', label: 'Magical Flow', preview: () => <div className="w-20 h-20 relative"><Image src={PlaceHolderImages.find(i => i.id === 'hair2')?.imageUrl || ''} alt="Flow" fill className="object-contain" /></div> },
+  { id: 'hair3', label: 'Curly', preview: () => <div className="w-20 h-20 relative"><Image src={PlaceHolderImages.find(i => i.id === 'hair3')?.imageUrl || ''} alt="Curly" fill className="object-contain" /></div> },
+  { id: 'hair4', label: 'Beanie', preview: () => <div className="w-20 h-20 relative"><Image src={PlaceHolderImages.find(i => i.id === 'hair4')?.imageUrl || ''} alt="Beanie" fill className="object-contain" /></div> },
 ];
 
 const outfits = [
@@ -347,7 +348,7 @@ export function CharacterCustomizer() {
                       key={h.id} 
                       isSelected={hairStyle === h.id} 
                       onClick={() => { setHairStyle(h.id); setAiPortrait(null); }}
-                      preview={() => h.preview(currentSkinHex)}
+                      preview={h.preview}
                     />
                   ))}
                 </div>
