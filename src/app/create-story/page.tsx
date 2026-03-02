@@ -5,12 +5,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 import { generateStoryAction, generateAudioAction, generateVideoAction } from '@/app/actions';
 import { type GenerateStoryOutput } from '@/ai/flows/generate-story';
-import { useUser, useFirestore, addDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase';
+import { useUser, useFirestore, addDocumentNonBlocking, updateDocumentNonBlocking, useDoc, useMemoFirebase } from '@/firebase';
 import { collection, serverTimestamp, doc } from 'firebase/firestore';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { LoaderCircle, WandSparkles, Volume2, Film, Sparkles, RefreshCcw, Star, Music, BookOpen, PlayCircle, AlertTriangle, Compass } from 'lucide-react';
+import { LoaderCircle, WandSparkles, Volume2, Film, Sparkles, RefreshCcw, Star, Music, BookOpen, PlayCircle, AlertTriangle, Compass, UserCircle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -21,6 +21,7 @@ import { Input } from '@/components/ui/input';
 import { useRouter } from 'next/navigation';
 import { TypingText } from '@/components/ui/typing-text';
 import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
 const plotOptions = [
     { label: 'Growing & Changing', icon: '🌱' },
@@ -117,6 +118,14 @@ export default function CreateStoryPage() {
   
   const audioRef = useRef<HTMLAudioElement>(null);
 
+  // Fetch the current character
+  const characterRef = useMemoFirebase(() => {
+    if (!user) return null;
+    return doc(firestore, 'users', user.uid, 'characters', 'current');
+  }, [firestore, user]);
+
+  const { data: characterData } = useDoc(characterRef);
+
   const toggleSelection = (option: string, selection: string[], setSelection: React.Dispatch<React.SetStateAction<string[]>>) => {
     setSelection(prev => 
       prev.includes(option) ? prev.filter(item => item !== option) : [...prev, option]
@@ -152,6 +161,15 @@ export default function CreateStoryPage() {
         aspectRatio: aspectRatio,
         age: age,
         language: language,
+        character: characterData ? {
+          name: characterData.name,
+          role: characterData.role,
+          hair: characterData.hair,
+          outfit: characterData.outfit,
+          accessory: characterData.accessory,
+          skinTone: characterData.skinTone,
+          personality: characterData.personality,
+        } : undefined
     });
 
     if (result.success) {
@@ -165,6 +183,7 @@ export default function CreateStoryPage() {
         style: selectedStyle,
         aspectRatio: aspectRatio,
         createdAt: serverTimestamp(),
+        characterName: characterData?.name || "Hero"
       });
       if (docRef) {
           setCurrentStoryId(docRef.id);
@@ -377,6 +396,19 @@ export default function CreateStoryPage() {
               Choose your ingredients and let the AI weave a magical animated adventure just for you!
             </p>
           </div>
+
+          {!characterData && (
+            <Alert className="mb-10 bg-accent/10 border-accent/20 rounded-3xl p-6">
+              <UserCircle className="h-6 w-6 text-accent" />
+              <AlertTitle className="font-bold text-lg">No Hero Found!</AlertTitle>
+              <AlertDescription className="text-md">
+                You haven't customized your hero yet. Create your hero first to see them in your stories! 
+                <Button asChild variant="link" className="px-2 font-black text-accent h-auto">
+                  <Link href="/customize">Go to Hero Studio</Link>
+                </Button>
+              </AlertDescription>
+            </Alert>
+          )}
 
           <form
             onSubmit={(e) => {

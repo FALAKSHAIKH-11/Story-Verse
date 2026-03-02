@@ -1,4 +1,3 @@
-
 'use server';
 
 /**
@@ -25,7 +24,16 @@ const GenerateStoryInputSchema = z.object({
     .describe(
       "An optional reference image provided by the user, as a data URI."
     ),
-   aspectRatio: z.enum(['16:9', '9:16']).optional().describe('The desired aspect ratio for the video.'),
+  aspectRatio: z.enum(['16:9', '9:16']).optional().describe('The desired aspect ratio for the video.'),
+  character: z.object({
+    name: z.string(),
+    role: z.string(),
+    hair: z.string(),
+    outfit: z.string(),
+    accessory: z.string(),
+    skinTone: z.string(),
+    personality: z.string().optional(),
+  }).optional().describe('The customized character details for the hero of the story.'),
 });
 export type GenerateStoryInput = z.infer<typeof GenerateStoryInputSchema>;
 
@@ -53,6 +61,17 @@ const prompt = ai.definePrompt({
   Tone: Whimsical, funny, gentle, and exciting.
   Language: {{{language}}}
   Target Age: {{{age}}}
+
+  {{#if character}}
+  The STAR of our story is {{{character.name}}}, a wonderful {{{character.role}}}.
+  Visual Traits:
+  - Wearing a {{{character.outfit}}}
+  - Sporting a unique {{{character.hair}}} style
+  - Carrying/Wearing a {{{character.accessory}}}
+  Personality: {{{character.personality}}}
+  
+  CRITICAL: You MUST use {{{character.name}}} as the main protagonist. Mention their specific outfit and accessories during the adventure!
+  {{/if}}
 
   {{#if referenceImage}}
   Use the provided image as the primary inspiration for the characters and setting of the story.
