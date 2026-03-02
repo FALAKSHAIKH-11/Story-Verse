@@ -258,7 +258,7 @@ export const SuperheroCape = ({ color = "#ef4444" }: { color?: string }) => (
     </motion.svg>
 );
 
-export const WizardHat = () => (
+export const Crown1 = () => (
     <motion.svg 
       initial={{ y: -50, opacity: 0 }} 
       animate={{ y: 0, opacity: 1 }} 
@@ -266,22 +266,18 @@ export const WizardHat = () => (
       className="absolute inset-0 w-full h-full"
     >
         <motion.g
-          animate={{ y: [0, -2, 0], rotate: [-1, 1, -1] }}
+          animate={{ y: [0, -2, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         >
-          <path d="M 50 -15 L 85 20 L 15 20 Z" fill="#4B0082" stroke="#6b21a8" strokeWidth="1" />
-          <ellipse cx="50" cy="20" rx="35" ry="6" fill="#4B0082" />
-          <motion.path 
-            d="M 50 0 L 52 5 L 48 5 Z" 
-            fill="#fef08a" 
-            animate={{ opacity: [0, 1, 0], scale: [0.8, 1.2, 0.8] }} 
-            transition={{ duration: 1, repeat: Infinity }}
-          />
+          <path d="M 30 15 L 35 5 L 42 15 L 50 5 L 58 15 L 65 5 L 70 15 L 70 25 L 30 25 Z" fill="#FFD700" stroke="#B8860B" strokeWidth="1" />
+          <circle cx="50" cy="5" r="2" fill="#ef4444" />
+          <circle cx="35" cy="5" r="1.5" fill="#3b82f6" />
+          <circle cx="65" cy="5" r="1.5" fill="#3b82f6" />
         </motion.g>
     </motion.svg>
 );
 
-export const Goggles = () => (
+export const Bag1 = () => (
     <motion.svg 
       initial={{ scale: 0.5, opacity: 0 }} 
       animate={{ scale: 1, opacity: 1 }} 
@@ -289,17 +285,29 @@ export const Goggles = () => (
       className="absolute inset-0 w-full h-full"
     >
         <motion.g
+          animate={{ rotate: [-2, 2, -2] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <path d="M 65 50 L 85 75 L 85 95 L 65 95 Z" fill="#92400e" stroke="#451a03" strokeWidth="1" />
+          <rect x="70" y="70" width="10" height="15" rx="1" fill="#451a03" opacity="0.4" />
+          <path d="M 65 50 Q 50 45 35 45" stroke="#451a03" fill="none" strokeWidth="2" />
+        </motion.g>
+    </motion.svg>
+);
+
+export const Cap1 = () => (
+    <motion.svg 
+      initial={{ y: -20, opacity: 0 }} 
+      animate={{ y: 0, opacity: 1 }} 
+      viewBox="0 0 100 150" 
+      className="absolute inset-0 w-full h-full"
+    >
+        <motion.g
           animate={{ y: [0, -1, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         >
-          <rect x="35" y="22" width="30" height="8" rx="2" fill="#451a03" />
-          <circle cx="42" cy="26" r="6" stroke="#451a03" strokeWidth="2" fill="rgba(56, 189, 248, 0.4)" />
-          <circle cx="58" cy="26" r="6" stroke="#451a03" strokeWidth="2" fill="rgba(56, 189, 248, 0.4)" />
-          <motion.rect 
-            x="40" y="24" width="4" height="4" rx="1" fill="white" opacity="0.6"
-            animate={{ opacity: [0.3, 0.8, 0.3], x: [0, 2, 0] }}
-            transition={{ duration: 3, repeat: Infinity }}
-          />
+          <path d="M 32 15 Q 50 -5 68 15 L 75 25 Q 50 20 25 25 Z" fill="#3b82f6" />
+          <path d="M 68 15 Q 85 15 90 25 L 68 25 Z" fill="#2563eb" />
         </motion.g>
     </motion.svg>
 );

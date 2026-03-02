@@ -13,8 +13,9 @@ import {
   KnightOutfit, 
   AdventurerOutfit, 
   SuperheroCape, 
-  WizardHat, 
-  Goggles,
+  Crown1, 
+  Bag1,
+  Cap1,
   PowerEffect,
   Hair
 } from "@/components/character";
@@ -39,7 +40,9 @@ import {
   User,
   LoaderCircle,
   WandSparkles,
-  Scissors
+  Scissors,
+  Briefcase,
+  Crown
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { generateHeroPortraitAction } from "@/app/actions";
@@ -154,8 +157,9 @@ const outfits = [
 
 const accessories = [
   { id: 'none', label: 'None', icon: null },
-  { id: 'wizard-hat', label: 'Wizard Hat', icon: Sparkles },
-  { id: 'goggles', label: 'Goggles', icon: Telescope },
+  { id: 'crown1', label: 'Magic Crown', icon: Crown },
+  { id: 'bag1', label: 'Adventurer Bag', icon: Briefcase },
+  { id: 'cap1', label: 'Cool Cap', icon: User },
 ];
 
 export function CharacterCustomizer() {
@@ -375,8 +379,9 @@ export function CharacterCustomizer() {
                 <Hair key="hair" style={hairStyle} />
                 {outfit === 'outfit3' && <KnightOutfit key="knight" />}
                 {outfit === 'outfit2' && <AdventurerOutfit key="adventurer" />}
-                {accessory === 'wizard-hat' && <WizardHat key="wizard" />}
-                {accessory === 'goggles' && <Goggles key="goggles" />}
+                {accessory === 'crown1' && <Crown1 key="crown" />}
+                {accessory === 'bag1' && <Bag1 key="bag" />}
+                {accessory === 'cap1' && <Cap1 key="cap" />}
                 <PowerEffect key="power" type={power} />
               </AnimatePresence>
             </motion.div>
@@ -581,7 +586,7 @@ export function CharacterCustomizer() {
               >
                 <div className="space-y-4">
                   <label className="text-lg font-bold">Accessories</label>
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-2 gap-3">
                     {accessories.map((a) => (
                       <button
                         key={a.id}
@@ -590,11 +595,12 @@ export function CharacterCustomizer() {
                           setAiPortrait(null);
                         }}
                         className={cn(
-                          "p-3 rounded-xl border-2 transition-all text-xs font-bold",
-                          accessory === a.id ? "bg-accent text-accent-foreground border-accent shadow-md" : "bg-background border-muted"
+                          "flex items-center gap-4 p-4 rounded-2xl border-2 transition-all",
+                          accessory === a.id ? "bg-primary text-primary-foreground border-primary shadow-md" : "bg-background border-muted"
                         )}
                       >
-                        {a.label}
+                        {a.icon ? <a.icon size={24} /> : <div className="h-6 w-6 rounded-full border-2 flex items-center justify-center">X</div>}
+                        <span className="font-bold">{a.label}</span>
                       </button>
                     ))}
                   </div>
