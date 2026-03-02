@@ -1,5 +1,5 @@
 // This file contains expanded SVG components for character customization with advanced animations.
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
 interface CharacterProps {
   color?: string;
@@ -7,7 +7,51 @@ interface CharacterProps {
   power?: string;
   outfit?: string;
   accessory?: string;
+  hair?: string;
 }
+
+export const Hair = ({ style = "hair1", color = "#451a03" }: { style?: string, color?: string }) => {
+  const variants = {
+    hair1: (
+      <g>
+        <path d="M 35 15 Q 50 -5 65 15 L 65 25 Q 50 20 35 25 Z" fill={color} />
+        <path d="M 40 10 L 45 0 L 50 10" fill={color} />
+        <path d="M 50 8 L 55 -2 L 60 8" fill={color} />
+      </g>
+    ),
+    hair2: (
+      <g>
+        <path d="M 30 10 Q 50 -10 70 10 L 75 35 Q 50 30 25 35 Z" fill={color} />
+      </g>
+    ),
+    hair3: (
+      <g>
+        <circle cx="35" cy="15" r="8" fill={color} />
+        <circle cx="50" cy="10" r="10" fill={color} />
+        <circle cx="65" cy="15" r="8" fill={color} />
+        <circle cx="30" cy="25" r="7" fill={color} />
+        <circle cx="70" cy="25" r="7" fill={color} />
+      </g>
+    ),
+    hair4: (
+      <g>
+        <path d="M 32 12 Q 50 -5 68 12 L 72 25 L 28 25 Z" fill={color} />
+        <rect x="30" y="22" width="40" height="4" rx="2" fill={color} />
+      </g>
+    ),
+  };
+
+  return (
+    <motion.svg 
+      viewBox="0 0 100 150" 
+      className="absolute inset-0 w-full h-full"
+      initial={{ y: -5, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+    >
+      {variants[style as keyof typeof variants] || variants.hair1}
+    </motion.svg>
+  );
+};
 
 export const CharacterBody = ({ color = "#F5E0B7", pose = "idle" }: { color?: string, pose?: string }) => {
   // Enhanced variants for a more "alive" feel

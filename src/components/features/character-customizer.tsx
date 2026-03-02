@@ -15,7 +15,8 @@ import {
   SuperheroCape, 
   WizardHat, 
   Goggles,
-  PowerEffect
+  PowerEffect,
+  Hair
 } from "@/components/character";
 import { 
   Shield, 
@@ -37,7 +38,8 @@ import {
   Star,
   User,
   LoaderCircle,
-  WandSparkles
+  WandSparkles,
+  Scissors
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { generateHeroPortraitAction } from "@/app/actions";
@@ -114,6 +116,13 @@ const colors = [
   { id: 'peach', hex: '#ffedd5' },
 ];
 
+const hairStyles = [
+  { id: 'hair1', label: 'Spiky', icon: Scissors },
+  { id: 'hair2', label: 'Bob', icon: Scissors },
+  { id: 'hair3', label: 'Curly', icon: Scissors },
+  { id: 'hair4', label: 'Beanie', icon: Scissors },
+];
+
 const poses = [
   { id: 'idle', label: 'Standing', icon: User },
   { id: 'waving', label: 'Waving', icon: Smile },
@@ -153,6 +162,7 @@ export function CharacterCustomizer() {
   const [step, setStep] = useState(1);
   const [heroName, setHeroName] = useState("Hero");
   const [personality, setPersonality] = useState(personalities[0]);
+  const [hairStyle, setHairStyle] = useState("hair1");
   const [outfit, setOutfit] = useState("none");
   const [accessory, setAccessory] = useState("none");
   const [bodyColor, setBodyColor] = useState(colors[0].hex);
@@ -175,6 +185,7 @@ export function CharacterCustomizer() {
     
     setHeroName(randomName);
     setPersonality(randomPersonality);
+    setHairStyle(hairStyles[Math.floor(Math.random() * hairStyles.length)].id);
     setOutfit(outfits[Math.floor(Math.random() * outfits.length)].id);
     setAccessory(accessories[Math.floor(Math.random() * accessories.length)].id);
     setBodyColor(colors[Math.floor(Math.random() * colors.length)].hex);
@@ -209,19 +220,17 @@ export function CharacterCustomizer() {
   const handleSave = () => {
     if (!user) return;
     setIsSaving(true);
-    // Saving to the dedicated 'characters' collection under the user
     const characterRef = doc(firestore, 'users', user.uid, 'characters', 'current');
     
-    // Using new field names: hair, outfit, accessory, skinTone
     setDocumentNonBlocking(characterRef, {
       id: 'current',
       userId: user.uid,
       name: heroName,
-      role: 'Hero', // Default role as requested
-      hair: 'hair1', // Default hair asset ID for now
+      role: 'Hero',
+      hair: hairStyle,
       outfit: outfit,
       accessory: accessory,
-      skinTone: bodyColor, // Map bodyColor hex to skinTone field
+      skinTone: bodyColor,
       personality: personality.id,
       pose: pose,
       power: power,
@@ -355,7 +364,7 @@ export function CharacterCustomizer() {
 
           {!aiPortrait && (
             <motion.div 
-              key={`${outfit}-${accessory}-${bodyColor}-${pose}-${power}`}
+              key={`${outfit}-${accessory}-${bodyColor}-${pose}-${power}-${hairStyle}`}
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               className="relative w-72 h-80 z-10"
@@ -363,6 +372,7 @@ export function CharacterCustomizer() {
               <AnimatePresence mode="popLayout">
                 {outfit === 'superhero' && <SuperheroCape key="cape" />}
                 <CharacterBody key="body" color={bodyColor} pose={pose} />
+                <Hair key="hair" style={hairStyle} />
                 {outfit === 'knight' && <KnightOutfit key="knight" />}
                 {outfit === 'adventurer' && <AdventurerOutfit key="adventurer" />}
                 {accessory === 'wizard-hat' && <WizardHat key="wizard" />}
@@ -423,7 +433,7 @@ export function CharacterCustomizer() {
           personality.themeColor
         )} />
 
-        <div className="flex justify-between items-center mb-8 relative z-10">
+        <div className="justify-between items-center mb-8 relative z-10 hidden lg:flex">
           <div className="flex gap-2">
             {[1, 2, 3, 4].map((i) => (
               <button 
@@ -498,6 +508,27 @@ export function CharacterCustomizer() {
                 className="space-y-8"
               >
                 <div className="space-y-4">
+                  <label className="text-lg font-bold">Hair Styles</label>
+                  <div className="grid grid-cols-2 gap-3">
+                    {hairStyles.map((h) => (
+                      <button
+                        key={h.id}
+                        onClick={() => {
+                          setHairStyle(h.id);
+                          setAiPortrait(null);
+                        }}
+                        className={cn(
+                          "flex items-center gap-4 p-4 rounded-2xl border-2 transition-all",
+                          hairStyle === h.id ? "bg-primary text-primary-foreground border-primary shadow-md" : "bg-background border-muted"
+                        )}
+                      >
+                        <h.icon size={24} />
+                        <span className="font-bold">{h.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="space-y-4">
                   <label className="text-lg font-bold">Outfits & Armor</label>
                   <div className="grid grid-cols-2 gap-3">
                     {outfits.map((o) => (
@@ -537,6 +568,17 @@ export function CharacterCustomizer() {
                     ))}
                   </div>
                 </div>
+              </motion.div>
+            )}
+
+            {step === 3 && (
+              <motion.div 
+                key="step3" 
+                initial={{ x: 30, opacity: 0 }} 
+                animate={{ x: 0, opacity: 1 }} 
+                exit={{ x: -30, opacity: 0 }} 
+                className="space-y-8"
+              >
                 <div className="space-y-4">
                   <label className="text-lg font-bold">Accessories</label>
                   <div className="grid grid-cols-3 gap-3">
@@ -557,17 +599,6 @@ export function CharacterCustomizer() {
                     ))}
                   </div>
                 </div>
-              </motion.div>
-            )}
-
-            {step === 3 && (
-              <motion.div 
-                key="step3" 
-                initial={{ x: 30, opacity: 0 }} 
-                animate={{ x: 0, opacity: 1 }} 
-                exit={{ x: -30, opacity: 0 }} 
-                className="space-y-8"
-              >
                 <div className="space-y-4">
                   <label className="text-lg font-bold">Master a Power</label>
                   <div className="grid grid-cols-2 gap-4">
