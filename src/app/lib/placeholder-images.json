@@ -1,0 +1,281 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hair1",
+      "description": "Anime Spiky Hair Style",
+      "imageUrl": "https://images.unsplash.com/photo-1687375634595-3d9a5e872b58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhbmltZSUyMGhhaXJ8ZW58MHx8fHwxNzcyNDY2MTg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "anime hair"
+    },
+    {
+      "id": "hair2",
+      "description": "Magical Flowing Hair Style",
+      "imageUrl": "https://images.unsplash.com/photo-1605331362342-38ced45011a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsb25nJTIwaGFpcnxlbnwwfHx8fDE3NzI0NjYxODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "long hair"
+    },
+    {
+      "id": "hair3",
+      "description": "Curly Adventure Hair Style",
+      "imageUrl": "https://images.unsplash.com/photo-1620741478860-d9ca0e754ee2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjdXJseSUyMGhhaXJ8ZW58MHx8fHwxNzcyNDEwMDc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "curly hair"
+    },
+    {
+      "id": "hair4",
+      "description": "Cool Explorer Beanie",
+      "imageUrl": "https://images.unsplash.com/photo-1555359501-970608ae0b17?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxiZWFuaWUlMjBoYXR8ZW58MHx8fHwxNzcyNDY2MTg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "beanie hat"
+    },
+    {
+      "id": "hair5",
+      "description": "Bandana Hero Style",
+      "imageUrl": "https://picsum.photos/seed/bandana/400/400",
+      "imageHint": "bandana hair"
+    },
+    {
+      "id": "ebrars-tea-garden-adventure-cover",
+      "description": "Cover image for Ebrar's Tea Garden Adventure",
+      "imageUrl": "https://i.ibb.co/RkLxhx3C/Whats-App-Image-2025-12-31-at-1-34-57-PM.jpg",
+      "imageHint": "tea garden"
+    },
+    {
+      "id": "enchanted-forest-cover",
+      "description": "Cover image for Digital Enchantment",
+      "imageUrl": "https://i.ibb.co/TBGjKQZn/Whats-App-Image-2026-01-01-at-1-56-42-PM.jpg",
+      "imageHint": "digital enchantment"
+    },
+    {
+      "id": "alphabet-adventure-cover",
+      "description": "Cover image for The Alphabet Adventure",
+      "imageUrl": "https://i.ibb.co/4wwDyWjq/Whats-App-Image-2025-12-31-at-9-58-45-PM.jpg",
+      "imageHint": "alphabet adventure"
+    },
+    {
+      "id": "island-of-lost-light-cover",
+      "description": "Cover image for The Island of Lost Light",
+      "imageUrl": "https://i.ibb.co/rGN1Bsdt/Whats-App-Image-2025-12-31-at-1-35-27-PM.jpg",
+      "imageHint": "island light"
+    },
+    {
+      "id": "new-year-wish-cover",
+      "description": "Cover image for A New Year's Wish",
+      "imageUrl": "https://i.ibb.co/3ymMWKhQ/Whats-App-Image-2025-12-31-at-1-27-49-PM.jpg",
+      "imageHint": "new year"
+    },
+    {
+      "id": "kind-bus-riders-cover",
+      "description": "Cover image for The Kind Bus Riders",
+      "imageUrl": "https://i.ibb.co/p6yhH5dG/Whats-App-Image-2025-12-30-at-2-26-33-PM.jpg",
+      "imageHint": "kind bus"
+    },
+    {
+      "id": "rapunzels-magical-escape-cover",
+      "description": "Cover image for Rapunzel's Magical Great Escape",
+      "imageUrl": "https://i.ibb.co/0p09jmFV/Whats-App-Image-2025-12-31-at-10-00-25-PM.jpg",
+      "imageHint": "rapunzel escape"
+    },
+    {
+      "id": "lion-king-kindness-cover",
+      "description": "Cover image for The Lion King's Kindness",
+      "imageUrl": "https://i.ibb.co/ccnh0yR2/Whats-App-Image-2025-12-31-at-1-28-53-PM.jpg",
+      "imageHint": "lion king"
+    },
+    {
+      "id": "fox-star-cover",
+      "description": "Cover image for The Little Fox and the Star",
+      "imageUrl": "https://i.ibb.co/27MvrFnq/Whats-App-Image-2025-12-31-at-1-28-12-PM.jpg",
+      "imageHint": "fox star"
+    },
+    {
+      "id": "the-honest-woodcutter-cover",
+      "description": "Cover image for The Honest Woodcutter",
+      "imageUrl": "https://i.ibb.co/TxpgMnHB/Whats-App-Image-2025-12-31-at-1-33-53-PM.jpg",
+      "imageHint": "honest woodcutter"
+    },
+    {
+      "id": "turtle-ninjas-unite-cover",
+      "description": "Cover image for Turtle Ninjas Unite",
+      "imageUrl": "https://i.ibb.co/pvFSHMGY/Whats-App-Image-2025-12-31-at-1-34-21-PM.jpg",
+      "imageHint": "turtle ninjas"
+    },
+    {
+      "id": "the-dance-dreamers-cover",
+      "description": "Cover image for The Dance Dreamers",
+      "imageUrl": "https://i.ibb.co/svjW5GzW/Whats-App-Image-2025-12-31-at-2-00-42-PM.jpg",
+      "imageHint": "dance dreamers"
+    },
+    {
+      "id": "the-cloud-catcher-cover",
+      "description": "Cover image for The Cloud Tailor",
+      "imageUrl": "https://i.ibb.co/Lh5jJrPS/Whats-App-Image-2026-02-21-at-1-58-16-PM.jpg",
+      "imageHint": "cloud tailor"
+    },
+    {
+      "id": "clouds-colourful-feelings-cover",
+      "description": "Cover image for Cloud's Colourful Feelings",
+      "imageUrl": "https://i.ibb.co/DDCfWx2W/Whats-App-Image-2025-12-31-at-2-04-30-PM.jpg",
+      "imageHint": "colourful clouds"
+    },
+    {
+      "id": "sparkle-and-the-midnight-mango-cover",
+      "description": "Cover image for Sparkle and the Midnight Mango",
+      "imageUrl": "https://i.ibb.co/JwWpmJBd/Whats-App-Image-2025-12-31-at-2-05-09-PM.jpg",
+      "imageHint": "midnight mango"
+    },
+    {
+      "id": "bonis-big-apple-cover",
+      "description": "Cover image for Boni's Big Apple",
+      "imageUrl": "https://i.ibb.co/HfKHfqfh/Whats-App-Image-2025-12-31-at-2-07-24-PM.jpg",
+      "imageHint": "bear apple"
+    },
+    {
+      "id": "bunnys-forest-friends-cover",
+      "description": "Cover image for Bunny's Forest Friends",
+      "imageUrl": "https://i.ibb.co/S7wYqK3Y/Whats-App-Image-2025-12-31-at-2-07-46-PM.jpg",
+      "imageHint": "bunny friends"
+    },
+    {
+      "id": "jahandars-flying-dreams-cover",
+      "description": "Cover image for Jahandar's Grand Race",
+      "imageUrl": "https://i.ibb.co/rRCbYndm/Whats-App-Image-2025-12-31-at-9-59-46-PM.jpg",
+      "imageHint": "grand race"
+    },
+    {
+      "id": "the-crystal-bond-cover",
+      "description": "Cover image for The Crystal Bond",
+      "imageUrl": "https://i.ibb.co/RGSFyybC/Whats-App-Image-2025-12-31-at-9-59-22-PM.jpg",
+      "imageHint": "crystal bond"
+    },
+    {
+      "id": "the-whispering-woods-cover",
+      "description": "Cover image for The Whispering Woods",
+      "imageUrl": "https://i.ibb.co/bMbvWYtS/Whats-App-Image-2025-12-31-at-9-58-11-PM.jpg",
+      "imageHint": "whispering woods"
+    },
+    {
+      "id": "daisy-and-the-giant-cover",
+      "description": "Cover image for Daisy and the Giant",
+      "imageUrl": "https://i.ibb.co/9kRQz5tN/Whats-App-Image-2025-12-31-at-9-57-30-PM.jpg",
+      "imageHint": "daisy giant"
+    },
+    {
+      "id": "a-brave-stand-cover",
+      "description": "Cover image for A Gentle Breeze",
+      "imageUrl": "https://i.ibb.co/fYnXMJ7b/Whats-App-Image-2026-02-21-at-2-52-08-PM.jpg",
+      "imageHint": "gentle breeze"
+    },
+    {
+      "id": "the-little-red-detective-cover",
+      "description": "Cover image for The Little Red Detective",
+      "imageUrl": "https://i.ibb.co/nNv2Ghy5/Whats-App-Image-2025-12-31-at-9-56-17-PM.jpg",
+      "imageHint": "red detective"
+    },
+    {
+      "id": "pistachio-and-sugars-adventure-cover",
+      "description": "Cover image for Pistachio and Sugar's Adventure",
+      "imageUrl": "https://i.ibb.co/4RTLLfps/Whats-App-Image-2025-12-31-at-9-55-22-PM.jpg",
+      "imageHint": "pistachio sugar"
+    },
+    {
+      "id": "leo-and-bolt-cover",
+      "description": "Cover image for Leo and Bolt's Big Idea",
+      "imageUrl": "https://i.ibb.co/NdHDdNK1/Whats-App-Image-2025-12-31-at-9-54-43-PM.jpg",
+      "imageHint": "robot race"
+    },
+    {
+      "id": "rios-mountain-journey-cover",
+      "description": "Cover image for Rio's Mountain Journey",
+      "imageUrl": "https://i.ibb.co/TDqx4ng3/Whats-App-Image-2025-12-31-at-9-53-43-PM.jpg",
+      "imageHint": "mountain journey"
+    },
+    {
+      "id": "the-shadow-cover",
+      "description": "Cover image for The Shadow",
+      "imageUrl": "https://i.ibb.co/7xthVDDP/Whats-App-Image-2025-12-31-at-10-48-44-PM.jpg",
+      "imageHint": "shadow"
+    },
+    {
+      "id": "the-magic-new-year-clock-cover",
+      "description": "Cover image for The Magic New Year Clock",
+      "imageUrl": "https://i.ibb.co/XkMLjGC9/Whats-App-Image-2025-12-31-at-9-54-04-PM.jpg",
+      "imageHint": "magic clock"
+    },
+    {
+      "id": "boos-big-discovery-cover",
+      "description": "Cover image for Boo's Big Discovery",
+      "imageUrl": "https://i.ibb.co/NnTsk5x0/Whats-App-Image-2025-12-31-at-10-48-00-PM.jpg",
+      "imageHint": "ghost discovery"
+    },
+    {
+      "id": "peter-pan-sunken-city-cover",
+      "description": "Cover image for Peter Pan and the Lost Treasure",
+      "imageUrl": "https://i.ibb.co/1GVMY2Y9/Whats-App-Image-2026-02-21-at-2-25-15-PM.jpg",
+      "imageHint": "peter pan"
+    },
+    {
+      "id": "leos-lost-ball-cover",
+      "description": "Cover image for Leo's Lost Ball",
+      "imageUrl": "https://i.ibb.co/pjhHcFck/Whats-App-Image-2025-12-31-at-10-48-22-PM.jpg",
+      "imageHint": "lost ball"
+    },
+    {
+      "id": "clever-girl-fox-cover",
+      "description": "Cover image for The Clever Girl and the Fox",
+      "imageUrl": "https://i.ibb.co/tpRxK6C5/Whats-App-Image-2026-01-01-at-1-10-58-PM.jpg",
+      "imageHint": "clever fox"
+    },
+    {
+      "id": "tommys-rainbow-journey-cover",
+      "description": "Cover image for Tommy's Rainbow Journey",
+      "imageUrl": "https://i.ibb.co/tPPXmzG8/Whats-App-Image-2026-01-01-at-1-09-53-PM.jpg",
+      "imageHint": "rainbow journey"
+    },
+    {
+      "id": "tiny-steps-big-fun-cover",
+      "description": "Cover image for Tiny Steps, Big Fun",
+      "imageUrl": "https://i.ibb.co/LXPHqLdc/Whats-App-Image-2026-02-20-at-8-01-23-PM.jpg",
+      "imageHint": "tiny steps"
+    },
+    {
+      "id": "yanas-sweet-sleep-cover",
+      "description": "Cover image for Yana's Sweet Sleep",
+      "imageUrl": "https://i.ibb.co/rGvZmHDn/Whats-App-Image-2026-01-01-at-1-10-37-PM.jpg",
+      "imageHint": "sweet sleep"
+    },
+    {
+      "id": "fishing-friends-cover",
+      "description": "Cover image for The Fishing Friends",
+      "imageUrl": "https://i.ibb.co/5hMgqPxT/Whats-App-Image-2026-01-01-at-1-15-48-PM.jpg",
+      "imageHint": "fishing friends"
+    },
+    {
+      "id": "greece-ege-park-adventure-cover",
+      "description": "Cover image for Dino Park Adventure",
+      "imageUrl": "https://i.ibb.co/3mbdh5qz/Whats-App-Image-2026-02-21-at-2-49-32-PM.jpg",
+      "imageHint": "dino park"
+    },
+    {
+      "id": "leos-kind-race-cover",
+      "description": "Cover image for Leo's Kind Race",
+      "imageUrl": "https://i.ibb.co/WWVw6V0n/Whats-App-Image-2026-01-01-at-1-22-10-PM.jpg",
+      "imageHint": "kind race"
+    },
+    {
+      "id": "lilys-big-surprise-cover",
+      "description": "Cover image for Lily's Big Surprise",
+      "imageUrl": "https://i.ibb.co/twngbgkG/Whats-App-Image-2026-01-01-at-1-24-58-PM.jpg",
+      "imageHint": "surprise party"
+    },
+    {
+      "id": "lunas-time-lantern-cover",
+      "description": "Cover image for Luna's Time Lantern",
+      "imageUrl": "https://i.ibb.co/hRMtbWWh/Whats-App-Image-2026-01-01-at-1-32-13-PM.jpg",
+      "imageHint": "time lantern"
+    },
+    {
+      "id": "ruby-red-adventure-cover",
+      "description": "Cover image for Ruby Red Adventure",
+      "imageUrl": "https://i.ibb.co/8Lh6xjbX/Whats-App-Image-2026-01-01-at-1-34-39-PM.jpg",
+      "imageHint": "ruby red"
+    }
+  ]
+}

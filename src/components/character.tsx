@@ -30,6 +30,7 @@ export const Hair = ({ style = "hair1" }: { style?: string }) => {
         width={200} 
         height={200}
         className="object-contain"
+        data-ai-hint={hairAsset.imageHint}
       />
     </motion.div>
   );

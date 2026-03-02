@@ -56,6 +56,7 @@ const hairStyles = [
   { id: 'hair2', label: 'Magical Flow', preview: () => <div className="w-20 h-20 relative"><Image src={PlaceHolderImages.find(i => i.id === 'hair2')?.imageUrl || ''} alt="Flow" fill className="object-contain" /></div> },
   { id: 'hair3', label: 'Curly', preview: () => <div className="w-20 h-20 relative"><Image src={PlaceHolderImages.find(i => i.id === 'hair3')?.imageUrl || ''} alt="Curly" fill className="object-contain" /></div> },
   { id: 'hair4', label: 'Beanie', preview: () => <div className="w-20 h-20 relative"><Image src={PlaceHolderImages.find(i => i.id === 'hair4')?.imageUrl || ''} alt="Beanie" fill className="object-contain" /></div> },
+  { id: 'hair5', label: 'Bandana Hero', preview: () => <div className="w-20 h-20 relative"><Image src={PlaceHolderImages.find(i => i.id === 'hair5')?.imageUrl || ''} alt="Bandana" fill className="object-contain" /></div> },
 ];
 
 const outfits = [
