@@ -760,6 +760,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'King Simba sat upon Pride Rock, looking out over his vast kingdom. When a group of small animals lost their home in a storm, Simba didn\'t roar; he led the pride to build new shelters for them. Zazu watched with pride as the animals gathered together, realizing that a true heart, not his roar.',
         imageId: 'lion-king-kindness-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOee1YnZj6I',
         isEnd: true,
       },
     },
