@@ -188,17 +188,17 @@ export const stories: Story[] = [
   },
   {
     id: 'daisy-and-the-giant',
-    title: 'Daisy and the Giant',
-    description: 'A brave girl meets a gentle giant in the mountains.',
+    title: 'Daisy and the Cherry River',
+    description: 'Daisy discovers a river made of sweet cherries and magical ripples.',
     ageRange: 'all',
     coverImageId: 'daisy-and-the-giant-cover',
-    characters: ['Daisy', 'Grumble'],
-    tags: ['Fantasy', 'Friendship'],
+    characters: ['Daisy', 'Tilly the Turtle'],
+    tags: ['Fantasy', 'Wonder'],
     startNodeId: 1,
     nodes: {
       1: {
         id: 1,
-        text: 'Daisy climbed to the top of the Snowy Peaks and found a giant named Grumble who was crying because he had lost his glasses. Daisy used her bright yellow ribbon to help him see, and in return, Grumble gave her a ride on his shoulder above the clouds. They became the best of friends, proving that even giants can be gentle.',
+        text: 'Daisy followed a trail of sweet-smelling blossoms until she found the legendary Cherry River. The water was a bright, sparkling red and tasted like the sunniest summer day. Along the banks, she met a friendly turtle named Tilly who invited her on a raft ride down the magical ripples. They floated past trees that grew candy-coated leaves and flowers that hummed happy tunes. Daisy learned that nature holds the sweetest surprises for those who follow their curiosity.',
         imageId: 'daisy-and-the-giant-cover',
         isEnd: true,
       },
