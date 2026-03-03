@@ -265,6 +265,9 @@ export default function CreateStoryPage() {
   }
 
   if (story) {
+    // Safety check for videoPrompt hint
+    const imageHint = (story.videoPrompt || story.title).split(' ').slice(0, 2).join(' ');
+
     return (
         <div className="container mx-auto px-4 py-8 pt-24 pb-32 max-w-4xl">
             <motion.div 
@@ -301,7 +304,7 @@ export default function CreateStoryPage() {
                                <Image
                                 src={`https://picsum.photos/seed/${story.title.replace(/\s/g, '-')}/${aspectRatio === '16:9' ? 800 : 450}/${aspectRatio === '16:9' ? 450 : 800}`}
                                 alt={story.title}
-                                data-ai-hint={`${story.videoPrompt.split(' ').slice(0, 2).join(' ')}`}
+                                data-ai-hint={imageHint}
                                 fill
                                 className={cn("object-cover opacity-50 blur-[2px]", isVideoLoading && "blur-md scale-105")}
                                 />

@@ -26,6 +26,9 @@ interface UserStory {
 function UserStoryCard({ story }: { story: UserStory }) {
     // Priority: Generated Cover -> Default Picsum
     const imageUrl = story.coverImageUrl || `https://picsum.photos/seed/${story.title.replace(/\s/g, '-')}/${story.aspectRatio === '16:9' ? 800 : 450}/${story.aspectRatio === '16:9' ? 450 : 800}`;
+    
+    // Safety check for videoPrompt to avoid split() errors
+    const imageHint = (story.videoPrompt || story.title).split(' ').slice(0, 2).join(' ');
 
     return (
         <Link href={`/library/${story.id}`} className="group block h-full">
@@ -37,7 +40,7 @@ function UserStoryCard({ story }: { story: UserStory }) {
                     <Image
                         src={imageUrl}
                         alt={story.title}
-                        data-ai-hint={`${story.videoPrompt.split(' ').slice(0, 2).join(' ')}`}
+                        data-ai-hint={imageHint}
                         fill
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
