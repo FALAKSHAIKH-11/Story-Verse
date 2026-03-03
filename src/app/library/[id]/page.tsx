@@ -1,9 +1,8 @@
-
 'use client';
 
 import { doc } from 'firebase/firestore';
 import { useDoc, useFirestore, useUser, useMemoFirebase } from '@/firebase';
-import { LoaderCircle, ChevronLeft, Volume2, Film, PlayCircle } from 'lucide-react';
+import { LoaderCircle, ChevronLeft, Volume2, PlayCircle } from 'lucide-react';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -12,15 +11,14 @@ import { cn } from '@/lib/utils';
 import { useParams, useRouter } from 'next/navigation';
 import { TypingText } from '@/components/ui/typing-text';
 import { useState } from 'react';
-import { generateAudioAction, generateVideoAction } from '@/app/actions';
+import { generateAudioAction } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
-import { updateDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 interface UserStory {
     id: string;
     title: string;
     story: string;
-    videoPrompt: string;
+    imagePrompt: string;
     videoUrl?: string;
     coverImageUrl?: string;
     style: string;
@@ -41,9 +39,7 @@ export default function UserStoryPage() {
     
     const [audioUrl, setAudioUrl] = useState<string | null>(null);
     const [isAudioLoading, setIsAudioLoading] = useState(false);
-    const [isVideoLoading, setIsVideoLoading] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
-    const [localVideoUrl, setLocalVideoUrl] = useState<string | null>(null);
 
     const storyRef = useMemoFirebase(() => {
         if (!user || typeof id !== 'string') return null;
@@ -62,40 +58,6 @@ export default function UserStoryPage() {
             toast({ variant: "destructive", title: "Voice failed", description: result.error });
         }
         setIsAudioLoading(false);
-    };
-
-    const handleAnimateStory = async () => {
-        if (!story || !user) return;
-        setIsVideoLoading(true);
-        
-        const videoResult = await generateVideoAction({
-          prompt: `Cinematic animation in ${story.style} style: ${story.videoPrompt}`,
-          aspectRatio: story.aspectRatio,
-        });
-
-        if (videoResult.success) {
-          setLocalVideoUrl(videoResult.data.videoDataUri);
-          setIsPlaying(true);
-          
-          if (storyRef) {
-              updateDocumentNonBlocking(storyRef, {
-                  videoUrl: videoResult.data.videoDataUri
-              });
-          }
-
-          toast({ title: "Magic Cinema!", description: "Your story has come to life." });
-        } else {
-          toast({ variant: "destructive", title: "Video magic failed", description: videoResult.error });
-        }
-        setIsVideoLoading(false);
-    };
-
-    const handleStartPlayback = () => {
-        if (videoSrc) {
-            setIsPlaying(true);
-        } else {
-            handleAnimateStory();
-        }
     };
 
     if (isUserLoading || isStoryLoading) {
@@ -119,13 +81,12 @@ export default function UserStoryPage() {
         return <div className="text-center">Story not found.</div>;
     }
 
-    // Use generated cover, then Picsum as fallback
     const coverUrl = story.coverImageUrl || `https://picsum.photos/seed/${story.title.replace(/\s/g, '-')}/${story.aspectRatio === '16:9' ? 800 : 450}/${story.aspectRatio === '16:9' ? 450 : 800}`;
-    const rawVideoSrc = localVideoUrl || story.videoUrl;
+    const videoSrc = story.videoUrl;
     
-    const isScreenPal = rawVideoSrc?.includes('screenpal.com');
-    const screenPalId = isScreenPal ? rawVideoSrc?.split('/').pop()?.split('?')[0] : null;
-    const videoSrc = isScreenPal && screenPalId ? `https://screenpal.com/player/${screenPalId}?autoplay=1` : rawVideoSrc;
+    const isScreenPal = videoSrc?.includes('screenpal.com');
+    const screenPalId = isScreenPal ? videoSrc?.split('/').pop()?.split('?')[0] : null;
+    const finalVideoSrc = isScreenPal && screenPalId ? `https://screenpal.com/player/${screenPalId}?autoplay=1` : videoSrc;
 
     return (
         <div className="container mx-auto px-4 py-8 pt-24 pb-32 max-w-4xl">
@@ -149,17 +110,17 @@ export default function UserStoryPage() {
                     'aspect-video': story.aspectRatio === '16:9',
                     'aspect-[9/16]': story.aspectRatio === '9:16',
                 })}>
-                    {isPlaying && videoSrc ? (
+                    {isPlaying && finalVideoSrc ? (
                         isScreenPal ? (
                             <iframe
-                                src={videoSrc}
+                                src={finalVideoSrc}
                                 className="w-full h-full absolute inset-0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowFullScreen
                             />
                         ) : (
                             <video
-                                src={videoSrc}
+                                src={finalVideoSrc}
                                 className="w-full h-full object-cover"
                                 controls
                                 autoPlay
@@ -168,35 +129,16 @@ export default function UserStoryPage() {
                         )
                     ) : (
                         <div className="absolute inset-0">
-                            <Image
-                                src={coverUrl}
-                                alt={story.title}
-                                fill
-                                className={cn("object-cover", (isVideoLoading || isPlaying) ? "opacity-30 blur-md" : "opacity-80")}
-                            />
+                            <Image src={coverUrl} alt={story.title} fill className={cn("object-cover", isPlaying ? "opacity-30 blur-md" : "opacity-80")} />
                             <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/20 text-white p-6 text-center">
-                                {isVideoLoading ? (
-                                    <div className="space-y-4">
-                                        <LoaderCircle className="h-16 w-16 animate-spin mx-auto text-primary" />
-                                        <p className="font-headline text-3xl drop-shadow-md">Bringing your story to life...</p>
-                                        <p className="font-subheadline text-sm opacity-80">Weaving cinematic magic! ✨</p>
-                                    </div>
-                                ) : (
-                                    <div className="space-y-6">
-                                        <button 
-                                            onClick={handleStartPlayback} 
-                                            className="group transition-all hover:scale-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary rounded-full relative"
-                                        >
-                                            <div className="absolute inset-0 bg-primary/20 rounded-full blur-2xl group-hover:bg-primary/40 transition-all"></div>
-                                            <PlayCircle className="h-28 w-28 drop-shadow-2xl text-white relative z-10" />
-                                            <span className="sr-only">{videoSrc ? "Play Video" : "Generate Animation"}</span>
-                                        </button>
-                                        {!videoSrc && (
-                                            <p className="font-headline text-xl drop-shadow-md bg-black/40 px-6 py-2 rounded-full backdrop-blur-sm">
-                                                Tap to create your magic animation!
-                                            </p>
-                                        )}
-                                    </div>
+                                {finalVideoSrc && (
+                                    <button 
+                                        onClick={() => setIsPlaying(true)} 
+                                        className="group transition-all hover:scale-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary rounded-full relative"
+                                    >
+                                        <div className="absolute inset-0 bg-primary/20 rounded-full blur-2xl group-hover:bg-primary/40 transition-all"></div>
+                                        <PlayCircle className="h-28 w-28 drop-shadow-2xl text-white relative z-10" />
+                                    </button>
                                 )}
                             </div>
                         </div>
@@ -213,7 +155,6 @@ export default function UserStoryPage() {
                     <div className="prose prose-xl mx-auto text-muted-foreground font-subheadline leading-relaxed">
                         <TypingText text={story.story} speed={25} />
                     </div>
-
                     {audioUrl && (
                       <div className="mt-8 flex justify-center animate-in fade-in slide-in-from-bottom-3">
                         <div className="bg-secondary/30 p-4 rounded-3xl w-full max-w-md border-2 border-primary/10">

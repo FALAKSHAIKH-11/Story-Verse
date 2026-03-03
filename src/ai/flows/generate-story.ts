@@ -17,14 +17,13 @@ const GenerateStoryInputSchema = z.object({
   age: z.number().describe('The target age of the child the story is for.'),
   plot: z.array(z.string()).optional().describe('A list of plot points or themes to include.'),
   moral: z.array(z.string()).optional().describe('A list of moral themes for the story.'),
-  style: z.string().optional().describe('The visual style for the animations.'),
+  style: z.string().optional().describe('The visual style for the illustrations.'),
   referenceImage: z
     .string()
     .optional()
     .describe(
       "An optional reference image provided by the user, as a data URI."
     ),
-  aspectRatio: z.enum(['16:9', '9:16']).optional().describe('The desired aspect ratio for the video.'),
   character: z.object({
     name: z.string(),
     role: z.string(),
@@ -40,7 +39,7 @@ export type GenerateStoryInput = z.infer<typeof GenerateStoryInputSchema>;
 const GenerateStoryOutputSchema = z.object({
   title: z.string().describe('A creative and engaging title for the story.'),
   story: z.string().describe('The full text of the generated story. It MUST be whimsical, magical, and engaging for kids. Use many descriptive words and sensory details. Include 2-3 emojis in each paragraph. The story should be 3-5 paragraphs long.'),
-  videoPrompt: z.string().describe('A detailed, cinematic description of 2-3 sentences for generating a magical animated video for the story. Focus on motion, lighting, and the magical atmosphere.'),
+  imagePrompt: z.string().describe('A detailed, descriptive prompt of 2-3 sentences for generating a magical storybook illustration. Focus on the characters, lighting, and enchanting atmosphere.'),
 });
 export type GenerateStoryOutput = z.infer<typeof GenerateStoryOutputSchema>;
 
@@ -108,7 +107,7 @@ const prompt = ai.definePrompt({
   5. It should be 3 to 5 paragraphs long.
   6. Avoid any scary, sad, or dark themes.
 
-  Now, wave your wand and generate a title, the magical story text, and a vivid cinematic video prompt for the Veo model!`,
+  Now, wave your wand and generate a title, the magical story text, and a vivid description for a storybook illustration!`,
 });
 
 const generateStoryFlow = ai.defineFlow(

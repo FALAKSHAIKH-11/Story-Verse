@@ -17,7 +17,6 @@ import {
 } from '@/ai/flows/generate-hero-portrait';
 import { textToSpeech } from '@/ai/flows/text-to-speech';
 import { generateStoryImage } from '@/ai/flows/generate-story-image';
-import { generateVideo, type GenerateVideoInput, type GenerateVideoOutput } from '@/ai/flows/generate-video';
 
 /**
  * Server action to get personalized story recommendations.
@@ -72,23 +71,6 @@ export async function generateMagicImageAction(prompt: string, style?: string): 
   } catch (e: any) {
     console.error('Image Generation Error:', e);
     return { success: false, error: "The magic paintbrush failed." };
-  }
-}
-
-/**
- * Server action to generate a video using Veo.
- * Note: Next.js has a default timeout for server actions. For video, we should be aware.
- */
-export async function generateVideoAction(
-  input: GenerateVideoInput
-): Promise<{ success: true; data: GenerateVideoOutput } | { success: false; error: string }> {
-  try {
-    const videoOutput = await generateVideo(input);
-    return { success: true, data: videoOutput };
-  } catch (e: any) {
-    console.error('Video Generation Error:', e);
-    // Return the actual error from the flow to help debugging
-    return { success: false, error: e.message || "Sorry, we couldn't generate a video at this time." };
   }
 }
 
