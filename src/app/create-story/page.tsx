@@ -10,7 +10,7 @@ import { collection, serverTimestamp, doc } from 'firebase/firestore';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { LoaderCircle, WandSparkles, Volume2, Film, Sparkles, RefreshCcw, Star, Music, BookOpen, PlayCircle, AlertTriangle, Compass, UserCircle, Image as ImageIcon } from 'lucide-react';
+import { LoaderCircle, WandSparkles, Volume2, Film, Sparkles, RefreshCcw, Star, Music, BookOpen, PlayCircle, AlertTriangle, Compass, UserCircle, Image as ImageIcon, X } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -104,6 +104,7 @@ export default function CreateStoryPage() {
   const [customVideoUrl, setCustomVideoUrl] = useState<string | null>(null);
   const [coverImageUrl, setCoverImageUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [referenceImage, setReferenceImage] = useState<string | null>(null);
   
   const router = useRouter();
   const { user, isUserLoading } = useUser();
@@ -138,6 +139,21 @@ export default function CreateStoryPage() {
     setSelectedStyle(prev => prev === style ? null : style);
   };
 
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > 2 * 1024 * 1024) {
+        toast({ variant: "destructive", title: "Image too large", description: "Please upload an image smaller than 2MB." });
+        return;
+      }
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setReferenceImage(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   async function onSubmit() {
     if (!user) {
         setError("You must be logged in to create a story. Please sign up or log in.");
@@ -164,6 +180,7 @@ export default function CreateStoryPage() {
         aspectRatio: aspectRatio,
         age: age,
         language: language,
+        referenceImage: referenceImage || undefined,
         character: characterData ? {
           name: characterData.name,
           role: characterData.role,
@@ -201,6 +218,7 @@ export default function CreateStoryPage() {
         style: selectedStyle,
         aspectRatio: aspectRatio,
         coverImageUrl: finalCoverUrl,
+        referenceImage: referenceImage || null,
         createdAt: serverTimestamp(),
         characterName: characterData?.name || "Hero"
       });
@@ -476,6 +494,49 @@ export default function CreateStoryPage() {
                     onChange={(e) => setPrompt(e.target.value)}
                     className="min-h-[160px] rounded-3xl p-6 text-xl font-subheadline border-2 border-primary/20 focus:ring-primary shadow-inner bg-white"
                 />
+            </Section>
+
+            <Section title="Add an Inspiration Image (Optional)" icon={ImageIcon}>
+                <div className="space-y-4">
+                  <p className="text-sm text-muted-foreground font-subheadline">Upload a photo or drawing to show the AI who or what the story is about! ✨</p>
+                  <div className="flex flex-col sm:flex-row gap-4 items-start">
+                    <div className="relative">
+                      <Input 
+                        type="file" 
+                        accept="image/*" 
+                        onChange={handleImageUpload}
+                        className="hidden" 
+                        id="inspiration-upload"
+                      />
+                      <label 
+                        htmlFor="inspiration-upload" 
+                        className="flex items-center justify-center w-40 h-40 border-4 border-dashed border-primary/20 rounded-3xl cursor-pointer hover:bg-primary/5 hover:border-primary/40 transition-all group"
+                      >
+                        <div className="text-center">
+                          <ImageIcon className="h-10 w-10 mx-auto text-primary/40 group-hover:text-primary transition-colors" />
+                          <span className="text-xs font-bold text-primary/60">Choose File</span>
+                        </div>
+                      </label>
+                    </div>
+
+                    {referenceImage && (
+                      <motion.div 
+                        initial={{ opacity: 0, scale: 0.9 }} 
+                        animate={{ opacity: 1, scale: 1 }}
+                        className="relative w-40 h-40 rounded-3xl overflow-hidden border-4 border-primary group shadow-xl"
+                      >
+                        <Image src={referenceImage} alt="Inspiration" fill className="object-cover" />
+                        <button 
+                          type="button"
+                          onClick={() => setReferenceImage(null)}
+                          className="absolute top-2 right-2 bg-destructive text-destructive-foreground p-1.5 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      </motion.div>
+                    )}
+                  </div>
+                </div>
             </Section>
             
             <Section title="Choose Plot Ingredients" icon={Star}>
