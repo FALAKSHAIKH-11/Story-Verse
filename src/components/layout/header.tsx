@@ -14,6 +14,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { signOut } from "firebase/auth";
 import { useAuth } from "@/firebase";
 
@@ -29,10 +35,20 @@ function HeaderActions() {
 
   return (
      <div className="flex items-center gap-2">
-        <Button variant="ghost" className="p-2">
-          <Mail className="h-6 w-6" />
-          <span className="sr-only">Notifications</span>
-        </Button>
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" className="p-2">
+                <Mail className="h-6 w-6" />
+                <span className="sr-only">Magic Mail</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent className="rounded-full bg-primary text-primary-foreground font-bold border-none shadow-lg">
+              <p>Magic Mail</p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+
          <DropdownMenu>
           <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="p-2">
