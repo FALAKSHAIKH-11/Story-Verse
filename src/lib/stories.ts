@@ -611,6 +611,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'Lily was walking home when she met a fox who tried to trick her into giving away her basket of apples. Lily used her quick thinking to suggest a game of riddles instead. When the fox got stuck on the last riddle, Lily skipped away safely, sharing her apples with her grandmother. She proved that being clever is just as good as being fast.',
         imageId: 'clever-girl-fox-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOee1wnZjlG',
         isEnd: true,
       },
     },
