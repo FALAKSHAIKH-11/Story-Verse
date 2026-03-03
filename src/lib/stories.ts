@@ -220,6 +220,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'At the park, you see a new kid named Alex sitting alone. Some other kids are pointing and laughing. Alex looks sad.',
         imageId: 'a-brave-stand-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOee1xnZjIh',
         choices: [
           { text: 'Go and say hello to Alex', nextNodeId: 2 },
           { text: 'Ignore the situation', nextNodeId: 3 },
