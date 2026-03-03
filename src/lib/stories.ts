@@ -666,6 +666,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'Yana couldn\'t sleep, so she closed her eyes and called for the Dream Sheep. Together, they jumped over a fence made of marshmallows and landed in a meadow of soft, glowing grass. The Dream Sheep sang a lullaby of whispering stars, and soon Yana was drifting into a world of happy adventures, knowing she was safe and loved.',
         imageId: 'yanas-sweet-sleep-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOee1TnZjXo',
         isEnd: true,
       },
     },
