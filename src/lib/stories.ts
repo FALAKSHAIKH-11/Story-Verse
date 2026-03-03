@@ -628,6 +628,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'Cirrus felt happy and turned a bright, sunny yellow, while Cumulus felt a bit shy and turned a soft, peaceful pink. They drifted across the sky, teaching the birds and the trees that it is okay to show how you feel on the outside. When they hugged, they created a giant, beautiful rainbow that lasted all afternoon.',
         imageId: 'clouds-colourful-feelings-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOee1FnZj6V',
         isEnd: true,
       },
     },
