@@ -779,6 +779,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'Benjamin the Bunny hopped through the tall ferns, looking for the perfect dandelion. He met Hazel the Squirrel, who was busy gathering nuts. Instead of hopping away, Benjamin helped Hazel find a hidden acorn, and in return, Hazel shared her favorite sunny spot in the meadow. They spent the rest of the day sharing stories and learning that the best treats are the ones shared with friends.',
         imageId: 'bunnys-forest-friends-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOee13nZj6k',
         isEnd: true,
       },
     },
