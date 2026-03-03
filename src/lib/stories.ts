@@ -615,7 +615,7 @@ export const stories: Story[] = [
   },
   {
     id: 'clouds-colourful-feelings',
-    title: "Cloud's Colourful Feelings",
+    title: "Cloud's Big Dream",
     description: 'Two clouds learn to express their emotions through colors.',
     ageRange: 'all',
     coverImageId: 'clouds-colourful-feelings-cover',
@@ -756,7 +756,7 @@ export const stories: Story[] = [
     nodes: {
       1: {
         id: 1,
-        text: 'King Simba sat upon Pride Rock, looking out over his vast kingdom. When a group of small animals lost their home in a storm, Simba didn\'t roar; he led the pride to build new shelters for them. Zazu watched with pride as the animals gathered together, realizing that a true king is measured by his heart, not his roar.',
+        text: 'King Simba sat upon Pride Rock, looking out over his vast kingdom. When a group of small animals lost their home in a storm, Simba didn\'t roar; he led the pride to build new shelters for them. Zazu watched with pride as the animals gathered together, realizing that a true heart, not his roar.',
         imageId: 'lion-king-kindness-cover',
         isEnd: true,
       },
