@@ -1,8 +1,9 @@
+
 'use client';
 
 import { doc } from 'firebase/firestore';
 import { useDoc, useFirestore, useUser, useMemoFirebase } from '@/firebase';
-import { LoaderCircle, ChevronLeft, Volume2, Film } from 'lucide-react';
+import { LoaderCircle, ChevronLeft, Volume2, Film, PlayCircle } from 'lucide-react';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -41,6 +42,7 @@ export default function UserStoryPage() {
     const [audioUrl, setAudioUrl] = useState<string | null>(null);
     const [isAudioLoading, setIsAudioLoading] = useState(false);
     const [isVideoLoading, setIsVideoLoading] = useState(false);
+    const [isPlaying, setIsPlaying] = useState(false);
     const [localVideoUrl, setLocalVideoUrl] = useState<string | null>(null);
 
     const storyRef = useMemoFirebase(() => {
@@ -73,6 +75,7 @@ export default function UserStoryPage() {
 
         if (videoResult.success) {
           setLocalVideoUrl(videoResult.data.videoDataUri);
+          setIsPlaying(true);
           
           if (storyRef) {
               updateDocumentNonBlocking(storyRef, {
@@ -87,10 +90,18 @@ export default function UserStoryPage() {
         setIsVideoLoading(false);
     };
 
+    const handleStartPlayback = () => {
+        if (videoSrc) {
+            setIsPlaying(true);
+        } else {
+            handleAnimateStory();
+        }
+    };
+
     if (isUserLoading || isStoryLoading) {
         return (
             <div className="flex justify-center items-center h-[calc(100vh-8rem)]">
-                <LoaderCircle className="animate-spin h-12 w-11" />
+                <LoaderCircle className="animate-spin h-12 w-12 text-primary" />
             </div>
         );
     }
@@ -110,7 +121,11 @@ export default function UserStoryPage() {
 
     // Use generated cover, then Picsum as fallback
     const coverUrl = story.coverImageUrl || `https://picsum.photos/seed/${story.title.replace(/\s/g, '-')}/${story.aspectRatio === '16:9' ? 800 : 450}/${story.aspectRatio === '16:9' ? 450 : 800}`;
-    const videoSrc = localVideoUrl || story.videoUrl;
+    const rawVideoSrc = localVideoUrl || story.videoUrl;
+    
+    const isScreenPal = rawVideoSrc?.includes('screenpal.com');
+    const screenPalId = isScreenPal ? rawVideoSrc?.split('/').pop()?.split('?')[0] : null;
+    const videoSrc = isScreenPal && screenPalId ? `https://screenpal.com/player/${screenPalId}?autoplay=1` : rawVideoSrc;
 
     return (
         <div className="container mx-auto px-4 py-8 pt-24 pb-32 max-w-4xl">
@@ -134,35 +149,53 @@ export default function UserStoryPage() {
                     'aspect-video': story.aspectRatio === '16:9',
                     'aspect-[9/16]': story.aspectRatio === '9:16',
                 })}>
-                    {videoSrc ? (
-                        <video
-                            src={videoSrc}
-                            className="w-full h-full object-cover"
-                            controls
-                            autoPlay
-                            loop
-                        />
+                    {isPlaying && videoSrc ? (
+                        isScreenPal ? (
+                            <iframe
+                                src={videoSrc}
+                                className="w-full h-full absolute inset-0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowFullScreen
+                            />
+                        ) : (
+                            <video
+                                src={videoSrc}
+                                className="w-full h-full object-cover"
+                                controls
+                                autoPlay
+                                loop
+                            />
+                        )
                     ) : (
                         <div className="absolute inset-0">
                             <Image
                                 src={coverUrl}
                                 alt={story.title}
                                 fill
-                                className={cn("object-cover", isVideoLoading ? "opacity-30 blur-md" : "opacity-80")}
+                                className={cn("object-cover", (isVideoLoading || isPlaying) ? "opacity-30 blur-md" : "opacity-80")}
                             />
                             <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/20 text-white p-6 text-center">
                                 {isVideoLoading ? (
                                     <div className="space-y-4">
-                                        <LoaderCircle className="h-12 w-12 animate-spin mx-auto text-primary" />
-                                        <p className="font-headline text-2xl">Bringing your story to life...</p>
+                                        <LoaderCircle className="h-16 w-16 animate-spin mx-auto text-primary" />
+                                        <p className="font-headline text-3xl drop-shadow-md">Bringing your story to life...</p>
+                                        <p className="font-subheadline text-sm opacity-80">Weaving cinematic magic! ✨</p>
                                     </div>
                                 ) : (
-                                    <div className="space-y-4">
-                                        <p className="font-headline text-xl drop-shadow-md">This story is waiting for its animation magic!</p>
-                                        <Button onClick={handleAnimateStory} size="lg" className="rounded-full bg-primary hover:bg-primary/90">
-                                            <Film className="mr-2 h-5 w-5" />
-                                            Animate Now
-                                        </Button>
+                                    <div className="space-y-6">
+                                        <button 
+                                            onClick={handleStartPlayback} 
+                                            className="group transition-all hover:scale-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary rounded-full relative"
+                                        >
+                                            <div className="absolute inset-0 bg-primary/20 rounded-full blur-2xl group-hover:bg-primary/40 transition-all"></div>
+                                            <PlayCircle className="h-28 w-28 drop-shadow-2xl text-white relative z-10" />
+                                            <span className="sr-only">{videoSrc ? "Play Video" : "Generate Animation"}</span>
+                                        </button>
+                                        {!videoSrc && (
+                                            <p className="font-headline text-xl drop-shadow-md bg-black/40 px-6 py-2 rounded-full backdrop-blur-sm">
+                                                Tap to create your magic animation!
+                                            </p>
+                                        )}
                                     </div>
                                 )}
                             </div>
