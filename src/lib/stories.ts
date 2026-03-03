@@ -200,6 +200,7 @@ export const stories: Story[] = [
         id: 1,
         text: 'Daisy followed a trail of sweet-smelling blossoms until she found the legendary Cherry River. The water was a bright, sparkling red and tasted like the sunniest summer day. Along the banks, she met a friendly turtle named Tilly who invited her on a raft ride down the magical ripples. They floated past trees that grew candy-coated leaves and flowers that hummed happy tunes. Daisy learned that nature holds the sweetest surprises for those who follow their curiosity.',
         imageId: 'daisy-and-the-giant-cover',
+        videoUrl: 'https://go.screenpal.com/watch/cOee1bnZjQK',
         isEnd: true,
       },
     },
